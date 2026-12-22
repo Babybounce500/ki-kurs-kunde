@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2030">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171c29">
 <title>Prompts – KI-Kurs</title>
 <link rel="stylesheet" href="kunde.css">
 <style>
@@ -64,6 +63,7 @@ pre.t{white-space:pre-wrap;word-break:break-word;font:14px/1.55 ui-monospace,Con
   }
   document.getElementById('q').addEventListener('input',function(e){q=e.target.value;zeig()});
   kat();zeig();
+  var hh=location.hash.slice(1);if(hh&&B.some(function(b){return b.id===hh})){akt=hh;kat();zeig()}
 })();
 </script>
 </body>

@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2030">
-<meta name="robots" content="noindex">
+<meta name="theme-color" content="#171c29">
 <title>Selbsttest – KI-Kurs</title>
 <link rel="stylesheet" href="kunde.css">
 <style>
@@ -70,6 +69,8 @@ function runde(id,titel,fragen,wiederholung){
   frage();
 }
 start();
+function hashTest(){var h=location.hash.match(/^#t(\d+)$/);if(h){var m=M.find(function(x){return String(x.nr)===h[1]});if(m)runde(m.nr,m.name,misch(m.f))}}
+hashTest();addEventListener('hashchange',hashTest);
 })();
 </script>
 </body>
