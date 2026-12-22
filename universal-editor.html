@@ -51,10 +51,16 @@ body.zieh #leer,body.zieh #edwrap{outline:3px dashed #6aa9f4}
     <select id="fmt" aria-label="Exportformat">
       <option value="docx">Word (.docx)</option>
       <option value="odt">OpenOffice / LibreOffice (.odt)</option>
+      <option value="pdf">PDF (Druckdialog → „Als PDF speichern“)</option>
+      <option value="rtf">Rich Text (.rtf)</option>
       <option value="html">Webseite (.html)</option>
       <option value="md">Markdown (.md)</option>
       <option value="txt">Text (.txt)</option>
+      <option value="xlsx">Excel (.xlsx)</option>
+      <option value="ods">OpenOffice / LibreOffice Calc (.ods)</option>
       <option value="csv">Tabelle (.csv)</option>
+      <option value="tsv">Tabelle (.tsv)</option>
+      <option value="xml">XML (.xml)</option>
       <option value="json">JSON (.json)</option>
     </select>
     <button class="haupt" id="export" type="button">Herunterladen</button>
@@ -301,9 +307,31 @@ function mdBauen(){
   return new Blob([out.join("\n\n")+"\n"],{type:"text/markdown"})}
 function csvBauen(){blattSichern();var ws=XLSX.utils.aoa_to_sheet(tabData);return new Blob(["\ufeff"+XLSX.utils.sheet_to_csv(ws,{FS:";"})],{type:"text/csv"})}
 
+function rtfBauen(){
+  function e(t){return t.replace(/[\\{}]/g,function(c){return"\\"+c}).replace(/[^\x00-\x7f]/g,function(c){var n=c.charCodeAt(0);return"\\u"+(n>32767?n-65536:n)+"?"}).replace(/\n/g,"\\line ")}
+  var out="{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Calibri;}{\\f1 Consolas;}}\\f0\\fs22\n";
+  bloecke().forEach(function(x){
+    var r=x.r.map(function(r){if(r.br)return"\\line ";var a="",z="";if(r.b){a+="\\b ";z="\\b0 "+z}if(r.i){a+="\\i ";z="\\i0 "+z}if(r.u){a+="\\ul ";z="\\ulnone "+z}if(r.s){a+="\\strike ";z="\\strike0 "+z}return a+e(r.t)+z}).join("");
+    if(/^h\d$/.test(x.k)){var sz=[40,32,26][+x.k[1]-1];out+="\\pard\\sb240\\sa80{\\b\\fs"+sz+" "+r+"}\\par\n"}
+    else if(x.k==="li")out+="\\pard\\li567\\fi-283 "+(x.o?x.n+". ":"\\bullet  ")+r+"\\par\n";
+    else out+="\\pard\\sa120 "+r+"\\par\n"});
+  return new Blob([out+"}"],{type:"application/rtf"})}
+function drucken(){
+  var f=document.createElement("iframe");f.style.cssText="position:fixed;right:0;bottom:0;width:0;height:0;border:0";document.body.appendChild(f);
+  var d=f.contentDocument;d.open();d.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>'+xesc(dateiname)+'</title><style>body{font:12pt/1.5 Calibri,Arial,sans-serif;margin:2cm}h1{font-size:20pt}h2{font-size:16pt}h3{font-size:13pt}pre{white-space:pre-wrap}table{border-collapse:collapse}td,th{border:1px solid #888;padding:3px 6px}@page{size:A4;margin:1.5cm}</style></head><body>'+(modus==="tabelle"?$("tabelle").innerHTML.replace(/contenteditable="true"/g,""):quill.root.innerHTML)+"</body></html>");d.close();
+  setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print();meld("Druckdialog geöffnet: als Ziel „Als PDF speichern“ wählen.")}catch(e){meld("Drucken nicht möglich: "+e.message,true)}setTimeout(function(){f.remove()},60000)},300)}
+function tabelleAlsBuch(typ){blattSichern();var wb;if(mappe&&modus==="tabelle")wb=mappe;else{wb=XLSX.utils.book_new();var aoa=modus==="tabelle"?tabData:quill.getText().replace(/\n$/,"").split("\n").map(function(z){return[z]});XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),"Blatt1")}
+  var arr=XLSX.write(wb,{bookType:typ,type:"array"});return new Blob([arr],{type:typ==="xlsx"?"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":"application/vnd.oasis.opendocument.spreadsheet"})}
+function zeilenAlsText(sep){blattSichern();var aoa=modus==="tabelle"?tabData:quill.getText().replace(/\n$/,"").split("\n").map(function(z){return[z]});return aoa.map(function(r){return r.map(function(v){v=String(v==null?"":v);return/[";\t\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(sep)}).join("\r\n")}
 async function exportieren(){
   var f=$("fmt").value,n=dateiname||"dokument";
   try{
+    if(f==="pdf")return drucken();
+    if(f==="rtf")return laden(rtfBauen(),n+".rtf");
+    if(f==="xlsx"||f==="ods")return laden(tabelleAlsBuch(f),n+"."+f);
+    if(f==="tsv")return laden(new Blob(["\ufeff"+zeilenAlsText("\t")],{type:"text/tab-separated-values"}),n+".tsv");
+    if(f==="csv")return laden(new Blob(["\ufeff"+zeilenAlsText(";")],{type:"text/csv"}),n+".csv");
+    if(f==="xml"){var x='<?xml version="1.0" encoding="UTF-8"?>\n<dokument>\n'+(modus==="tabelle"?(blattSichern(),tabData.map(function(r){return"  <zeile>"+r.map(function(v,i){return'<feld nr="'+(i+1)+'">'+xesc(v)+"</feld>"}).join("")+"</zeile>"}).join("\n")):bloecke().map(function(b){return'  <absatz typ="'+b.k+'">'+xesc(b.r.map(function(r){return r.t||"\n"}).join(""))+"</absatz>"}).join("\n"))+"\n</dokument>\n";return laden(new Blob([x],{type:"application/xml"}),n+".xml")}
     if(modus==="tabelle"){
       blattSichern();
       if(f==="csv")return laden(csvBauen(),n+".csv");
