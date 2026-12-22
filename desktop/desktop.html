@@ -2223,6 +2223,14 @@
         .shortcut-icon.has-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
         .thumb-ic{width:100%;height:100%;object-fit:cover;object-position:top;display:block;border-radius:6px}
         .file-card-icon:has(.thumb-ic),.file-list-icon:has(.thumb-ic),.explorer-table-icon:has(.thumb-ic),.taskbar-search-result-icon:has(.thumb-ic){padding:0;overflow:hidden}
+
+        .desktop-shortcuts{display:block;overflow-x:hidden;overflow-y:auto;grid-template-columns:none}
+        .ds-gruppe{margin:0 0 22px}
+        .ds-gruppe h2{margin:0 0 10px;padding:0 2px 6px;border-bottom:1px solid rgba(103,232,249,.22);font:600 12px/1 inherit;letter-spacing:.22em;text-transform:uppercase;color:var(--desktop-cyan,#67e8f9)}
+        .ds-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,112px));gap:12px;align-items:start}
+        .ds-raster .desktop-shortcut{width:112px;min-height:0;padding:8px 6px 8px}
+        .shortcut-icon.has-thumb{width:96px;height:60px;margin:0 auto 7px}
+        .desktop-shortcut span:last-child{display:block;line-height:1.25}
     </style>
 </head>
 <body>
@@ -3937,12 +3945,17 @@
                     return { id: tool.id, title: label, category: tool.category, icon: iconFor(tool.icon, 'fa-solid fa-link'), thumb: tool.thumb };
                 }).filter(Boolean)
             ];
-            document.getElementById('desktopShortcuts').innerHTML = shortcuts.map(shortcut => `
+            const kachel = shortcut => `
                 <button class="desktop-shortcut" data-shortcut="${shortcut.id}" data-category="${escapeHtml(shortcut.category)}" title="Open ${escapeHtml(shortcut.title)} · ${escapeHtml(shortcut.category)}" aria-label="Open ${escapeHtml(shortcut.title)}">
                     <span class="shortcut-icon${shortcut.thumb ? ' has-thumb' : ''}">${shortcut.thumb ? `<img src="${shortcut.thumb}" alt="">` : `<i class="${shortcut.icon}"></i>`}</span>
                     <span>${escapeHtml(shortcut.title)}</span>
                 </button>
-            `).join('');
+            `;
+            const kursmaterial = shortcuts.filter(s => s.category === 'Kursbereiche');
+            const werkzeuge = shortcuts.filter(s => s.category !== 'Kursbereiche');
+            document.getElementById('desktopShortcuts').innerHTML =
+                `<section class="ds-gruppe" aria-label="Werkzeuge"><h2>Werkzeuge</h2><div class="ds-raster">${werkzeuge.map(kachel).join('')}</div></section>` +
+                `<section class="ds-gruppe" aria-label="Kursmaterial"><h2>Kursmaterial</h2><div class="ds-raster">${kursmaterial.map(kachel).join('')}</div></section>`;
         }
 
         const EXPLORER_LIGHT_KEY = 'orbitron_explorer_light';
