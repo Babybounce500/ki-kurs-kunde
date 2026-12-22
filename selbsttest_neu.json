@@ -1,34 +1,6 @@
 {
  "39": [
   [
-   "Nach welchem Prinzip wird die Nutzung einer LLM-API abgerechnet?",
-   "Nach Tokens, getrennt für Eingabe und Ausgabe",
-   "Nach der Anzahl der Anfragen pro Monat",
-   "Nach der Zeit, die das Modell braucht",
-   "Bezahlt wird nach Tokens, also Textstücken, getrennt für Eingabe und Ausgabe."
-  ],
-  [
-   "Welcher Schritt steht am Anfang der vier Schritte zum ersten API-Aufruf?",
-   "Ein Konto anlegen und gleich ein Ausgabenlimit setzen",
-   "Einen Schlüssel erzeugen und sicher ablegen",
-   "Den Schlüssel als Umgebungsvariable speichern",
-   "Zuerst Konto anlegen und Ausgabenlimit setzen, erst dann den Schlüssel erzeugen."
-  ],
-  [
-   "Mit welcher Angabe legst du bei Anthropic fest, wie lang die Antwort höchstens sein darf (Pflicht in jeder Anfrage)?",
-   "Einem Eintrag für max_tokens",
-   "Dem Modellnamen in der Adresse",
-   "Der Kopfzeile x-goog-api-key",
-   "Anthropic verlangt in jeder Anfrage max_tokens, also die maximale Antwortlänge; dazu kommen der Weg messages, die Kopfzeile x-api-key und eine Versionsangabe."
-  ],
-  [
-   "Was tut ein Proxy zwischen Webseite und LLM-Anbieter?",
-   "Er hält den Schlüssel auf dem Server, der Browser sieht nur die Antwort",
-   "Er schickt dem Browser den Schlüssel mit",
-   "Er speichert alle Anfragen dauerhaft in der Webseite",
-   "Der Proxy kennt den Schlüssel, der Browser schickt nur die Frage ohne Schlüssel, zurück geht nur der Antworttext."
-  ],
-  [
    "Warum darf der API-Schlüssel nicht in den Code einer Webseite?",
    "Weil jeder ihn kopieren und auf deine Kosten nutzen kann",
    "Weil der Anbieter den Aufruf sonst ablehnt",
@@ -45,13 +17,6 @@
  ],
  "40": [
   [
-   "Was ist die Grundidee von RAG?",
-   "Passende Textstellen werden gesucht und mit der Frage an das Modell geschickt.",
-   "Das Sprachmodell wird mit allen internen Dokumenten neu trainiert.",
-   "Das Sprachmodell errät die Antwort anhand seiner Trainingsdaten.",
-   "RAG sucht passende Textstellen und schickt sie mit der Frage an das Modell, statt auf das Vorwissen des Modells zu hoffen."
-  ],
-  [
    "Wie lautet der RAG-Ablauf in vier Schritten?",
    "Zerlegen – Einordnen – Finden – Antworten",
    "Speichern – Löschen – Trainieren – Antworten",
@@ -59,32 +24,11 @@
    "Dokumente werden zerlegt, Abschnitte in Vektoren eingeordnet, ähnliche Abschnitte gefunden und das Modell antwortet nur daraus."
   ],
   [
-   "Was gehört bei RAG-Dokumenten zur CRUD-Aktion Update?",
-   "Alte Abschnitte und Vektoren löschen, dann neu berechnen.",
-   "Das Dokument samt allen Vektoren entfernen.",
-   "Nur den Dateinamen ändern, die Vektoren bleiben unverändert.",
-   "Bei einer Änderung müssen alte Abschnitte und Vektoren gelöscht und neu berechnet werden, sonst antwortet das System veraltet."
-  ],
-  [
-   "Wie baut man eine RAG-Vektordatenbank online aus?",
-   "Mit Postgres und pgvector, da Daten und Vektoren zusammenliegen.",
-   "Mit einer kleinen Datei auf dem eigenen Rechner.",
-   "Mit einem reinen Texteditor ganz ohne Datenbank.",
-   "Klein mit einer Datei starten, online mit Postgres und pgvector ausbauen, da normale Daten und Vektoren zusammenliegen."
-  ],
-  [
    "Welche vier Bausteine braucht das Hosting einer RAG-Anwendung?",
    "Oberfläche, Logik, Daten und Anmeldung.",
    "Nur eine Domain und ein Logo.",
    "Ein Sprachmodell, ein Drucker, ein Scanner und ein Router.",
    "Schlüssel, Daten und Nutzer brauchen einen Server mit Logik, Daten und Anmeldung; die Oberfläche allein trägt das nicht."
-  ],
-  [
-   "Wie werden Nutzerrechte im Echtbetrieb einer RAG-Anwendung geprüft?",
-   "Schon bei der Suche, nicht erst bei der Anzeige.",
-   "Erst bei der Anzeige der Antwort, nicht schon bei der Suche.",
-   "Gar nicht, alle Nutzer sehen alle Dokumente.",
-   "Die Berechtigung muss schon bei der Suche geprüft werden, denn eine versteckte Anzeige schützt nichts."
   ]
  ],
  "49": [
@@ -129,6 +73,34 @@
    "Direkt in den Code",
    "In requirements.txt",
    "API-Schlüssel gehören in die .env-Datei, nie in den Code; ein veröffentlichter Schlüssel muss sofort gewechselt werden."
+  ],
+  [
+   "Du lässt dir für eine Web-Oberfläche TypeScript-Code erzeugen. Welche Eigenschaft hilft, falsche Parameter schon vor dem Programmstart zu erkennen?",
+   "Das Typsystem von TypeScript",
+   "Die automatische Formatierung durch Prettier",
+   "Die Anzahl der Codezeilen in der Datei",
+   "Typen prüfen falsche Aufrufe bereits beim Übersetzen."
+  ],
+  [
+   "Du willst einen kleinen Proxy-Dienst betreiben. Wonach wählst du die Implementierungssprache?",
+   "Nach Aufgabe, Betriebsumgebung und Wartbarkeit",
+   "Nach dem aktuellen Hype in sozialen Netzwerken",
+   "Nach der kürzesten Programmiersprache",
+   "Die konkrete Aufgabe und dein Betrieb entscheiden, nicht ein pauschales Sprachranking."
+  ],
+  [
+   "Ein KI-Agent hat mehrere Codeänderungen erzeugt. Wie prüfst du sie sinnvoll?",
+   "Den Diff lesen und gezielt nach Grenzfällen fragen",
+   "Nur die grüne Testmeldung als Beweis akzeptieren",
+   "Den Code ungeprüft freigeben, wenn er läuft",
+   "Der Diff zeigt die Änderungen; Tests und Review bleiben deine Kontrolle."
+  ],
+  [
+   "Du experimentierst mit KI-Code und willst einen fehlerhaften Stand verlassen können. Welche Arbeitsweise passt?",
+   "Kleine Commits machen und Experimente in einem Branch testen",
+   "Änderungen nur im Chatverlauf aufbewahren",
+   "Direkt in den Hauptzweig ohne Commits arbeiten",
+   "Git macht kleine, nachvollziehbare Schritte und einen zurücksetzbaren Branch möglich."
   ]
  ],
  "58": [
@@ -173,6 +145,34 @@
    "Jeder Bug wird nur dokumentiert, nicht getestet.",
    "Nur Bugs in Produktionsumgebungen bekommen Tests.",
    "Jeder gefundene Bug erhält einen Test, der ihn nachweist, um ein Sicherheitsnetz aufzubauen."
+  ],
+  [
+   "Du hast einen Fehler zuverlässig reproduziert. Was ist der nächste sinnvolle Schritt im Debug-Workflow?",
+   "Eingrenzen: Eingabe, Logik und Ausgabe schrittweise prüfen",
+   "Sofort die gesamte Anwendung umbauen",
+   "Die Fehlermeldung aus den Logs löschen",
+   "Erst eingrenzen, dann minimal fixen, verifizieren und protokollieren."
+  ],
+  [
+   "Ein Fehler tritt nur auf dem Rechner der Kundin auf, bei dir nicht. Welche Klasse prüfst du zuerst?",
+   "Umgebung und Zeichenkodierung, etwa Pfade oder Zeitzone",
+   "Die Farbe der Fehlermeldung im Browser",
+   "Die Anzahl der Codezeilen im Projekt",
+   "Solche Unterschiede deuten auf Zielumgebung oder Codierung hin."
+  ],
+  [
+   "Du hast die kleinste Änderung an der Fehlerursache vorgenommen. Wie verifizierst du sie?",
+   "Den ursprünglichen Fehlerfall und einen Regressionstest erneut ausführen",
+   "Nur prüfen, ob das Programm startet",
+   "Die Fehlermeldung aus dem Log löschen",
+   "Der ursprüngliche Fall und ein Regressionstest zeigen, ob der Fix trägt."
+  ],
+  [
+   "Du willst den Normalbetrieb nicht mit zu vielen Details belasten, aber Auffälligkeiten und schwere Fehler erkennen. Wie staffelst du Logs?",
+   "Info für den Normalbetrieb, Warnung für Auffälligkeiten, Fehler mit Details",
+   "Immer alle Ereignisse mit maximaler Detailtiefe protokollieren",
+   "Nur erfolgreiche Vorgänge und keine Fehler protokollieren",
+   "Die Ebenen trennen Normalbetrieb, Auffälligkeiten und Ernstfall."
   ]
  ],
  "77": [
@@ -217,6 +217,682 @@
    "Dem Modell einfach mehr Zeit zum Nachdenken geben",
    "Die Temperatur dauerhaft auf null setzen",
    "Ein LLM rechnet nicht exakt und kennt nichts nach seinem Trainingsstichtag: Für Rechnen und Aktuelles nutzt du Werkzeuge und Quellen."
+  ],
+  [
+   "Du willst Dokumente anhand ihrer Bedeutung statt nur exakter Stichwörter finden. Welcher Baustein passt?",
+   "Embeddings und semantische Suche",
+   "Ein fester Katalog aus if-then-Regeln",
+   "Ein längerer Systemprompt ohne Dokumentenbezug",
+   "Embeddings machen Ähnlichkeit von Bedeutung als Vektoren nutzbar."
+  ],
+  [
+   "Du willst verstehen, wie sich ein Modell im Training anpasst. Was beschreibt das richtig?",
+   "Durch Backpropagation werden seine Gewichte angepasst",
+   "Durch nachträgliche Prompts im späteren Chat",
+   "Durch manuelles Umschreiben jeder Antwort",
+   "Das Training korrigiert die Gewichte anhand der Vorhersagen."
+  ],
+  [
+   "Dein sehr langes Gespräch überschreitet das Kontextfenster. Was ist die Folge?",
+   "Nicht alles bleibt verfügbar; Relevantes muss gezielt mitgegeben werden",
+   "Das Modell speichert den Rest dauerhaft zwischen den Chats",
+   "Das Modell beantwortet nur die allerletzte Nachricht",
+   "Das Kontextfenster begrenzt, welche Informationen das Modell gleichzeitig berücksichtigen kann."
+  ],
+  [
+   "Du willst verstehen, woher das Verhalten eines neuronalen Netzes kommt. Was ist richtig?",
+   "Aus den während des Trainings angepassten Gewichten",
+   "Aus einer manuell gepflegten Regelliste",
+   "Aus einer Datenbank mit geprüften Antworten",
+   "Gelernte Gewichte prägen, welche Fortsetzungen das Modell bevorzugt."
+  ]
+ ],
+ "1": [
+  [
+   "Du willst einen KI-Assistenten für eine neue Textvorlage ausprobieren. Welche Daten gehören in das Grün-Feld der Daten-Ampel?",
+   "Öffentliches Material und frei erfundene Übungsfälle",
+   "Interne Teamnotizen ohne Namen in einem privaten Konto",
+   "Kundenkontakte, wenn du sie nur zusammenfassen lässt",
+   "Grün steht für öffentliches und erfundenes Material; internes Material braucht ein freigegebenes Geschäftskonto."
+  ],
+  [
+   "Du sollst dienstlich mit KI arbeiten. Wie richtest du den Zugang am besten ein?",
+   "Auf der Anbieterwebsite registrieren, Firmenkonto festlegen und Zwei-Faktor-Anmeldung nutzen",
+   "Über einen Werbelink registrieren, privates Konto nutzen und die Bestätigung überspringen",
+   "Eine beliebige App installieren, mit Arbeitsadresse anmelden und auf das Passwort vertrauen",
+   "Offizielle Adresse, das vom Betrieb vorgesehene Konto und ein zweiter Faktor schützen den Zugang."
+  ],
+  [
+   "Der erste KI-Entwurf entspricht nur ungefähr deinem Wunsch. Was ist der sinnvollste nächste Schritt?",
+   "Gezielt nachsteuern und genau benennen, was fehlt oder nicht passt",
+   "Den Entwurf unverändert übernehmen, weil das Modell die Richtung bereits kennt",
+   "Ohne neue Angaben neu starten und hoffen, dass es besser klappt",
+   "Die erste Antwort ist ein Entwurf; konkrete Korrekturen führen gezielter zum Ziel."
+  ],
+  [
+   "Du möchtest KI regelmäßig in deine Wochenplanung einbinden. Welcher Rhythmus ist besonders hilfreich?",
+   "Etwa montags dieselbe Wochenplanung mit klarer Eingabe starten",
+   "Jeden Tag spontan verschiedene Aufträge ohne nachvollziehbare Grundlage starten",
+   "Nur dann nutzen, wenn gerade unerwartet viel Zeit bleibt",
+   "Ein fester Moment macht die wiederkehrende Routine und den Vergleich einfacher."
+  ],
+  [
+   "Du nutzt KI für interne Notizen und öffentliche Kundenkommunikation. Wie steuerst du den Prüfaufwand?",
+   "Bei öffentlich sichtbaren Inhalten deutlich gründlicher als bei harmlosen internen Notizen",
+   "Bei beiden gleich wenig, weil beide Texte vom selben Modell stammen",
+   "Bei internen Notizen gründlicher und bei Kundenmails automatisch freigeben",
+   "Je größer die Folgen eines Fehlers, desto sorgfältiger solltest du prüfen."
+  ],
+  [
+   "Wie prüfst du, ob ein fertiger KI-Entwurf zu dir passt?",
+   "Prüfen, ob du ihn so unter deinem Namen verschicken würdest",
+   "Prüfen, ob die Wortanzahl innerhalb deines vorherigen Entwurfs liegt",
+   "Prüfen, ob dasselbe Modell den Text selbst für freigabefähig hält",
+   "Wenn der Text nicht zu dir passt, überarbeitest du ihn vor dem Versand."
+  ]
+ ],
+ "2": [
+  [
+   "Du gibst einem Assistenten die Rolle „Erfahrener Vertriebscoach“. Was leistet diese Rollenangabe?",
+   "Die Rollenangabe prägt Ton und Blickwinkel, ersetzt aber keine betriebsinternen Fakten",
+   "Die Rollenangabe liefert automatisch korrekte Produktfakten",
+   "Die Rollenangabe legt fest, dass jede Antwort sicherer werden muss",
+   "Eine Rolle prägt Stil und Perspektive, liefert aber keine gesicherten Fakten."
+  ],
+  [
+   "Du magst einen bestimmten Ton in KI-Antworten nicht. Wie kannst du ein Negativbeispiel einsetzen?",
+   "Du zeigst einen Stil, den die nächste Antwort vermeiden soll",
+   "Du beweist damit, dass alle sachlichen Angaben im Text stimmen",
+   "Du ersetzt damit das Hintergrundwissen und die gewünschte Ausgabeform",
+   "Ein Negativbeispiel grenzt den Stil ein, prüft aber keine Fakten."
+  ],
+  [
+   "Du willst einen Sachinhalt als Tabelle statt als Fließtext vergleichen. Wie formulierst du den Auftrag?",
+   "Du nennst Tabelle als Ausgabeform und die gewünschten Vergleichsspalten",
+   "Du bittest um einen langen Fließtext und formst ihn später selbst um",
+   "Du überlässt Form und Gliederung der spontanen Entscheidung des Modells",
+   "Ausgabeform und Struktur werden ausdrücklich mit bestellt."
+  ],
+  [
+   "Du willst vermeiden, dass der Assistent Preise erfindet. Wie formulierst du das?",
+   "Du verbietest erfundene Preise und verlangst einen Hinweis auf Unsicherheit",
+   "Du schreibst nur: Antworte lieber genauer",
+   "Du lässt die Preisfrage weg und hoffst auf richtige Werte",
+   "Ein ausdrückliches Verbot und der Umgang mit Unsicherheit machen den Auftrag klarer."
+  ],
+  [
+   "Du willst mehrere Wünsche in einem Auftrag unterbringen. Was verhindert unnötige Unschärfe?",
+   "Ein klares Hauptziel plus wenige ausdrücklich benannte Nebenbedingungen",
+   "Mehrere gleichrangige Ziele ohne Priorität und ohne festgelegte Endform",
+   "Eine lange Liste verschiedener Beispiele ohne festgelegte Endform",
+   "Ein Hauptziel und klare Bedingungen geben der Antwort eine erkennbare Richtung."
+  ],
+  [
+   "Nach einem guten KI-Einsatz hast du den Text noch von Hand verbessert. Was gehört in deine Prompt-Vorlage?",
+   "Die manuellen Verbesserungen, die das Ergebnis dauerhaft besser machen",
+   "Nur die ursprüngliche Frage ohne die neuen Erkenntnisse aus der Bearbeitung",
+   "Alle zufälligen Formulierungen des Modells ohne eigene Auswahl",
+   "Was du selbst verbessert hast, sollte bei der nächsten Verwendung mitwirken."
+  ]
+ ],
+ "3": [
+  [
+   "Du lässt einen Vertrag durch einen KI-Assistenten gliedern. Welche Aufgabe bleibt bei dir oder einer Fachperson?",
+   "Die rechtliche Bewertung und die Entscheidung über die Vertragsannahme",
+   "Das strukturierte Auflisten der vorhandenen Klauseln und Abschnitte",
+   "Das Herauslesen möglicher Fristen als Orientierung für die Prüfung",
+   "Die KI kann gliedern und herauslesen, ersetzt aber keine rechtliche Bewertung."
+  ],
+  [
+   "Eine Kundenmail ist verärgert. Wie gestaltest du den KI-Entwurf deiner Antwort?",
+   "Mit Entschuldigung ohne Ausreden, zwei Terminvorschlägen und höchstens sechs Sätzen",
+   "Mit vielen Begründungen für die Situation und ohne konkrete Terminvorschläge",
+   "Mit einem sachlichen Standardtext, der persönliche Ansprache und Termine auslässt",
+   "Ein kurzer, persönlicher Entwurf ohne Ausreden deeskaliert eher als eine lange Rechtfertigung."
+  ],
+  [
+   "Du überträgst eine Papier-Rechnung per Scan in dein System. Wonach prüfst du besonders?",
+   "Beträge und Kontonummern gegen das Original auf dem Papier",
+   "Nur, ob der erkannte Text später in der Suche auftaucht",
+   "Nur, ob die Scan-Datei einen eindeutigen und sprechenden Namen hat",
+   "Bei OCR können gerade Zahlen und Nummern fehlerhaft erkannt werden."
+  ],
+  [
+   "Bei einem CSV-Import verschwinden führende Nullen bei Postleitzahlen. Wie verhinderst du das künftig?",
+   "Du importierst Postleitzahlen als Text und prüfst die übernommenen Werte",
+   "Du formatierst sie als Zahl und ergänzt die Nullen erst später per Hand",
+   "Du löschst die Spalte und lässt die Postleitzahlen später von KI neu erzeugen",
+   "Zahlenformate können führende Nullen verwerfen; Textformat und Stichprobe erhalten sie."
+  ],
+  [
+   "Du brauchst denselben Bericht für Chefin, Team und Ablage. Wie gehst du am sinnvollsten vor?",
+   "Du überführst die geprüften Inhalte mit fester Gliederung in drei passende Fassungen",
+   "Du lässt für jede Adresse einen neuen Bericht ohne gemeinsame geprüfte Grundlage erstellen",
+   "Du gibst Team und Ablage nur die unveränderte Cheffassung ohne Anpassung",
+   "Gleiche geprüfte Fakten, unterschiedliche Adressaten: Form und Fokus dürfen angepasst werden."
+  ],
+  [
+   "Du lässt eine wichtige Kundeninformation zurückübersetzen. Was leistet dieser Schritt?",
+   "Er kann grobe Missverständnisse sichtbar machen, ersetzt aber nicht jede Fachprüfung",
+   "Er beweist, dass jede Formulierung fachlich und rechtlich fehlerfrei ist",
+   "Er macht die Prüfung des Originaltextes und der Quelle überflüssig",
+   "Die Rückübersetzung ist ein Hinweis auf grobe Fehler, kein Korrekturnachweis."
+  ]
+ ],
+ "4": [
+  [
+   "Du hast eine schöne Pivot-Auswertung erstellt, aber den Datenreinigungsschritt übersprungen. Welches Risiko besteht?",
+   "Die Auswertung kann sauber aussehen und trotzdem falsche Ergebnisse liefern",
+   "Die Pivot-Tabelle bereinigt Duplikate und Schreibweisen automatisch während der Anzeige",
+   "Die Zahlen bleiben korrekt, solange das Diagramm eine Beschriftung besitzt",
+   "Ohne Säubern können Duplikate, Leerzeichen und uneinheitliche Schreibweisen Ergebnisse verfälschen."
+  ],
+  [
+   "Du musst regelmäßig Duplikate, Leerzeichen und uneinheitliche Schreibweisen in neuen Dateien bereinigen. Was ist am wartungsärmsten?",
+   "Die Reinigungsschritte in Power Query speichern und neue Dateien aktualisieren",
+   "Jedes Mal dieselben Zellen manuell bearbeiten und die Schritte nicht notieren",
+   "Für jede neue Datei eine völlig neue, undokumentierte Bereinigungstabelle anlegen",
+   "Gespeicherte Power-Query-Schritte wiederholen die Reinigung; das Original bleibt unverändert."
+  ],
+  [
+   "In einer Pivot-Tabelle siehst du eine auffällige Summe. Wie prüfst du die zugrunde liegenden Zeilen?",
+   "Du klickst doppelt auf die Summe und siehst die aufgeschlüsselten Datensätze",
+   "Du löscht die Pivot-Tabelle und erstellst daraus ein neues Kreisdiagramm",
+   "Du schreibst die Summenformel neu, ohne auf die Ausgangsdaten zuzugreifen",
+   "Der Doppelklick zeigt die Details und macht die Summe direkt nachprüfbar."
+  ],
+  [
+   "Du möchtest die Umsätze mehrerer Filialen miteinander vergleichen. Welches Diagramm passt am besten?",
+   "Ein Balkendiagramm, dessen Wertachse bei null beginnt",
+   "Ein Kreisdiagramm ohne Beschriftung, weil es Anteile schneller zeigt",
+   "Ein Liniendiagramm ohne Zeitachse, weil es Veränderungen betonen soll",
+   "Balkendiagramme eignen sich für Vergleiche; eine nullbasierte Achse verzerrt keine Unterschiede."
+  ],
+  [
+   "Du kennst dein Wunschergebnis und willst rückwärts berechnen, welcher Stundensatz dafür nötig ist. Welches Excel-Werkzeug passt?",
+   "Die Zielwertsuche",
+   "Der Szenario-Manager",
+   "Die Pivot-Tabelle",
+   "Die Zielwertsuche rechnet rückwärts von einem gewünschten Ergebnis auf den benötigten Eingabewert."
+  ],
+  [
+   "Du lässt dir von KI eine Excel-Formel erzeugen. Wie testest du sie vor dem produktiven Einsatz?",
+   "An einem kleinen Ausschnitt mit erfundenen Werten selbst nachrechnen",
+   "Du überträgst sie sofort auf alle Daten und achtest nur auf Fehlermeldungen",
+   "Du lädst echte Kundendaten hoch, damit das Modell die Datei prüft",
+   "Ein klein nachrechenbarer Ausschnitt zeigt Fehler, ohne echte Kundendaten hochzuladen."
+  ]
+ ],
+ "5": [
+  [
+   "Du hast wenig Ideen für neue Beiträge. Wo holst du sie am ehesten für deinen Betrieb her?",
+   "Aus echten Kundenfragen, gelösten Fällen und deiner täglichen Arbeit",
+   "Aus erfundenen Trends ohne Bezug zu deinen eigenen Kunden und Aufgaben",
+   "Ausschließlich aus fremden Beiträgen, deren Texte du ungeprüft übernimmst",
+   "Authentisches Material aus deiner Arbeit liefert relevante und belegbare Inhalte."
+  ],
+  [
+   "Du willst festlegen, auf welchen Kanälen du präsent bist. Wie gehst du vor?",
+   "Du fragst deine letzten Kunden und wählst einen Hauptkanal mit höchstens einem weiteren",
+   "Du erschliesst alle Kanäle gleichzeitig, weil du damit niemanden verpassen kannst",
+   "Du wählst ausschließlich nach der Beliebtheit des Werkzeugs, nicht nach deiner Zielgruppe",
+   "Kundenverhalten und ein fokussierter Kanalmix sind hilfreicher als möglichst große Verbreitung."
+  ],
+  [
+   "Du möchtest einen Beitrag auf verständliche und prägnante Form prüfen. Welcher einfache Test hilft?",
+   "Den Text laut lesen und an Stellen kürzen, an denen du stolperst",
+   "Den Text möglichst lang machen, damit alle denkbaren Details enthalten sind",
+   "Nur die Anzahl der Emojis und Hashtags zählen und danach entscheiden",
+   "Beim lauten Lesen fallen verschachtelte oder unnötige Formulierungen auf."
+  ],
+  [
+   "Du erzeugst ein Bild für einen Social-Media-Beitrag. Was prüfst du vor der Veröffentlichung?",
+   "Hände, Schrift und Logos sowie die Einwilligungen abgebildeter Personen",
+   "Nur die Dateigröße, weil erzeugte Motive keine weiteren Rechte auslösen können",
+   "Nur die Farbwelt, weil technische Bildfehler für die Veröffentlichung unwichtig sind",
+   "Bild-KI kann Details verzerren; zusätzlich gelten Rechte und Einwilligungen der abgebildeten Personen."
+  ],
+  [
+   "Du willst herausfinden, ob deine Social-Media-Aktivitäten neue Kunden bringen. Welche Information passt am ehesten?",
+   "Neue Kunden danach fragen, wie sie auf dich aufmerksam wurden",
+   "Die Zahl der erstellten Entwürfe mit der Zahl der gespeicherten Bilder vergleichen",
+   "Die Länge deiner Beiträge mit der Anzahl deiner veröffentlichten Kanäle vergleichen",
+   "Die Herkunft neuer Kunden zeigt eher Geschäftswirkung als reine Produktionsmengen."
+  ],
+  [
+   "Du hast mehrere Beitragsideen und möchtest sie priorisieren. Wonach sortierst du?",
+   "Nach Kundennutzen, Kapazität und Veröffentlichungsziel",
+   "Nach der Länge der Idee und der Zahl der Hashtags",
+   "Nach dem schönsten Werkzeuglogo und dem ersten Einfall",
+   "Nutzen und machbare Planung helfen bei der Priorität."
+  ]
+ ],
+ "6": [
+  [
+   "Du zeichnest deinen Ablauf in drei Spalten: kommt rein, wird bearbeitet, geht raus. Wo vermutest du die Zeitfresser?",
+   "An den Übergängen zwischen den Spalten",
+   "In den Spalten, weil dort die eigentliche Arbeit liegt",
+   "Am Ende, weil dort die Abrechnung steht",
+   "Zwischen den Schritten entstehen oft Warten, Nachfassen und Übertragen."
+  ],
+  [
+   "Welcher Vorgang eignet sich am ehesten für deinen ersten KI-Piloten?",
+   "Ein wöchentlich wiederkehrender Ablauf mit gleichen Schritten",
+   "Eine einmalige Strategieentscheidung ohne nachvollziehbare Schritte",
+   "Eine Zahlungsfreigabe, die ohne Prüfperson auskommen muss",
+   "Wiederkehrend und gleichartig lässt sich ein Pilot gut abgrenzen und auswerten."
+  ],
+  [
+   "Niemand in deinem Team kann den aktuellen Ablauf vollständig erklären. Was tust du zuerst?",
+   "Du ordnest die Schritte, bevor du KI einsetzt",
+   "Du wählst sofort das umfangreichste Werkzeug",
+   "Du automatisierst den Ablauf ohne Dokumentation",
+   "Ohne verständlichen Ablauf kannst du weder prüfen noch steuern."
+  ],
+  [
+   "Dein befristeter Pilot ist zu Ende. Welche Ergebnisoffenheit ist richtig?",
+   "Du entscheidest anhand der Zahlen: ausbauen, ändern oder beenden",
+   "Du rollst ihn aus, weil ein Pilot ohnehin immer erfolgreich sein muss",
+   "Du lässt ihn weiterlaufen, ohne einen Endtermin zu setzen",
+   "Ein Pilot endet mit einer Entscheidung; Beenden kann eine Erkenntnis sein."
+  ],
+  [
+   "Du übernimmst eine Idee aus einer fremden Branche. Was ist am ehesten übertragbar?",
+   "Der Grundablauf mit seinen Übergaben",
+   "Das branchspezifische Werkzeug ganz ohne Anpassung",
+   "Die Branchenbezeichnung allein für deine Werbung",
+   "Der Ablauf kann passen; fachliche Details musst du gesondert prüfen."
+  ],
+  [
+   "Du suchst Beispiele für deinen Piloten. Welche sind am brauchbarsten?",
+   "Echte, erlaubte Fälle mit klaren Schritten",
+   "Erfundene Fälle ohne Bezug zu deinem Arbeitsalltag",
+   "Nur Screenshots ohne Erklärung der Schritte",
+   "So prüfst du Ablauf und Ergebnis an deinem eigenen Kontext."
+  ]
+ ],
+ "7": [
+  [
+   "Du willst ein Ziel erreichen lassen und das System soll Schritte und Werkzeuge selbst wählen. Was beschreibst du?",
+   "Einen Agenten mit klar begrenztem Ziel",
+   "Einen festen Ablauf mit immer gleichen Schritten",
+   "Einen Skill, der nur auf Zuruf antwortet",
+   "Ein Agent entscheidet selbst; ein fester Ablauf geht vorgegebene Schritte."
+  ],
+  [
+   "Du willst deinen Skill später ändern und weitergeben. Wie legst du ihn am besten ab?",
+   "Als normale Textdatei mit Datum und klarem Namen",
+   "Nur als unveränderlicher Chatverlauf ohne eigene Kopie",
+   "Als verschlüsselte Datei, die niemand mehr öffnen kann",
+   "Eine nachvollziehbare Textdatei lässt sich versionieren und weitergeben."
+  ],
+  [
+   "Dein Agent soll Kundenmails versenden. Welcher Testfall deckt den wichtigsten Fehler ab?",
+   "Eine Mail an eine falsche Empfängeradresse im Testkonto",
+   "Eine besonders lange Mail ohne Anhang im Testkonto",
+   "Dieselbe Mail zweimal an dein eigenes Postfach",
+   "So siehst du vor dem Versand, ob Empfänger und Aktion stimmen."
+  ],
+  [
+   "Dein Ablauf bricht still ab und niemand merkt es. Was richtest du ein?",
+   "Eine geprüfte Fehlermeldung an eine zuständige Person",
+   "Ein stilles Überspringen des fehlgeschlagenen Schritts",
+   "Eine größere Rechtevergabe für den nächsten automatisierten Versuch",
+   "Der stille Ausfall ist gefährlich; Meldung und Zuständigkeit müssen getestet sein."
+  ],
+  [
+   "Dein Skill liefert bei identischem Auftrag schwankende Qualität. Was prüfst du zuerst?",
+   "Ob dem Modell Kontext oder klare Angaben fehlen",
+   "Ob dem Team mehr Rechte für den Skill nötig werden",
+   "Ob du den Skill ohne neue Testfälle veröffentlichst",
+   "Schwankungen haben oft fehlende Information als Ursache, nicht zu viele Rechte."
+  ],
+  [
+   "Dein Agent ruft immer wieder dasselbe Werkzeug auf. Welche Kontrolle begrenzt die Schleife?",
+   "Du protokollierst Schritte und setzt ein Limit",
+   "Du schreibst die Anweisung ohne Prüfung in den Skill",
+   "Du erhöhst die Rechte für den nächsten Aufruf",
+   "Protokoll und Limit machen wiederholte Fehlversuche sichtbar und stoppbar."
+  ]
+ ],
+ "8": [
+  [
+   "Du änderst eine Überschrift, aber der Browser zeigt weiter den alten Text. Was prüfst du zuerst?",
+   "Ob du die Datei gespeichert und neu geladen hast",
+   "Ob die Datei unter einem anderen Namen gespeichert ist",
+   "Ob das Repository privat oder öffentlich ist",
+   "Der übliche Dreischritt lautet: ändern, speichern, neu laden."
+  ],
+  [
+   "Eine erzeugte Funktion verhält sich falsch. Welche Angaben gibst du dem Coding-Assistenten?",
+   "Fehlermeldung, Erwartung und tatsächliches Verhalten",
+   "Nur die Aufforderung, die ganze Seite zu verschönern",
+   "Nur den allgemeinen Hinweis, dass irgendetwas nicht klappt",
+   "Mit Meldung, Erwartung und Ist-Verhalten lässt sich der Fehler eingrenzen."
+  ],
+  [
+   "Deine Seite hat am Desktop drei Spalten, am Handy soll sie einspaltig sein. Wie prüfst du das?",
+   "Du testest am echten Telefon mit Daumen und Tastatur",
+   "Du prüfst nur am großen Monitor mit vergrößerter Schrift",
+   "Du vertraust allein auf die hübsche Vorschau im Editor",
+   "Responsive heißt nicht nur umbrechen; Bedienung am Gerät zählt."
+  ],
+  [
+   "Du rufst mit JavaScript eine API ab. Der Dienst ist kurz nicht erreichbar. Was baust du ein?",
+   "Einen Fehlerfall mit einer verständlichen Meldung",
+   "Die Annahme, dass jede Anfrage erfolgreich endet",
+   "Eine Endlosschleife ohne Pause, Limit und Fehlermeldung",
+   "Ohne Fehlerfall bleibt die Seite bei einem Ausfall leer oder irreführend."
+  ],
+  [
+   "Du willst deine erste geschäftliche Webseite live stellen. Was gehört zur Vorbereitung?",
+   "Impressum, Datenschutz und geprüfte Inhalte",
+   "Nur eine Domain und ein ansprechendes Layout",
+   "Eine Erfolgsgarantie für alle zukünftigen Kunden",
+   "Geschäftliche Seiten brauchen rechtlich und inhaltlich geklärte Grundlagen."
+  ],
+  [
+   "Dein Button soll anders aussehen, aber weiterhin dieselbe Aktion auslösen. Was änderst du?",
+   "Nur das CSS für Aussehen und Abstände",
+   "Die HTML-Struktur und die verknüpfte Funktion",
+   "Den Seitentitel und die Domain-Adresse",
+   "HTML beschreibt Struktur und Inhalt, CSS das Aussehen."
+  ]
+ ],
+ "9": [
+  [
+   "Dein Chatbot auf der Webseite beantwortet Kundenfragen. Welche Transparenz sollst du vorsehen?",
+   "Du machst den KI-Einsatz für Nutzer erkennbar",
+   "Du versteckst den KI-Einsatz nur im Impressum",
+   "Du kennzeichnest den Chatbot erst auf Beschwerde",
+   "Nutzer sollen von Anfang an erkennen, dass sie mit einer KI schreiben."
+  ],
+  [
+   "Dein Werkzeug sortiert Bewerbungen nach Eignung vor. Wie stuft du den Einsatzzweck ein?",
+   "Als Hochrisiko mit den entsprechenden Pflichten",
+   "Als verboten, weil jede Vorauswahl unzulässig ist",
+   "Als gering, weil dabei nur Texte verarbeitet werden",
+   "Bewerbungen filtern ist ein typisches Hochrisiko-Beispiel."
+  ],
+  [
+   "Dein Werkzeug soll die Emotionen der Mitarbeitenden am Arbeitsplatz auswerten. Wie gehst du damit um?",
+   "Du prüfst die verbotenen Praktiken und Ausnahmen",
+   "Du stufe die Auswertung als geringes Risiko ein",
+   "Du erlaubst sie nach einem kurzen internen Test",
+   "Emotionen am Arbeitsplatz sind grundsätzlich verboten; medizinische oder sicherheitstechnische Ausnahmen separat prüfen."
+  ],
+  [
+   "Dein Werkzeug ist nicht als Hochrisiko eingeordnet, verarbeitet aber Kundennamen. Was prüfst du zusätzlich?",
+   "DSGVO mit Rechtsgrundlage, Zweck und Sicherheit",
+   "Nur die Risikostufe des Werkzeugnamens",
+   "Nur Preis und Farben der gesamten Benutzeroberfläche",
+   "KI-Verordnung und Datenschutz prüfen getrennt System und Daten."
+  ],
+  [
+   "Du lässt ein KI-System Kunden automatisch ablehnen. Was ist richtig?",
+   "Du lässt einen Menschen vor der Entscheidung wirklich prüfen",
+   "Du überträgt die Entscheidung und Verantwortung ganz an das Modell",
+   "Du protokollierst die Entscheidung, ohne sie selbst zu prüfen",
+   "Bei Hochrisiko-Systemen nach der KI-Verordnung sind menschliche Kontrollen besonders wichtig."
+  ],
+  [
+   "Du hast Mitarbeitende in den KI-Einsatz eingewiesen. Was dokumentierst du?",
+   "Wer was wann geschult wurde und wann Auffrischung geplant ist",
+   "Nur der Name des Werkzeuganbieters und dessen Preis",
+   "Nichts, weil eine Einwilligung die Schulung und Dokumentation ersetzt",
+   "Dokumentierte Kompetenz macht Schulung und Auffrischung nachprüfbar."
+  ]
+ ],
+ "10": [
+  [
+   "Du willst herausfinden, ob Kunden ein KI-Angebot wirklich brauchen. Wie startest du?",
+   "Du sprichst mit Kunden über das Problem ohne Verkaufsdruck",
+   "Du präsentierst sofort deinen fertigen Pilot mit hohen Versprechen",
+   "Du kaufst erst das Werkzeug und suchst danach Kunden",
+   "Zuerst zählt das echte Problem, nicht deine Lieblingslösung."
+  ],
+  [
+   "Du planst einen KI-Dienst. Welche Kernfrage klärst du vor dem Bau?",
+   "Wer bezahlt dafür und warum gerade bei dir",
+   "Welches Werkzeug gerade die meisten Schlagzeilen macht",
+   "Wie du eine Erfolgsgarantie in die Werbung schreibst",
+   "Ohne zahlende Kunden und einen klaren Nutzen bleibt es ein Experiment."
+  ],
+  [
+   "Dein KI-Dienst soll dauerhaft laufen. Welche drei Eigenschaften prüfst du?",
+   "Zuverlässigkeit, einfache Bedienung und fortlaufende Pflege",
+   "Viele Follower, ein schönes Logo und ein teures Abo",
+   "Einmal bauen, nie testen und den Betrieb ohne Dokumentation fortführen",
+   "Zuverlässigkeit, Bedienung und Pflege müssen gemeinsam passen."
+  ],
+  [
+   "Du kalkulierst deinen KI-Dienst. In welche drei Kostenarten sortierst du?",
+   "Einmalig, laufend und Nacharbeit nach Änderungen",
+   "Nur Lizenz, Werbung und private Anschaffungen",
+   "Ausschließlich Einmalzahlungen ohne laufende oder spätere Kosten",
+   "Auch spätere Änderungen und Nacharbeit gehören in die Kalkulation."
+  ],
+  [
+   "Dein Vier-Wochen-Plan braucht einen klaren Zielsatz. Aus welchen drei Teilen besteht er?",
+   "Vorgang, Messwert und Entscheidungstermin",
+   "Werkzeugname, Firmenlogo und Werbeslogan",
+   "Budget, Uhrzeit und Lieblingsthema des Teams",
+   "Der Zielsatz macht Vorgang, Erfolg und Endpunkt prüfbar."
+  ],
+  [
+   "Dein KI-Dienst verursacht laufende Verbrauchskosten. Wie verhinderst du eine böse Überraschung?",
+   "Du setzt Warnschwellen und prüfst den Verbrauch regelmäßig",
+   "Du wartest auf die Monatsrechnung und reagierst erst dann darauf",
+   "Du erhöhst das Limit, damit der Dienst niemals stoppt",
+   "Frühe Warnschwellen machen Kosten steuerbar, bevor sie explodieren."
+  ]
+ ],
+ "31": [
+  [
+   "Du möchtest einer schlichten HTML-Seite ohne viel eigenes CSS ein ordentliches Aussehen geben. Was leistet Pico?",
+   "Es gestaltet normales HTML von selbst, ganz ohne Klassen im Markup",
+   "Es liefert nur Farb- und Abstandsvariablen für das eigene Stylesheet",
+   "Es bringt fertige Knöpfe und Dialoge als Zusatzpaket mit",
+   "Pico gestaltet semantisches HTML über eigene Stilregeln, ohne dass du Klassen vergibst."
+  ],
+  [
+   "Dein per CDN geladenes Skript startet, bevor die Seitenelemente vorhanden sind. Was behebt das?",
+   "Das Attribut defer am Skript-Tag setzen",
+   "Das Attribut integrity am Skript-Tag setzen",
+   "Das Skript mit fester Versionsnummer neu verlinken",
+   "defer lässt das Skript erst nach dem Aufbau der Seite laufen; integrity prüft nur die Dateiintegrität."
+  ]
+ ],
+ "32": [
+  [
+   "Du willst einen neuen API-Endpunkt mit Testdaten aufrufen. Was prüfst du vorher?",
+   "Endpunkt, Parameter und Berechtigung prüfen",
+   "Nur den Modellnamen und die Antwortzeit",
+   "Nur das Layout der Ergebnisseite",
+   "Doku, Testdaten und Rechte gehören vor den ersten Aufruf."
+  ],
+  [
+   "Die KI hat dir Code für einen API-Aufruf geschrieben. Wie prüfst du die Antwortfelder im Code?",
+   "Du vergleichst die Feldnamen mit der Originaldokumentation des Anbieters",
+   "Du lässt dir die Feldnamen vom Modell in einem zweiten Durchgang bestätigen",
+   "Du prüfst nur, ob der Aufruf mit Status 200 antwortet",
+   "Erfundene Feldnamen sind ein typischer KI-Fehler; maßgeblich ist nur die Originaldoku."
+  ]
+ ],
+ "33": [
+  [
+   "Du lässt zwei Agenten mit unterschiedlichen Regeldateien arbeiten. Worauf achtest du?",
+   "Regeln aufeinander abstimmen, sonst entstehen inkonsistente Ergebnisse",
+   "Jeden Agenten ohne gemeinsame Regeln arbeiten lassen",
+   "Regeln absichtlich widersprüchlich lassen und dem Modell überlassen",
+   "Widersprüchliche Vorgaben führen zu unzuverlässigen Ergebnissen."
+  ],
+  [
+   "Wie wählst du das Modell für eine Agentenaufgabe aus?",
+   "Nach Aufgabe, Rechten und Budget auslegen",
+   "Immer das stärkste Modell ohne Prüfung nutzen",
+   "Immer das billigste Modell ohne Rücksicht auf das Ziel",
+   "Die Aufgabe bestimmt, welche Modellstärke ausreichend ist."
+  ]
+ ],
+ "34": [
+  [
+   "Die Adresse deines Webhooks ist bekannt geworden. Was schützt den Ablauf jetzt noch?",
+   "Jeden Aufruf gegen ein Geheimnis oder eine Signatur prüfen",
+   "Die Adresse deutlich länger und mit zufälligen Zeichen machen",
+   "Den Webhook nur noch außerhalb der Bürozeiten aktivieren",
+   "Wer die Adresse kennt, kann sie aufrufen; nur eine Signatur prüft die Herkunft."
+  ],
+  [
+   "Du willst die Kosten einer Automation senken. Was prüfst du zuerst?",
+   "Ob unwichtige Ereignisse früh gefiltert werden",
+   "Ob du jeden Schritt doppelt anlegst",
+   "Ob du den Laufverlauf vollständig löschst",
+   "Frühe Filter verhindern unnötige Folgeschritte."
+  ]
+ ],
+ "35": [
+  [
+   "Dein KI-generiertes Produktbild zeigt Zubehör, das nicht im Paket liegt. Welche Folge droht dir?",
+   "Rücksendungen und Ärger, weil Bild und gelieferte Ware auseinanderfallen",
+   "Kaum Folgen, solange das Bild hochwertig und professionell aussieht",
+   "Nur eine schlechtere Platzierung in der Produktsuche deines Shops",
+   "Produktbilder dürfen Kunden nicht täuschen; Bild und gelieferte Ware müssen übereinstimmen."
+  ],
+  [
+   "Du hast zwölf Bilder für eine Kampagnen-Serie erzeugt. Wie findest du Ausreißer am zuverlässigsten?",
+   "Alle Bilder nebeneinanderlegen und im direkten Vergleich ansehen",
+   "Jedes Bild für sich öffnen und nacheinander auf kleine Fehler prüfen",
+   "Nur das erste und das letzte Bild nebeneinanderlegen",
+   "Einzeln gesehen fallen Abweichungen kaum auf; erst der Vergleich zeigt sie."
+  ]
+ ],
+ "36": [
+  [
+   "Wann erzeugst du mit der Video-KI das eigentliche Filmmaterial?",
+   "Erst wenn pro Szene Bild, Satz und Dauer im Storyboard stehen",
+   "Sofort nach dem ersten Skizzenentwurf, um viel Zeit zu sparen",
+   "Parallel zum Skript, damit Erzeugung und Text sich nicht aufhalten",
+   "Frühe Storyboard-Änderungen sind billiger als nachträglich erzeugtes Filmmaterial."
+  ],
+  [
+   "Du brauchst ein Diagramm im Erklärvideo, das später leicht korrigiert werden soll. Was ist wartungsarm?",
+   "Das Diagramm als HTML und CSS bauen statt als Video erzeugen",
+   "Das Diagramm in einem Zug als fertiges Video generieren lassen",
+   "Das Diagramm als Screenshot in alle betroffenen Szenen kopieren",
+   "Web-Bausteine bleiben scharf und lassen sich einfach ändern."
+  ]
+ ],
+ "37": [
+  [
+   "Du veröffentlichst ein Bild in einem Social-Media-Beitrag. Welcher Zusatz macht es für mehr Menschen nutzbar?",
+   "Ein aussagekräftiger Alternativtext",
+   "Eine größere Dateigröße",
+   "Mehr Emojis im Bild",
+   "Alternativtext beschreibt den Bildinhalt für Screenreader."
+  ],
+  [
+   "Du baust einen Newsletter. Welche Punkte gehören zu einer transparenten Praxis?",
+   "Nachweisbare Einwilligung und leichte Abmeldung",
+   "Gekaufte Adressen mit voreingestellten Kästchen",
+   "Abmeldelink weglassen, um Abonnenten zu halten",
+   "Transparenz und Kontrolle für Empfänger sind Grundbestandteile."
+  ]
+ ],
+ "38": [
+  [
+   "Du verkaufst Shirts im Print-on-Demand-Verfahren ohne eigenes Lager. Was tust du trotzdem?",
+   "Ein Muster bestellen, weil der Druck in anderen Farben ausfällt",
+   "Direkt mit dem ersten Kundenauftrag loslegen und nachbessern",
+   "Nur die Druckdateien prüfen und auf ein Muster verzichten",
+   "Ohne bestelltes Muster entdeckst du Farb- und Qualitätsabweichungen zu spät."
+  ],
+  [
+   "Du lässt dein E-Book ins Französische übersetzen. Was musst du zusätzlich zur Übertragung leisten?",
+   "Beispiele, Währungen und regionale Hinweise anpassen",
+   "Nichts, eine gute Übersetzung überträgt alles richtig",
+   "Die Überschriften kürzen, damit der Text platzsparender wird",
+   "Lokalisierung bedeutet mehr als die Übertragung der Sprache."
+  ]
+ ],
+ "41": [
+  [
+   "Du sollst Fehler in deiner KI-App protokollieren. Welche Daten gehören nicht in den Log?",
+   "Passwörter, Schlüssel und Kundendaten",
+   "Fehlerzeit und technische Anfrage-ID",
+   "Eine verständliche technische Fehlermeldung",
+   "Logs dürfen keine Zugänge oder sensiblen Kundendaten enthalten."
+  ],
+  [
+   "Du planst ein KI-System, das das Verhalten von Beschäftigten umfassend bewertet. Welche Prüfung ist besonders wichtig?",
+   "Ob eine Datenschutz-Folgenabschätzung erforderlich ist",
+   "Ob die Geschäftsleitung eine Einwilligung erteilt",
+   "Ob der Anbieter einen AV-Vertrag abgeschlossen hat",
+   "Bei umfassender Verhaltensbewertung ist die Folgenabschätzung besonders wichtig."
+  ]
+ ],
+ "42": [
+  [
+   "Du willst eine Sicherheitslücke beim System eines Partners ohne Auftrag testen. Was ist richtig?",
+   "Ohne ausdrückliche Erlaubnis nicht testen",
+   "Nur mit einer Meldung an den Partner testen",
+   "Testen, wenn der Partner die Lücke kennt",
+   "Fremde Systeme nur mit ausdrücklicher Erlaubnis und klaren Regeln testen."
+  ],
+  [
+   "Du richtest für das Team die Anmeldung mit zweitem Faktor ein. Wo startest du?",
+   "Im Mailpostfach, weil viele Zugänge über E-Mail zurückgesetzt werden können",
+   "In der Buchhaltung, weil dort die Zahlungen und Verträge laufen",
+   "Bei den privaten Accounts der Mitarbeitenden, die am häufigsten genutzt werden",
+   "Das Mailpostfach ist oft der Schlüssel zu anderen Konten und gehört zuerst geschützt."
+  ]
+ ],
+ "43": [
+  [
+   "Du willst den Telefonassistenten für ausgehende Werbeanrufe nutzen. Was klärst du vorher?",
+   "Einwilligung und zulässige Anrufsregeln prüfen",
+   "Nur einen KI-Hinweis zu Beginn des Anrufs",
+   "Eine nachträgliche Einwilligung bei Beschwerden",
+   "Vor ausgehender Werbung müssen Einwilligung und Anrufsregeln geklärt werden."
+  ],
+  [
+   "Dein Chatbot besteht deinen Test mit klaren Standardfragen. Was ergänzt du für den Praxistest?",
+   "Auch unhöfliche und unklare Fälle in denselben Test aufnehmen",
+   "Nur zusätzliche klare Standardfragen mit ähnlichem Wortlaut",
+   "Den Test streichen, wenn die Standardfälle bereits bestehen",
+   "Realer Betrieb bringt unklare und unhöfliche Eingaben; der Test muss sie abbilden."
+  ]
+ ],
+ "44": [
+  [
+   "Wie lässt du dir eine Besprechung mit der KI auswerten?",
+   "Als drei Listen: Entscheidungen, Aufgaben und offene Fragen",
+   "Als eine kurze Zusammenfassung in Fließtext",
+   "Als vollständiges Transkript ohne weitere Struktur",
+   "Drei Listen machen Entscheidungen, Aufgaben und offene Punkte direkt nutzbar."
+  ],
+  [
+   "Dein Browser-Agent soll ein Formular ausfüllen. Wo testest du den ersten Lauf?",
+   "In einer Testumgebung mit freigegebenen Testdaten",
+   "Direkt im Live-Kundenkonto ohne Protokoll",
+   "Im Hauptprofil mit Banking und Admin-Rechten",
+   "Testumgebung und Testdaten begrenzen den Schaden."
+  ]
+ ],
+ "45": [
+  [
+   "Dein Modell lernt die Trainingsbeispiele gut, scheitert aber bei neuen Fällen. Welches Problem liegt nahe?",
+   "Overfitting: Es passt zu stark auf die Trainingsdaten",
+   "Unterüberwachtes Lernen ohne Zielwerte",
+   "Zu wenige Tokens im Kontextfenster",
+   "Prüfe die Verallgemeinerung mit getrennten Testdaten."
+  ],
+  [
+   "Dein Modell soll defekte Maschinen früh erkennen. Falsche Alarme sind ärgerlich, eine übersehene Störung ist teuer. Welche Kennzahl priorisierst du?",
+   "Recall: möglichst viele echte Störungen erkennen",
+   "Precision: möglichst wenige falsche Alarme auslösen",
+   "Accuracy: insgesamt möglichst viele richtige Vorhersagen",
+   "Bei teuren Fehlschlägen zählt Recall; Precision wäre wichtig, wenn falsche Alarme das Hauptproblem sind."
   ]
  ]
 }
