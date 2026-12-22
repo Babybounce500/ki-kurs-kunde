@@ -66,5 +66,5 @@
       else if (!e.shiftKey && i === el.length - 1) { e.preventDefault(); el[0].focus(); }
     }
   });
-  matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches && menue.classList.contains('offen')) setze(false); });
+  matchMedia('(min-width:1100px)').addEventListener('change', e => { if (e.matches && menue.classList.contains('offen')) setze(false); });
 })();

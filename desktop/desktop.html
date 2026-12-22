@@ -1,10 +1,10 @@
 
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KI-Kurs Desktop</title>
     <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon.png">
     <link rel="manifest" href="manifest.json">
@@ -3661,7 +3661,7 @@
         const MAX_ACTIVE_IMAGE_LOADS = 24;
 
         function openImageExplorer() {
-            window.location.href = 'The-ICON.html';
+            openExplorer();
         }
 
         function openImageViewer(imageId) {
@@ -4832,7 +4832,7 @@
         pruneRemovedToolPins();
         renderTray();
         if (window.location.hash === '#images') {
-            window.location.replace('The-ICON.html');
+            openExplorer();
         } else {
             render();
         }

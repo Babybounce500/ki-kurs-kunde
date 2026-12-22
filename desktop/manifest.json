@@ -1,7 +1,7 @@
 {
  "name": "KI-Kurs Desktop",
  "short_name": "KI-Kurs",
- "start_url": "./index.html",
+ "start_url": "./desktop.html",
  "display": "standalone",
  "background_color": "#07101f",
  "theme_color": "#07101f",

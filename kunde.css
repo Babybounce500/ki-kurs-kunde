@@ -91,7 +91,7 @@ a.karte:hover{border-color:var(--akzent);transform:translateY(-2px)}
 .feld{display:block;margin-bottom:16px}
 .feld span{display:block;font-size:14px;color:var(--gedaempft);margin-bottom:6px}
 .feld input{width:100%;min-height:var(--tap);background:var(--bg-tief);border:1px solid var(--linie);border-radius:var(--r);padding:0 14px;color:var(--text);font:16px var(--sans)}
-.feld input:focus{border-color:var(--akzent);outline:none;box-shadow:0 0 0 3px rgba(106,169,244,.3)}
+.feld input:focus{border-color:var(--akzent);outline:2px solid var(--akzent);outline-offset:2px}
 .kapitel{list-style:none;border:1px solid var(--karte-hoch);border-radius:var(--r-gross);overflow:hidden}
 .kapitel li+li{border-top:1px solid var(--karte-hoch)}
 .kapitel a{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 16px;color:var(--text);text-decoration:none}

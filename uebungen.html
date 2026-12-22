@@ -1491,4 +1491,4 @@ document.querySelectorAll('.p button').forEach(b=>b.onclick=()=>{
     sek.forEach(function(s){io.observe(s)});
   }
 })();
-</script></body></html>
+</script><script>document.querySelectorAll('textarea:not([aria-label])').forEach(function(x,i){x.setAttribute('aria-label','Eingabefeld '+(i+1)+': '+((x.getAttribute('placeholder')||'Notiz').slice(0,60)))});</script></body></html>
