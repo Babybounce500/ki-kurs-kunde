@@ -4052,9 +4052,9 @@
                     <span>${escapeHtml(shortcut.title)}</span>
                 </button>
             `;
-            const reihenfolge = ['Core Utilities', 'Chatbots', 'IDE-Agents', 'IDE-Workshell & Editor', 'Dokumente', 'Recht (LEX-VEKTOR)', 'Kursbereiche'];
+            const reihenfolge = ['Chatbots', 'IDE-Agents', 'IDE-Workshell & Editor', 'Dokumente', 'Recht (LEX-VEKTOR)', 'Kursbereiche'];
             const titel = { 'Kursbereiche': 'Kursmaterial', 'Core Utilities': 'Start' };
-            const gruppen = reihenfolge.map(c => [c, shortcuts.filter(s => s.category === c)]).filter(g => g[1].length);
+            const gruppen = reihenfolge.map(c => [c, shortcuts.filter(s => s.category === c || (c === 'Chatbots' && s.category === 'Core Utilities'))]).filter(g => g[1].length);
             document.getElementById('desktopShortcuts').innerHTML = gruppen.map(([c, liste]) =>
                 `<section class="ds-gruppe" aria-label="${titel[c] || c}"><h2>${titel[c] || c}</h2><div class="ds-raster">${liste.map(kachel).join('')}</div></section>`).join('');
         }

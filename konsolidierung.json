@@ -2,7 +2,7 @@
  {
   "id": "coding",
   "name": "Webentwicklung mit KI: Frameworks, APIs und Hosting",
-  "dauer": 819.42,
+  "dauer": 818.94,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_coding.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_coding.vtt",
   "teile": [
@@ -10,21 +10,21 @@
     "nr": 31,
     "name": "Frameworks und CDN",
     "offset": 0.0,
-    "dauer": 341.73,
+    "dauer": 341.58,
     "anzeige": 11
    },
    {
     "nr": 39,
     "name": "LLM-APIs und Proxy",
-    "offset": 341.73,
-    "dauer": 224.27,
+    "offset": 341.58,
+    "dauer": 224.0,
     "anzeige": 12
    },
    {
     "nr": 40,
     "name": "RAG, Vektoren, CRUD und Hosting",
-    "offset": 566.0,
-    "dauer": 253.4,
+    "offset": 565.58,
+    "dauer": 253.33,
     "anzeige": 13
    }
   ]
@@ -32,7 +32,7 @@
  {
   "id": "vibe-backend",
   "name": "Vibe Coding: Backend und Server",
-  "dauer": 1311.82,
+  "dauer": 1311.19,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_vibe-backend.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_vibe-backend.vtt",
   "teile": [
@@ -40,7 +40,7 @@
     "nr": 50,
     "name": "Backend und Server für Vibe Coder",
     "offset": 0.0,
-    "dauer": 1311.8,
+    "dauer": 1311.17,
     "anzeige": 15
    }
   ]
@@ -48,7 +48,7 @@
  {
   "id": "vibe-sprachen",
   "name": "Vibe Coding: JavaScript, Python, Node.js und Express",
-  "dauer": 1568.62,
+  "dauer": 1567.94,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_vibe-sprachen.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_vibe-sprachen.vtt",
   "teile": [
@@ -56,28 +56,28 @@
     "nr": 51,
     "name": "JavaScript und TypeScript für Vibe Coder",
     "offset": 0.0,
-    "dauer": 377.07,
+    "dauer": 376.75,
     "anzeige": 16
    },
    {
     "nr": 52,
     "name": "Python für Vibe Coder",
-    "offset": 377.07,
-    "dauer": 389.87,
+    "offset": 376.75,
+    "dauer": 389.63,
     "anzeige": 17
    },
    {
     "nr": 53,
     "name": "Node.js für Vibe Coder",
-    "offset": 766.94,
-    "dauer": 387.07,
+    "offset": 766.38,
+    "dauer": 387.0,
     "anzeige": 18
    },
    {
     "nr": 54,
     "name": "Express und Proxys für Vibe Coder",
-    "offset": 1154.01,
-    "dauer": 414.6,
+    "offset": 1153.38,
+    "dauer": 414.54,
     "anzeige": 19
    }
   ]
@@ -85,7 +85,7 @@
  {
   "id": "agenten",
   "name": "Agenten und Automation",
-  "dauer": 970.15,
+  "dauer": 969.6,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_agenten.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_agenten.vtt",
   "teile": [
@@ -93,21 +93,21 @@
     "nr": 32,
     "name": "APIs, MCP und Connectoren",
     "offset": 0.0,
-    "dauer": 346.73,
+    "dauer": 346.58,
     "anzeige": 21
    },
    {
     "nr": 33,
     "name": "Mehrere Agenten führen",
-    "offset": 346.73,
-    "dauer": 314.33,
+    "offset": 346.58,
+    "dauer": 314.13,
     "anzeige": 22
    },
    {
     "nr": 34,
     "name": "Automationen mit n8n und Zapier",
-    "offset": 661.06,
-    "dauer": 309.07,
+    "offset": 660.71,
+    "dauer": 308.88,
     "anzeige": 23
    }
   ]
