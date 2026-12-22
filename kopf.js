@@ -7,7 +7,7 @@
   const PFAD = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
   const MENUE = [
     { gruppe: '', punkte: [
-      ['kurs', 'Kurs', 'kurs.html'], ['uebungen', 'Übungen', 'uebungen.html'], ['handbuecher', 'Handbücher', 'handbuecher.html'],
+      ['kurs', 'Kurs', 'kurs.html'], ['tutorial', 'Tutorial', 'tutorial.html'], ['uebungen', 'Übungen', 'uebungen.html'], ['handbuecher', 'Handbücher', 'handbuecher.html'],
       ['selbsttest', 'Selbsttest', 'selbsttest.html'], ['prompts', 'Prompts', 'prompts.html'], ['templates', 'Templates', 'templates.html'],
       ['ebooks', 'E-Books', 'ebooks.html'], ['tools', 'Tools', 'tools.html']
     ] }
