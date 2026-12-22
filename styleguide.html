@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171c29">
+<meta name="robots" content="noindex">
+<title>Designvorlage – KI-Kurs Kundenversion</title>
+<link rel="stylesheet" href="kunde.css">
+</head>
+<body data-aktiv="kurs">
+<main>
+  <div class="seite">
+    <div class="seitenkopf">
+      <span class="augenbraue">Designvorlage</span>
+      <h1>Ein Stil für den ganzen Kurs</h1>
+      <p class="lead">Dieselben Farben, dieselbe Schrift, drei Button-Arten und ein Menü. Diese Seite zeigt alle Bausteine, bevor sie auf die echten Seiten kommen.</p>
+      <div class="knopf-reihe"><a class="knopf knopf-haupt knopf-gross" href="#bloecke">Zum Kurs</a><a class="knopf knopf-zweit knopf-gross" href="#knoepfe">Alle Buttons</a></div>
+    </div>
+
+    <section class="abschnitt" id="farben">
+      <div class="abschnitt-kopf"><span class="augenbraue">Grundlagen</span><h2>Farben und Schrift</h2><p class="lead">Ein Hintergrund statt vier. Überschriften in Georgia wie im Original, Fließtext in der Systemschrift.</p></div>
+      <div class="farbfeld">
+        <div><i style="background:#171c29"></i>Hintergrund<br>#171c29</div><div><i style="background:#1f2535"></i>Karte<br>#1f2535</div>
+        <div><i style="background:#2a3145"></i>Karte erhöht<br>#2a3145</div><div><i style="background:#6aa9f4"></i>Akzent<br>#6aa9f4</div>
+        <div><i style="background:#e4e8f1"></i>Text<br>#e4e8f1</div><div><i style="background:#a3acc0"></i>Gedämpft<br>#a3acc0</div>
+        <div><i style="background:#5fd39a"></i>Erfolg<br>#5fd39a</div><div><i style="background:#f2c14e"></i>Hinweis<br>#f2c14e</div>
+      </div>
+      <h3 style="margin-top:24px">Überschrift dritter Ordnung</h3><p>Fließtext in 16 Pixeln mit angenehmem Zeilenabstand. <a href="#farben">Ein Link</a> sieht überall gleich aus. <span class="klein">Kleiner Zusatztext.</span></p>
+    </section>
+
+    <section class="abschnitt" id="knoepfe">
+      <div class="abschnitt-kopf"><span class="augenbraue">Bausteine</span><h2>Buttons</h2><p class="lead">Drei Arten, alle mindestens 44 Pixel hoch, einheitlich abgerundet.</p></div>
+      <div class="knopf-reihe"><button class="knopf knopf-haupt">Hauptaktion</button><button class="knopf knopf-zweit">Zweite Wahl</button><button class="knopf knopf-text">Textlink →</button><button class="knopf knopf-haupt" disabled>Gesperrt</button></div>
+    </section>
+
+    <section class="abschnitt" id="bloecke">
+      <div class="abschnitt-kopf"><span class="augenbraue">Kurs</span><h2>Themenblöcke</h2><p class="lead">Aus 27 Einzelmodulen werden acht Blöcke mit je einem Video-Player und Kapitelliste.</p></div>
+      <div class="raster">
+        <a class="karte" href="#bloecke"><div class="block-bild">KI</div><span class="chip chip-probe" style="align-self:flex-start">Kostenloses Probemodul</span><h3>Sicher bleiben</h3><p>KI-Pannen und KI-Betrug erkennen und richtig reagieren.</p><div class="meta"><span class="chip">26 Folien</span><span class="chip">9 Min.</span></div></a>
+        <a class="karte" href="#bloecke"><div class="block-bild">✎</div><h3>Content und Kreativität</h3><p>Bilder, Video, Social Media, Texte und Geschichten mit KI.</p><div class="meta"><span class="chip">5 Module</span><span class="chip">30 Min.</span></div></a>
+        <a class="karte" href="#bloecke"><div class="block-bild">€</div><h3>Geld und Wohnen</h3><p>Buchhaltung, Immobilien und private Finanzen.</p><div class="meta"><span class="chip">3 Module</span><span class="chip">22 Min.</span></div></a>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="player">
+      <div class="abschnitt-kopf"><span class="augenbraue">Block</span><h2>Player mit Kapiteln</h2></div>
+      <div class="player" role="img" aria-label="Platzhalter für den Video-Player">Video-Player</div>
+      <ul class="kapitel" style="margin-top:16px">
+        <li><a href="#player" aria-current="true"><span class="nr">1</span>Bilder und Design mit KI<span class="dauer">5 Min.</span></a></li>
+        <li><a href="#player"><span class="nr">2</span>Video und Avatare<span class="dauer">5 Min.</span></a></li>
+        <li><a href="#player"><span class="nr">3</span>Social Media mit KI<span class="dauer">4 Min.</span></a></li>
+      </ul>
+    </section>
+
+    <section class="abschnitt" id="formular">
+      <div class="abschnitt-kopf"><span class="augenbraue">Bausteine</span><h2>Hinweis und Formular</h2></div>
+      <div class="hinweis" style="margin-bottom:20px"><strong>Gut zu wissen:</strong> Hinweise haben einen farbigen Rand. Für Warnungen gibt es die gelbe Variante.</div>
+      <div class="hinweis hinweis-warn" style="margin-bottom:20px"><strong>Achtung:</strong> Echte Kundendaten gehören nicht in die KI.</div>
+      <form onsubmit="return false" style="max-width:420px"><label class="feld"><span>Vorname</span><input autocomplete="given-name"></label><label class="feld"><span>Zugangscode</span><input type="password" autocomplete="off"></label><button class="knopf knopf-haupt" style="width:100%">Kurs öffnen</button></form>
+    </section>
+  </div>
+</main>
+<script src="kopf.js"></script>
+</body>
+</html>

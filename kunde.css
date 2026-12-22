@@ -1,0 +1,108 @@
+/* KI-Kurs Kundenversion: ein Designsystem für alle Seiten.
+   Basis: Farben und Georgia-Überschriften des Originals, aber ein Hintergrund, drei Button-Arten, eine Eckenform. */
+:root{
+  --bg:#171c29; --bg-tief:#10141f; --karte:#1f2535; --karte-hoch:#2a3145; --linie:#3b4358;
+  --text:#e4e8f1; --gedaempft:#a3acc0; --akzent:#6aa9f4; --akzent-hell:#8fbdf7; --auf-akzent:#0b1220;
+  --ok:#5fd39a; --warn:#f2c14e; --fehler:#ff7b72;
+  --serif:Georgia,'Times New Roman',serif; --sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:12px; --r-gross:18px; --tap:44px; --breite:1120px; --rand:clamp(16px,4vw,32px);
+  --schatten:0 10px 30px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font:16px/1.6 var(--sans);min-height:100dvh;overflow-x:hidden}
+body.menue-offen{overflow:hidden}
+img,video{max-width:100%;display:block}
+a{color:var(--akzent-hell)}
+:focus-visible{outline:3px solid var(--warn);outline-offset:3px;border-radius:6px}
+.nur-leser{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.zum-inhalt{position:absolute;left:12px;top:-60px;background:var(--akzent);color:var(--auf-akzent);padding:10px 14px;border-radius:var(--r);z-index:100;font-weight:700}
+.zum-inhalt:focus{top:12px}
+
+/* ---------- Typografie ---------- */
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;color:var(--akzent-hell)}
+h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.01em}
+h2{font-size:clamp(25px,4vw,34px)}
+h3{font-size:20px;color:var(--text)}
+p{margin-bottom:1em}
+.lead{font-size:clamp(17px,2.4vw,20px);color:var(--gedaempft);max-width:62ch}
+.augenbraue{font:700 12px/1 var(--sans);text-transform:uppercase;letter-spacing:.14em;color:var(--akzent);margin-bottom:10px;display:block}
+.klein{font-size:14px;color:var(--gedaempft)}
+
+/* ---------- Kopfzeile und Burger-Menü ---------- */
+.kopf{position:sticky;top:0;z-index:50;background:rgba(23,28,41,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--karte-hoch)}
+.kopf-innen{max-width:var(--breite);margin:0 auto;padding:0 var(--rand);height:64px;display:flex;align-items:center;gap:16px}
+.logo{font:400 22px var(--serif);color:var(--akzent-hell);text-decoration:none;min-height:var(--tap);display:flex;align-items:center}
+.hauptnav{display:none;margin-left:auto;gap:4px;align-items:center}
+.hauptnav a{color:var(--gedaempft);text-decoration:none;padding:0 11px;min-height:var(--tap);display:flex;align-items:center;border-radius:var(--r);font-size:15px}
+.hauptnav a:hover{color:var(--text);background:var(--karte)}
+.hauptnav a[aria-current=page]{color:var(--akzent-hell);background:var(--karte-hoch)}
+.burger{margin-left:auto;width:var(--tap);height:var(--tap);display:grid;place-items:center;background:var(--karte);border:1px solid var(--linie);border-radius:var(--r);color:var(--text);cursor:pointer}
+.burger span{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:background .15s}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+.burger[aria-expanded=true] span{background:transparent}
+.burger[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}
+.burger[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
+.menue{position:fixed;inset:64px 0 0 0;background:var(--bg);z-index:49;overflow-y:auto;padding:12px var(--rand) 40px;visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .18s,transform .18s,visibility 0s .18s}
+.menue.offen{visibility:visible;opacity:1;transform:none;transition:opacity .18s,transform .18s}
+.menue h2{font:700 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--akzent);margin:22px 0 6px}
+.menue a{display:flex;align-items:center;min-height:52px;padding:0 4px;color:var(--text);text-decoration:none;font-size:18px;border-bottom:1px solid var(--karte-hoch)}
+.menue a[aria-current=page]{color:var(--akzent-hell);font-weight:700}
+.menue .knopf{margin-top:24px;width:100%;border:0}
+@media(min-width:1100px){.hauptnav{display:flex}.burger,.menue{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* ---------- Seitenaufbau ---------- */
+.seite{max-width:var(--breite);margin:0 auto;padding:0 var(--rand)}
+.seitenkopf{padding:clamp(36px,7vw,72px) 0 clamp(24px,4vw,40px)}
+.seitenkopf h1{margin-bottom:14px}
+.abschnitt{padding:clamp(28px,5vw,48px) 0}
+.abschnitt-kopf{margin-bottom:22px}
+.abschnitt-kopf h2{margin-bottom:8px}
+.raster{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+
+/* ---------- Buttons: genau drei Arten, alle mindestens 44 px hoch ---------- */
+.knopf{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--tap);padding:0 20px;border-radius:var(--r);font:700 16px var(--sans);text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .12s,background .15s,border-color .15s}
+.knopf:active{transform:scale(.98)}
+.knopf-haupt{background:var(--akzent);color:var(--auf-akzent)}
+.knopf-haupt:hover{background:var(--akzent-hell)}
+.knopf-zweit{background:transparent;color:var(--text);border-color:var(--linie)}
+.knopf-zweit:hover{background:var(--karte);border-color:var(--akzent)}
+.knopf-text{background:none;color:var(--akzent-hell);padding:0 6px;min-height:var(--tap)}
+.knopf-text:hover{text-decoration:underline}
+.knopf[disabled],.knopf[aria-disabled=true]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.knopf-gross{min-height:52px;padding:0 26px;font-size:17px}
+.knopf-reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* ---------- Karten ---------- */
+.karte{background:var(--karte);border:1px solid var(--karte-hoch);border-radius:var(--r-gross);padding:20px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+a.karte:hover{border-color:var(--akzent);transform:translateY(-2px)}
+.karte h3{font-size:21px}
+.karte p{color:var(--gedaempft);margin:0;font-size:15px}
+.karte .meta{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+.block-bild{aspect-ratio:16/9;border-radius:var(--r);background:linear-gradient(135deg,#243156,#101728);display:grid;place-items:center;font:400 40px var(--serif);color:var(--akzent-hell);margin:-4px -4px 4px}
+.chip{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:var(--bg-tief);border:1px solid var(--linie);color:var(--gedaempft);font-size:13px}
+.chip-probe{background:#183a2c;border-color:#2c6b50;color:var(--ok)}
+
+/* ---------- Hinweis, Formular, Kapitelliste, Fuß ---------- */
+.hinweis{border-left:4px solid var(--akzent);background:var(--karte);border-radius:0 var(--r) var(--r) 0;padding:14px 16px}
+.hinweis-warn{border-color:var(--warn)}
+.feld{display:block;margin-bottom:16px}
+.feld span{display:block;font-size:14px;color:var(--gedaempft);margin-bottom:6px}
+.feld input{width:100%;min-height:var(--tap);background:var(--bg-tief);border:1px solid var(--linie);border-radius:var(--r);padding:0 14px;color:var(--text);font:16px var(--sans)}
+.feld input:focus{border-color:var(--akzent);outline:none;box-shadow:0 0 0 3px rgba(106,169,244,.3)}
+.kapitel{list-style:none;border:1px solid var(--karte-hoch);border-radius:var(--r-gross);overflow:hidden}
+.kapitel li+li{border-top:1px solid var(--karte-hoch)}
+.kapitel a{display:flex;gap:14px;align-items:center;min-height:56px;padding:8px 16px;color:var(--text);text-decoration:none}
+.kapitel a:hover{background:var(--karte)}
+.kapitel a[aria-current=true]{background:var(--karte-hoch);box-shadow:inset 4px 0 var(--akzent)}
+.kapitel .nr{flex:0 0 28px;height:28px;border-radius:50%;background:var(--bg-tief);display:grid;place-items:center;font-size:13px;color:var(--gedaempft)}
+.kapitel .dauer{margin-left:auto;font-size:13px;color:var(--gedaempft);white-space:nowrap}
+.player{aspect-ratio:16/9;background:#000;border-radius:var(--r-gross);display:grid;place-items:center;color:var(--gedaempft);border:1px solid var(--karte-hoch)}
+.fuss{border-top:1px solid var(--karte-hoch);margin-top:48px;padding:28px 0 40px;color:var(--gedaempft);font-size:14px}
+.fuss .seite{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.fuss a{color:var(--gedaempft);min-height:var(--tap);display:inline-flex;align-items:center}
+.farbfeld{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.farbfeld div{border:1px solid var(--linie);border-radius:var(--r);padding:10px;font-size:12px;color:var(--gedaempft)}
+.farbfeld i{display:block;height:44px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(255,255,255,.1)}

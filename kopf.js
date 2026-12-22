@@ -1,0 +1,69 @@
+/* Kopfzeile, Burger-Menü und Fuß für alle Seiten der Kundenversion.
+   Einbinden:  <body data-aktiv="kurs"> ... <script src="kopf.js"></script>
+   Die Menüpunkte stehen nur hier. */
+(function () {
+  'use strict';
+  const PFAD = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
+  const MENUE = [
+    { gruppe: '', punkte: [
+      ['kurs', 'Kurs', 'kurs.html'], ['uebungen', 'Übungen', 'uebungen.html'], ['handbuecher', 'Handbücher', 'handbuecher.html'],
+      ['selbsttest', 'Selbsttest', 'selbsttest.html'], ['prompts', 'Prompts', 'prompts.html'], ['templates', 'Templates', 'templates.html'],
+      ['ebooks', 'E-Books', 'ebooks.html'], ['tools', 'Tools', 'desktop.html#werkzeuge'], ['mindmaps', 'Mind Maps', 'mindmaps.html']
+    ] }
+  ];
+  const KURZ = MENUE[0].punkte.map(p => [p[0], p[1]]);
+  const aktiv = document.body.dataset.aktiv || '';
+  const url = s => PFAD + s;
+  const cur = k => k === aktiv ? ' aria-current="page"' : '';
+  const flach = Object.fromEntries(MENUE.flatMap(g => g.punkte).map(p => [p[0], p[2]]));
+
+  const kopf = document.createElement('header');
+  kopf.className = 'kopf';
+  kopf.innerHTML =
+    '<div class="kopf-innen"><a class="logo" href="' + url('desktop.html') + '">KI-Kurs</a>' +
+    '<nav class="hauptnav" aria-label="Hauptmenü">' + KURZ.map(k => '<a href="' + url(flach[k[0]]) + '"' + cur(k[0]) + '>' + k[1] + '</a>').join('') + '</nav>' +
+    '<button class="burger" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen"><span></span></button></div>';
+  // Das Menü liegt neben der Kopfzeile, nicht darin: backdrop-filter würde sonst die Bezugsfläche von position:fixed ändern.
+  const panel = document.createElement('nav');
+  panel.className = 'menue'; panel.id = 'menue'; panel.setAttribute('aria-label', 'Menü');
+  panel.innerHTML =
+    MENUE.map(g => (g.gruppe ? '<h2>' + g.gruppe + '</h2>' : '') + g.punkte.map(p => '<a href="' + url(p[2]) + '"' + cur(p[0]) + '>' + p[1] + '</a>').join('')).join('');
+  document.body.insertBefore(panel, document.body.firstChild);
+  document.body.insertBefore(kopf, panel);
+
+  const skip = document.createElement('a');
+  skip.className = 'zum-inhalt'; skip.href = '#inhalt'; skip.textContent = 'Zum Inhalt springen';
+  document.body.insertBefore(skip, document.body.firstChild);
+  const haupt = document.querySelector('main'); if (haupt && !haupt.id) haupt.id = 'inhalt';
+
+  const fuss = document.createElement('footer');
+  fuss.className = 'fuss';
+  fuss.innerHTML = '<div class="seite"><span>© Domvs Avrea O.P.N GmbH</span><a href="' + url('impressum.html') + '">Impressum</a><a href="' + url('datenschutz.html') + '">Datenschutz</a><a href="' + url('agb.html') + '">AGB</a></div>';
+  document.body.appendChild(fuss);
+
+  const knopf = kopf.querySelector('.burger'), menue = panel;
+  let letzterFokus = null;
+  function setze(offen) {
+    knopf.setAttribute('aria-expanded', offen);
+    knopf.setAttribute('aria-label', offen ? 'Menü schließen' : 'Menü öffnen');
+    menue.classList.toggle('offen', offen);
+    document.body.classList.toggle('menue-offen', offen);
+    // Unsichtbares Menü darf nicht per Tab erreichbar sein
+    menue.querySelectorAll('a').forEach(a => a.tabIndex = offen ? 0 : -1);
+    if (offen) { letzterFokus = document.activeElement; menue.querySelector('a').focus(); }
+    else if (letzterFokus) { knopf.focus(); letzterFokus = null; }
+  }
+  setze(false);
+  knopf.addEventListener('click', () => setze(knopf.getAttribute('aria-expanded') !== 'true'));
+  menue.addEventListener('click', e => { if (e.target.closest('a')) setze(false); });
+  document.addEventListener('keydown', e => {
+    if (!menue.classList.contains('offen')) return;
+    if (e.key === 'Escape') { setze(false); return; }
+    if (e.key === 'Tab') {   // Fokus im Menü halten
+      const el = [knopf, ...menue.querySelectorAll('a')], i = el.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); el[el.length - 1].focus(); }
+      else if (!e.shiftKey && i === el.length - 1) { e.preventDefault(); el[0].focus(); }
+    }
+  });
+  matchMedia('(min-width:900px)').addEventListener('change', e => { if (e.matches && menue.classList.contains('offen')) setze(false); });
+})();

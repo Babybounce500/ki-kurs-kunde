@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171c29">
+<meta name="robots" content="noindex">
+<title>Finanzen und Trading – KI-Kurs</title>
+<link rel="stylesheet" href="kunde.css">
+<style>
+.bild{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);border:1px solid var(--linie);display:block;margin:0 0 4px}
+.player video{width:100%;height:100%;border-radius:var(--r-gross);background:#000;display:block}
+.player{display:block}
+.aktuell{margin:16px 0 8px}
+.aktuell h2{font-size:clamp(22px,3.4vw,30px)}
+.zurueck{margin-bottom:6px}
+</style>
+</head>
+<body data-aktiv="kurs">
+<main>
+  <div class="seite">
+    <div class="seitenkopf">
+      <a class="knopf knopf-text zurueck" href="kurs.html">← Alle Themenblöcke</a>
+      <h1>Finanzen und Trading</h1>
+      <p class="lead">KI im Finanzsektor und Trading mit KI.</p>
+    </div>
+    <section class="abschnitt">
+      <div class="player"><video id="spieler" controls playsinline preload="none" crossorigin="anonymous"></video></div>
+      <div class="aktuell"><h2 id="aktuell-titel"></h2></div>
+      <div class="knopf-reihe" id="aktuell-links" style="margin-bottom:22px"></div>
+      <ul class="kapitel"><li><a href="https://babybounce500.github.io/ki-kurs-videos/Modul_11.mp4"><span class="nr">1</span>KI im Finanzsektor<span class="dauer">19 Min.</span></a></li><li><a href="https://babybounce500.github.io/ki-kurs-plattform/videos/Modul_57.mp4"><span class="nr">2</span>Trading mit KI<span class="dauer">10 Min.</span></a></li></ul>
+    </section>
+    <script type="application/json" id="daten">[{"nr": 11, "titel": "KI im Finanzsektor", "dauer": 1165, "video": "https://babybounce500.github.io/ki-kurs-videos/Modul_11.mp4", "vtt": "https://babybounce500.github.io/ki-kurs-videos/Modul_11.vtt", "folien": "https://babybounce500.github.io/ki-kurs-plattform/pdf/Modul_11.pdf", "nFolien": 52, "uebung": "", "bild": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/11/001.jpg"}, {"nr": 57, "titel": "Trading mit KI", "dauer": 616, "video": "https://babybounce500.github.io/ki-kurs-plattform/videos/Modul_57.mp4", "vtt": "https://babybounce500.github.io/ki-kurs-plattform/videos/Modul_57.vtt", "folien": "https://babybounce500.github.io/ki-kurs-plattform/pdf/Modul_57.pdf", "nFolien": 12, "uebung": "", "bild": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/57/001.jpg"}]</script>
+  </div>
+</main>
+<script src="kopf.js"></script>
+<script>
+(function () {
+  var M = JSON.parse(document.getElementById('daten').textContent);
+  var v = document.getElementById('spieler'), titel = document.getElementById('aktuell-titel'), links = document.getElementById('aktuell-links');
+  var liste = document.querySelectorAll('.kapitel a'), cur = -1;
+  function an(i, spielen) {
+    var m = M[i]; cur = i;
+    v.poster = m.bild; v.src = m.video;
+    var t = v.querySelector('track'); if (t) t.remove();
+    t = document.createElement('track'); t.kind = 'captions'; t.srclang = 'de'; t.label = 'Deutsch'; t.src = m.vtt; t.default = true; v.appendChild(t);
+    titel.textContent = m.titel;
+    links.innerHTML = '<a class="knopf knopf-zweit" href="' + m.folien + '" target="_blank" rel="noopener">Folien (' + m.nFolien + ')</a>' +
+      (m.uebung ? '<a class="knopf knopf-zweit" href="' + m.uebung + '" target="_blank" rel="noopener">Übung</a>' : '');
+    liste.forEach(function (a, k) { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    if (spielen) v.play().catch(function () {});
+  }
+  liste.forEach(function (a, k) { a.addEventListener('click', function (ev) { ev.preventDefault(); an(k, true); document.getElementById('spieler').scrollIntoView({ behavior: 'smooth', block: 'center' }); }); });
+  v.addEventListener('ended', function () { if (cur + 1 < M.length) an(cur + 1, true); });
+  an(0, false);
+})();
+</script>
+</body>
+</html>
