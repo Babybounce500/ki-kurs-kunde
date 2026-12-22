@@ -1,0 +1,222 @@
+{
+ "39": [
+  [
+   "Nach welchem Prinzip wird die Nutzung einer LLM-API abgerechnet?",
+   "Nach Tokens, getrennt für Eingabe und Ausgabe",
+   "Nach der Anzahl der Anfragen pro Monat",
+   "Nach der Zeit, die das Modell braucht",
+   "Bezahlt wird nach Tokens, also Textstücken, getrennt für Eingabe und Ausgabe."
+  ],
+  [
+   "Welcher Schritt steht am Anfang der vier Schritte zum ersten API-Aufruf?",
+   "Ein Konto anlegen und gleich ein Ausgabenlimit setzen",
+   "Einen Schlüssel erzeugen und sicher ablegen",
+   "Den Schlüssel als Umgebungsvariable speichern",
+   "Zuerst Konto anlegen und Ausgabenlimit setzen, erst dann den Schlüssel erzeugen."
+  ],
+  [
+   "Mit welcher Angabe legst du bei Anthropic fest, wie lang die Antwort höchstens sein darf (Pflicht in jeder Anfrage)?",
+   "Einem Eintrag für max_tokens",
+   "Dem Modellnamen in der Adresse",
+   "Der Kopfzeile x-goog-api-key",
+   "Anthropic verlangt in jeder Anfrage max_tokens, also die maximale Antwortlänge; dazu kommen der Weg messages, die Kopfzeile x-api-key und eine Versionsangabe."
+  ],
+  [
+   "Was tut ein Proxy zwischen Webseite und LLM-Anbieter?",
+   "Er hält den Schlüssel auf dem Server, der Browser sieht nur die Antwort",
+   "Er schickt dem Browser den Schlüssel mit",
+   "Er speichert alle Anfragen dauerhaft in der Webseite",
+   "Der Proxy kennt den Schlüssel, der Browser schickt nur die Frage ohne Schlüssel, zurück geht nur der Antworttext."
+  ],
+  [
+   "Warum darf der API-Schlüssel nicht in den Code einer Webseite?",
+   "Weil jeder ihn kopieren und auf deine Kosten nutzen kann",
+   "Weil der Anbieter den Aufruf sonst ablehnt",
+   "Weil der Schlüssel dann ungültig wird",
+   "Alles im Browser ist öffentlich: Steht der Schlüssel im Seitencode, kann ihn jeder kopieren und auf deine Kosten nutzen."
+  ],
+  [
+   "Wie hältst du die Kosten für LLM-APIs im Griff?",
+   "Mit kleinem Modell starten, Antwortlänge begrenzen, Verbrauch prüfen",
+   "Immer das teuerste Modell wählen",
+   "Nur nachts abfragen, wenn die Preise niedriger sind",
+   "Kosten steuerst du mit kleinem Modell, begrenzter Antwortlänge, Ausgabenlimit und einem Blick auf den Tokenverbrauch."
+  ]
+ ],
+ "40": [
+  [
+   "Was ist die Grundidee von RAG?",
+   "Passende Textstellen werden gesucht und mit der Frage an das Modell geschickt.",
+   "Das Sprachmodell wird mit allen internen Dokumenten neu trainiert.",
+   "Das Sprachmodell errät die Antwort anhand seiner Trainingsdaten.",
+   "RAG sucht passende Textstellen und schickt sie mit der Frage an das Modell, statt auf das Vorwissen des Modells zu hoffen."
+  ],
+  [
+   "Wie lautet der RAG-Ablauf in vier Schritten?",
+   "Zerlegen – Einordnen – Finden – Antworten",
+   "Speichern – Löschen – Trainieren – Antworten",
+   "Fragen – Raten – Prüfen – Speichern",
+   "Dokumente werden zerlegt, Abschnitte in Vektoren eingeordnet, ähnliche Abschnitte gefunden und das Modell antwortet nur daraus."
+  ],
+  [
+   "Was gehört bei RAG-Dokumenten zur CRUD-Aktion Update?",
+   "Alte Abschnitte und Vektoren löschen, dann neu berechnen.",
+   "Das Dokument samt allen Vektoren entfernen.",
+   "Nur den Dateinamen ändern, die Vektoren bleiben unverändert.",
+   "Bei einer Änderung müssen alte Abschnitte und Vektoren gelöscht und neu berechnet werden, sonst antwortet das System veraltet."
+  ],
+  [
+   "Wie baut man eine RAG-Vektordatenbank online aus?",
+   "Mit Postgres und pgvector, da Daten und Vektoren zusammenliegen.",
+   "Mit einer kleinen Datei auf dem eigenen Rechner.",
+   "Mit einem reinen Texteditor ganz ohne Datenbank.",
+   "Klein mit einer Datei starten, online mit Postgres und pgvector ausbauen, da normale Daten und Vektoren zusammenliegen."
+  ],
+  [
+   "Welche vier Bausteine braucht das Hosting einer RAG-Anwendung?",
+   "Oberfläche, Logik, Daten und Anmeldung.",
+   "Nur eine Domain und ein Logo.",
+   "Ein Sprachmodell, ein Drucker, ein Scanner und ein Router.",
+   "Schlüssel, Daten und Nutzer brauchen einen Server mit Logik, Daten und Anmeldung; die Oberfläche allein trägt das nicht."
+  ],
+  [
+   "Wie werden Nutzerrechte im Echtbetrieb einer RAG-Anwendung geprüft?",
+   "Schon bei der Suche, nicht erst bei der Anzeige.",
+   "Erst bei der Anzeige der Antwort, nicht schon bei der Suche.",
+   "Gar nicht, alle Nutzer sehen alle Dokumente.",
+   "Die Berechtigung muss schon bei der Suche geprüft werden, denn eine versteckte Anzeige schützt nichts."
+  ]
+ ],
+ "49": [
+  [
+   "Was erhöht laut Modul die Verlässlichkeit von KI-Code?",
+   "Verbreitete Sprachen und bekannte Bibliotheken",
+   "Exotische Sprachen und unbekannte Pakete",
+   "Weniger Trainingscode und erfundene Paketnamen",
+   "Je verbreiteter Sprache und Bibliothek sind, desto verlässlicher wird der KI-Code."
+  ],
+  [
+   "Welche Zuordnung entspricht der Faustregel „Aufgabe vor Hype“?",
+   "Büro und Daten: Python",
+   "Web und Oberflächen: Go",
+   "Performance als Pflicht: Python",
+   "Büro und Daten werden mit Python zugeordnet, Web und Oberflächen mit TypeScript."
+  ],
+  [
+   "Was gehört zum pytest-Vorgehen mit dem Test zuerst?",
+   "Normalfall, Sonderfall und Fehlerfall als Tests festlegen",
+   "Zuerst Code erzeugen und danach den Test schreiben",
+   "Nur den Normalfall testen",
+   "Der Test kommt zuerst; drei Fälle werden festgelegt und erst bei Grün gilt der Code als fertig."
+  ],
+  [
+   "Wie wird Testabdeckung laut Modul sinnvoll eingesetzt?",
+   "Die kritischen 20 Prozent testen, die Oberfläche von Hand prüfen",
+   "Hundert Prozent Abdeckung als Qualitätsnachweis",
+   "Nur die Anzahl der getesteten Zeilen maximieren",
+   "Hundert Prozent Abdeckung sagen nichts über Qualität; kritisch ist, was Geld, Daten und Kundschaft berührt."
+  ],
+  [
+   "Welche Fehlerart tritt bei KI-Code immer wieder auf?",
+   "Paketnamen, die es gar nicht gibt",
+   "Code, der nur auf einem Mac läuft",
+   "Kommentare, die in jeder Zeile fehlen",
+   "Zu den vier typischen Fehlerarten zählen erfundene Bibliotheken, alte API-Versionen, toter Code und halb fertige Implementierungen; Tests, Linting und Review fangen sie ab."
+  ],
+  [
+   "Wo gehören API-Schlüssel?",
+   "In die .env-Datei",
+   "Direkt in den Code",
+   "In requirements.txt",
+   "API-Schlüssel gehören in die .env-Datei, nie in den Code; ein veröffentlichter Schlüssel muss sofort gewechselt werden."
+  ]
+ ],
+ "58": [
+  [
+   "Was beschreibt einen Bug am besten?",
+   "Das Programm tut etwas anderes als erwartet.",
+   "Das Programm startet zu langsam.",
+   "Das Programm hat zu viele Codezeilen.",
+   "Ein Bug ist die Lücke zwischen Erwartung und tatsächlichem Verhalten des Programms."
+  ],
+  [
+   "Welche Phase kommt im Debug-Workflow zuerst?",
+   "Reproduzieren",
+   "Fixen und verifizieren",
+   "Protokollieren",
+   "Der Workflow beginnt mit Reproduzieren: den Fehler zuverlässig auslösen und Schritte notieren."
+  ],
+  [
+   "Wie liest man einen Stacktrace?",
+   "Von unten nach oben, die eigene Datei zuerst.",
+   "Von oben nach unten, fremde Dateien zuerst.",
+   "Nur die letzte Zeile beachten.",
+   "Der Stacktrace nennt Datei, Zeile und Fehlertyp; gelesen wird von unten nach oben, eigene Datei zuerst."
+  ],
+  [
+   "Wann werden Smoke-Tests laut Modul durchgeführt?",
+   "Nach jedem Deployment und nach jeder Umgebungsänderung.",
+   "Nur vor der ersten Programmierung.",
+   "Nur bei einem Fehler.",
+   "Smoke-Tests prüfen, ob die App lebt, und zwar nach jedem Deployment und jeder Umgebungsänderung."
+  ],
+  [
+   "Was macht einen Logeintrag brauchbar?",
+   "Er nennt Zeitpunkt, Ereignis und Werte.",
+   "Er enthält nur den Satz 'Es geht nicht'.",
+   "Er wird möglichst lang gehalten.",
+   "Ein guter Logeintrag beantwortet was, wann und womit – etwa 'Fehler bei Bestellung 4711, Summe fehlt'."
+  ],
+  [
+   "Was ist die 'Bug-Regel' beim Testen?",
+   "Jeder gefundene Bug bekommt einen Test, der ihn nachweist.",
+   "Jeder Bug wird nur dokumentiert, nicht getestet.",
+   "Nur Bugs in Produktionsumgebungen bekommen Tests.",
+   "Jeder gefundene Bug erhält einen Test, der ihn nachweist, um ein Sicherheitsnetz aufzubauen."
+  ]
+ ],
+ "77": [
+  [
+   "Wie groß sind Token typischerweise?",
+   "Wortstücke von oft drei bis vier Zeichen",
+   "Immer ganze Wörter von mindestens sechs Zeichen",
+   "Immer ganze Sätze als eine Einheit",
+   "Tokens sind Wortstücke von oft drei bis vier Zeichen; dein Text wird vor dem Lesen in Tokens zerlegt."
+  ],
+  [
+   "Auf wie vielen Tokens trainieren große Modelle typischerweise?",
+   "Auf zehn bis fünfzehn Billionen Tokens",
+   "Auf etwa hunderttausend Tokens",
+   "Auf etwa eine Million Tokens",
+   "Große Modelle lernen auf zehn bis fünfzehn Billionen Tokens, das Äquivalent von Millionen Bibeln."
+  ],
+  [
+   "Was leistet Attention in einem Transformer?",
+   "Es bestimmt, welche Wörter im Kontext wichtig sind",
+   "Es speichert alle Wörter dauerhaft im Modellgedächtnis",
+   "Es übersetzt den Text automatisch in andere Sprachen",
+   "Attention fragt: Wer ist hier wichtig? Dasselbe Wort bedeutet je nach Umfeld etwas anderes, deshalb zählt der Kontext."
+  ],
+  [
+   "Wie wirkt sich die Temperatur beim Schreiben von Text aus?",
+   "Niedrig bevorzugt Wahrscheinliches, hoch wählt gewagter",
+   "Hohe Temperatur macht Antworten sicherer und nüchterner",
+   "Die Temperatur verändert die Tokenanzahl im Kontextfenster",
+   "Temperatur steuert das Risiko: niedrig sicher und trocken, hoch fehleranfällig, weil das plausibelste Wort nicht immer das wahre ist."
+  ],
+  [
+   "Was passiert bei jeder neuen Nachricht im Gespräch mit dem Modell?",
+   "System-Prompt, alle Fragen und alle Antworten werden erneut in den Kontext gesendet",
+   "Das Modell speichert seine eigene Erinnerung zwischen den Nachrichten",
+   "Nur die neue Nachricht wird in den Kontext gegeben",
+   "Das Modell erinnert sich nicht; bei jedem Senden kommt der komplette Verlauf erneut in den Kontext."
+  ],
+  [
+   "Wie begegnet man den Grenzen eines LLM bei Rechnen und Aktualität?",
+   "Rechen- und Recherche-Tools nutzen, Quellen prüfen",
+   "Dem Modell einfach mehr Zeit zum Nachdenken geben",
+   "Die Temperatur dauerhaft auf null setzen",
+   "Ein LLM rechnet nicht exakt und kennt nichts nach seinem Trainingsstichtag: Für Rechnen und Aktuelles nutzt du Werkzeuge und Quellen."
+  ]
+ ]
+}
