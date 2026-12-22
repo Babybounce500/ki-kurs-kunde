@@ -1,6 +1,6 @@
 <h1>Allgemeine Geschäftsbedingungen</h1>
 <h2>Anbieter und Geltungsbereich</h2>
-<p>Domvs Avrea O.P.N GmbH, vertreten durch den Geschäftsführer Daniel Gereci, [ADRESSE], E-Mail: [E-MAIL]. Diese Bedingungen gelten für den digitalen Online-Videokurs „KI-Kurs“ und die dazugehörigen Materialien.</p>
+<p>Domvs Avrea O.P.N GmbH, vertreten durch den Geschäftsführer Daniel Gereci, Hinter den Höfen 37, 40589 Düsseldorf, Deutschland, E-Mail: daniel@domusaurea.tech. Diese Bedingungen gelten für den digitalen Online-Videokurs „KI-Kurs“ und die dazugehörigen Materialien.</p>
 <h2>Digitale Inhalte und Zugang</h2>
 <p>Der KI-Kurs ist ein digitales Angebot. Auf dieser Website gibt es keinen Shop. Verkauf und Zahlung laufen separat. Den Zugang erhältst du über [ZUGANGSPROZESS].</p>
 <h2>Widerrufsrecht bei digitalen Inhalten</h2>

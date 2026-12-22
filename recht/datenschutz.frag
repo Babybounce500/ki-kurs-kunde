@@ -1,6 +1,6 @@
 <h1>Datenschutzerklärung</h1>
 <h2>Verantwortlicher</h2>
-<p>Domvs Avrea O.P.N GmbH, vertreten durch den Geschäftsführer Daniel Gereci, [ADRESSE], E-Mail: [E-MAIL]</p>
+<p>Domvs Avrea O.P.N GmbH, vertreten durch den Geschäftsführer Daniel Gereci, Hinter den Höfen 37, 40589 Düsseldorf, Deutschland, E-Mail: daniel@domusaurea.tech</p>
 <h2>Hosting und Server-Logdaten</h2>
 <p>Diese Seiten, Videos, PDFs, Bilder und Downloads werden als statische Dateien über GitHub Pages (GitHub Inc., USA) ausgeliefert. Beim Aufruf verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten, zum Beispiel IP-Adresse, Datum und Uhrzeit, aufgerufene Datei sowie Browser- und Systeminformationen. Zweck ist die Auslieferung der Seiten und die Sicherheit des Betriebs (Art. 6 Abs. 1 lit. f DSGVO).</p>
 <h2>Eingebettete Inhalte und externe Links</h2>
@@ -23,4 +23,4 @@
 <li>Widerspruch gegen eine Verarbeitung auf Grundlage berechtigter Interessen</li>
 <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde</li>
 </ul>
-<p>Bei Fragen zum Datenschutz schreib uns an [E-MAIL].</p>
+<p>Bei Fragen zum Datenschutz schreib uns an daniel@domusaurea.tech.</p>
