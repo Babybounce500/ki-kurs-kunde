@@ -3,6 +3,7 @@
    Die Menüpunkte stehen nur hier. */
 (function () {
   'use strict';
+  try { if (window.self !== window.top) document.documentElement.classList.add('eingebettet'); } catch (e) { document.documentElement.classList.add('eingebettet'); }
   const PFAD = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, '') : '';
   const MENUE = [
     { gruppe: '', punkte: [

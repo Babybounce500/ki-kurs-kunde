@@ -128,3 +128,7 @@ a.karte:hover{border-color:var(--akzent);transform:translateY(-2px)}
 .tag.z{border-color:var(--ok);color:var(--ok)}
 .tag.p{border-color:var(--warn);color:var(--warn)}
 .fuss{margin-top:40px}
+
+/* Im Desktop-Fenster (iframe): Kopfzeile, Menü und Fuß weglassen */
+.eingebettet .kopf,.eingebettet .menue,.eingebettet .fuss,.eingebettet .zum-inhalt{display:none!important}
+.eingebettet .hm-leiste{top:0!important}
