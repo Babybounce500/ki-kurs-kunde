@@ -12,4 +12,4 @@
 <h2>Haftung</h2>
 <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper und Gesundheit. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung wesentlicher Vertragspflichten und begrenzt auf den typischen, vorhersehbaren Schaden. Die gesetzliche Haftung nach dem Produkthaftungsgesetz bleibt unberührt.</p>
 <h2>Schlussbestimmungen</h2>
-<p>Es gilt deutsches Recht. Gerichtsstand ist [GERICHTSSTAND], soweit gesetzlich zulässig.</p>
+<p>Es gilt deutsches Recht. Gegenüber Unternehmern ist Gerichtsstand Düsseldorf. Für Verbraucher gelten die gesetzlichen Gerichtsstände.</p>
