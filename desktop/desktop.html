@@ -2233,6 +2233,17 @@
         .shortcut-icon.has-thumb img,.thumb-ic{object-fit:cover;object-position:left top;transform:scale(1.35);transform-origin:20% 12%;border-radius:0}
         .file-card-icon:has(.thumb-ic),.file-list-icon:has(.thumb-ic),.explorer-table-icon:has(.thumb-ic),.taskbar-search-result-icon:has(.thumb-ic){border-radius:8px}
         .desktop-shortcut span:last-child{display:block;line-height:1.25}
+        @media (max-width:700px){
+            .desktop-shortcuts{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+            .ds-gruppe{margin-bottom:16px}
+            .ds-gruppe h2{font-size:11px;letter-spacing:.18em}
+            .ds-raster{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+            .ds-raster .desktop-shortcut{width:auto;min-width:0;padding:7px 4px 8px}
+            .shortcut-icon.has-thumb{width:100%;max-width:92px;height:auto;aspect-ratio:3/2}
+            .desktop-shortcut span:last-child{font-size:11.5px;overflow-wrap:anywhere;hyphens:auto}
+        }
+        @media (max-width:340px){.ds-raster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media (hover:none) and (pointer:coarse){.desktop-shortcut{min-height:44px}}
     </style>
 </head>
 <body>
@@ -2347,7 +2358,7 @@
   "id": "lecode",
   "name": "LeCode",
   "description": "Vibe-Coding-Chat mit Live-Vorschau (KI).",
-  "category": "IDE-Agents",
+  "category": "Chatbots",
   "url": "https://babybounce500.github.io/ki-kurs-plattform/tools/desktop/lecode.html",
   "icon": "fa-solid fa-terminal",
   "thumb": "thumbs/lecode.jpg"
@@ -2428,7 +2439,7 @@
   "id": "gamma",
   "name": "Folien-Bibliothek",
   "description": "Folien-PDFs zum Suchen, Ansehen und Herunterladen.",
-  "category": "Dokumente",
+  "category": "Kursbereiche",
   "url": "https://babybounce500.github.io/ki-academy-preview/gamma-pdfs/",
   "icon": "fa-solid fa-images",
   "thumb": "thumbs/gamma.jpg"
