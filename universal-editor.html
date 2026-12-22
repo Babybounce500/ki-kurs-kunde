@@ -42,6 +42,13 @@ body.zieh #leer,body.zieh #edwrap{outline:3px dashed #6aa9f4}
   <h1>Universal Editor</h1>
   <div class="grp">
     <button class="haupt" id="oeffnen" type="button">Datei öffnen</button>
+    <label for="oeffFmt" class="sr" style="position:absolute;left:-9999px">Öffnen als</label>
+    <select id="oeffFmt" aria-label="Datei öffnen als">
+      <option value="">Format automatisch erkennen</option>
+      <optgroup label="Dokumente"><option value="docx">Als Word (.docx) lesen</option><option value="odt">Als OpenOffice/LibreOffice (.odt) lesen</option><option value="rtf">Als Rich Text (.rtf) lesen</option><option value="md">Als Markdown lesen</option><option value="html">Als Webseite (HTML) lesen</option><option value="txt">Als reinen Text lesen</option><option value="pdf">Als PDF lesen</option></optgroup>
+      <optgroup label="Tabellen"><option value="xlsx">Als Excel (.xlsx) lesen</option><option value="ods">Als OpenOffice Calc (.ods) lesen</option><option value="csv">Als CSV lesen</option></optgroup>
+      <optgroup label="Daten"><option value="json">Als JSON lesen</option></optgroup>
+    </select>
     <button id="neu" type="button">Neu</button>
     <input type="file" id="datei" hidden accept=".docx,.doc,.odt,.ott,.fodt,.rtf,.ods,.xlsx,.xls,.csv,.txt,.md,.markdown,.html,.htm,.xml,.json,.pdf">
   </div>
@@ -49,18 +56,19 @@ body.zieh #leer,body.zieh #edwrap{outline:3px dashed #6aa9f4}
   <div class="grp">
     <label for="fmt" class="btn" style="padding:0 8px 0 12px">Speichern als</label>
     <select id="fmt" aria-label="Exportformat">
-      <option value="docx">Word (.docx)</option>
+      <optgroup label="Dokumente"><option value="docx">Word (.docx)</option>
       <option value="odt">OpenOffice / LibreOffice (.odt)</option>
       <option value="pdf">PDF (Druckdialog → „Als PDF speichern“)</option>
       <option value="rtf">Rich Text (.rtf)</option>
       <option value="html">Webseite (.html)</option>
       <option value="md">Markdown (.md)</option>
-      <option value="txt">Text (.txt)</option>
+      <option value="txt">Text (.txt)</option></optgroup>
+      <optgroup label="Tabellen">
       <option value="xlsx">Excel (.xlsx)</option>
       <option value="ods">OpenOffice / LibreOffice Calc (.ods)</option>
-      <option value="csv">Tabelle (.csv)</option>
-      <option value="tsv">Tabelle (.tsv)</option>
-      <option value="xml">XML (.xml)</option>
+      <option value="csv">CSV (.csv)</option>
+      <option value="tsv">TSV (.tsv)</option></optgroup><optgroup label="Daten">
+      <option value="xml">XML (.xml)</option></optgroup>
       <option value="json">JSON (.json)</option>
     </select>
     <button class="haupt" id="export" type="button">Herunterladen</button>
@@ -107,7 +115,7 @@ function lesen(f,als){return new Promise(function(ok,nein){var r=new FileReader(
 async function oeffnen(f){
   if(!f)return;
   dateiname=f.name.replace(/\.[^.]+$/,"");
-  var e=endung(f.name);
+  var e=$("oeffFmt").value||endung(f.name);
   meld("Öffne "+f.name+" …");
   try{
     if(e==="docx"){
