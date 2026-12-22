@@ -8,7 +8,7 @@
     { gruppe: '', punkte: [
       ['kurs', 'Kurs', 'kurs.html'], ['uebungen', 'Übungen', 'uebungen.html'], ['handbuecher', 'Handbücher', 'handbuecher.html'],
       ['selbsttest', 'Selbsttest', 'selbsttest.html'], ['prompts', 'Prompts', 'prompts.html'], ['templates', 'Templates', 'templates.html'],
-      ['ebooks', 'E-Books', 'ebooks.html'], ['tools', 'Tools', 'desktop.html#werkzeuge'], ['mindmaps', 'Mind Maps', 'mindmaps.html']
+      ['ebooks', 'E-Books', 'ebooks.html'], ['tools', 'Tools', 'tools.html']
     ] }
   ];
   const KURZ = MENUE[0].punkte.map(p => [p[0], p[1]]);
@@ -20,7 +20,7 @@
   const kopf = document.createElement('header');
   kopf.className = 'kopf';
   kopf.innerHTML =
-    '<div class="kopf-innen"><a class="logo" href="' + url('desktop.html') + '">KI-Kurs</a>' +
+    '<div class="kopf-innen"><a class="logo" href="' + url('kurs.html') + '">KI-Kurs</a>' +
     '<nav class="hauptnav" aria-label="Hauptmenü">' + KURZ.map(k => '<a href="' + url(flach[k[0]]) + '"' + cur(k[0]) + '>' + k[1] + '</a>').join('') + '</nav>' +
     '<button class="burger" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen"><span></span></button></div>';
   // Das Menü liegt neben der Kopfzeile, nicht darin: backdrop-filter würde sonst die Bezugsfläche von position:fixed ändern.
