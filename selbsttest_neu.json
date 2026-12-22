@@ -894,5 +894,653 @@
    "Accuracy: insgesamt möglichst viele richtige Vorhersagen",
    "Bei teuren Fehlschlägen zählt Recall; Precision wäre wichtig, wenn falsche Alarme das Hauptproblem sind."
   ]
+ ],
+ "46": [
+  [
+   "Eine Kundin fragt, wie sie in den Kurs kommt. Was liefert der Agent zuerst?",
+   "Er sucht freigegebene Hilfen und erstellt einen belegten Antwortentwurf für den Menschen.",
+   "Er sendet sofort eine Standardantwort, ohne die Hilfetexte zu prüfen.",
+   "Er beantwortet die Frage aus allgemeinem Wissen, ohne Quelle anzugeben.",
+   "Der erste Schritt ist Suche und Entwurf; Versand und Entscheidung bleiben beim Menschen."
+  ],
+  [
+   "Der Agent findet keinen passenden Hilfetext zur Zahlungsfrage. Was tut er?",
+   "Er markiert die Antwort als ungeklärt und übergibt sie mit bisherigem Stand an das Team.",
+   "Er erfindet eine plausible Kursregel, damit die Antwort vollständig wirkt.",
+   "Er wiederholt die Suche endlos, bis ein passender Treffer erscheint.",
+   "Fehlende Grundlage bedeutet stoppen oder übergeben, nicht erfinden."
+  ],
+  [
+   "Ein Werkzeug liefert formal gültige Daten, aber der Inhalt passt nicht zur Frage. Wie prüfst du das?",
+   "Du prüfst den Inhalt zusätzlich im Programm gegen die Quelle.",
+   "Du vertraust dem Schema, weil gültige Felder auch korrekten Inhalt bedeuten.",
+   "Du verlässt dich auf das gültige Schema und prüfst den Inhalt nicht gegen die Quelle.",
+   "Ein gültiges Schema bestätigt nur die Struktur, nicht die Richtigkeit."
+  ],
+  [
+   "Der Entwurf soll eine Nachricht versenden oder ein Kurskonto ändern. Was gilt?",
+   "Der Agent stoppt und holt die Freigabe einer Person ein.",
+   "Der Agent versendet, sobald der Entwurf höflich formuliert ist.",
+   "Der Agent darf ändern, wenn sein Werkzeug nur lesend arbeitet.",
+   "Versand und Datenänderung sind externe Aktionen und brauchen menschliche Freigabe."
+  ],
+  [
+   "Wo gehört der API-Schlüssel für das Suchwerkzeug hin?",
+   "In die serverseitige Secrets-Verwaltung, nicht in Chat oder Datei.",
+   "In die Gesprächsnotiz, damit der Coding-Assistent ihn wiederfindet.",
+   "In einen Screenshot, der nur intern im Team bleibt.",
+   "Zugangsdaten gehören nicht in Unterhaltungen, Screenshots oder Projektdateien."
+  ],
+  [
+   "Welche Tests gehören vor den ersten echten Einsatz?",
+   "Feste Tests für Standard, Mehrdeutigkeit, fehlende Quelle und Suchfehler mit Erwartung.",
+   "Nur die einfache Zugangsfrage testen, damit der Test schnell bleibt.",
+   "Nur einen erfolgreichen Lauf ohne erwartetes Ergebnis und Fehlerfall.",
+   "Die Fehlerfälle zeigen, ob Werkzeugwahl und Übergabe wirklich funktionieren."
+  ],
+  [
+   "Der Trace zeigt eine falsche Antwort. Wo setzt du die Fehlersuche an?",
+   "Du prüfst Werkzeugaufruf und Stelle, an der die Antwort abwich.",
+   "Du schreibst sofort den gesamten Prompt um, ohne den Trace zu lesen.",
+   "Du schließt, dass jedes Modell für diesen Job grundsätzlich ungeeignet ist.",
+   "Der Trace unterscheidet schlechte Suche von unklarer Anweisung."
+  ],
+  [
+   "Ein beliebtes Repository bietet einen Skill zum Ausfüllen von Formularen an. Was machst du?",
+   "Du prüfst Herkunft, Dateien und Berechtigungen und testest harmlos.",
+   "Du installierst ihn sofort, weil viele andere Nutzer ihn bereits nutzen.",
+   "Du gibst ihm breiten Zugriff, damit der Test realistischer wird.",
+   "Popularität ist kein Freigabebefund; Zugriff und Herkunft müssen geprüft werden."
+  ],
+  [
+   "Der Agent erreicht das Zeitlimit mitten in einer Anfrage. Was soll er tun?",
+   "Er zeigt den bisherigen Stand und beendet den Lauf kontrolliert.",
+   "Er versucht endlos weiter, bis die Antwort vollständig und fehlerfrei ist.",
+   "Er sendet den unvollständigen Entwurf als finale Kundenantwort.",
+   "Begrenzte Runs verhindern endloses Weiterarbeiten und zeigen den Stand."
+  ],
+  [
+   "Dein Team will einen Support-Agenten auf einmal komplett bauen. Wie startest du sinnvoll?",
+   "Du erstellst einen Plan mit Ziel, Dateien, Werkzeugen und Abbruchregeln.",
+   "Du lässt den Coding-Assistenten sofort autonom Kundendaten und Konten ändern.",
+   "Du startest ohne Plan direkt mit Versand und Löschfunktionen.",
+   "Kleine, prüfbare Änderungspakete machen Ziel und Grenzen überprüfbar."
+  ]
+ ],
+ "47": [
+  [
+   "Du willst ein Teammeeting für ein Protokoll aufnehmen. Was gehört vor den Knopf?",
+   "Ankündigung mit Zweck, Löschfrist und Einwilligung aller Beteiligten vor der Aufnahme.",
+   "Eine heimliche Aufnahme, wenn das Transkript später ohnehin gelöscht wird.",
+   "Nur eine kurze Ansage, dass irgendwo im Raum ein Mikrofon läuft.",
+   "Ohne Einwilligung zerstörst du Vertrauen und riskierst rechtliche Probleme; die Löschregel gehört zur Vorlage."
+  ],
+  [
+   "Das Transkript enthält Versprecher und falsche Sprecherzuordnungen. Wie verwendest du es?",
+   "Als Rohstoff, dessen wichtige Stellen du gegen den Originalton und die Sprecher prüfst.",
+   "Als fertiges Protokoll verschicken, weil es wortgetreu mitschreibt.",
+   "Ohne Gegenhören, solange die Sprecherzuordnung überzeugend klingt.",
+   "Wörtlichkeit ersetzt keine Prüfung von Namen, Aussagen und Sprecher."
+  ],
+  [
+   "Wie soll das fertige Protokoll aufgebaut sein?",
+   "Entscheidungen, Aufgaben mit Person und Frist, offene Punkte.",
+   "Jede wörtliche Äußerung einschließlich aller persönlichen Bemerkungen.",
+   "Nur eine Kurzfassung ohne Verantwortliche, Fristen, Zeitmarken und Herkunftsangaben.",
+   "Das Protokoll sortiert und macht Aussagen über Zeitmarken nachprüfbar."
+  ],
+  [
+   "Eine wichtige Passage ist im Transkript unverständlich. Was macht die KI im Entwurf?",
+   "Sie markiert die Stelle als unklar, statt Name oder Datum zu erfinden.",
+   "Sie ergänzt einen plausiblen Namen und eine Frist aus allgemeinem Wissen.",
+   "Sie lässt die Passage stillschweigend und ohne Markierung weg.",
+   "Unklare Stellen müssen sichtbar bleiben, bis du sie gegen das Original prüfst."
+  ],
+  [
+   "Welche Aufgabe ist klar genug zum Starten?",
+   "Eine Person liefert ein bestimmtes, prüfbares Ergebnis bis zu einem genannten Datum.",
+   "Jemand kümmert sich irgendwann um die Präsentation ohne klare Zuständigkeit.",
+   "Das Team verbessert irgendwann die Website ohne konkretes Ergebnis.",
+   "Ein prüfbares Ergebnis braucht eine Person, ein Ergebnis und eine Frist."
+  ],
+  [
+   "Der KI-Entwurf sieht sauber aus. Was passiert vor dem Versand?",
+   "Eine Person prüft Namen, Zahlen und Fristen und gibt frei.",
+   "Das Dokument wird wegen seines sauberen Aussehens sofort verschickt.",
+   "Alle im Verteiler dürfen gleichzeitig beliebig am Dokument ändern.",
+   "Sichtbare Form und menschliche Freigabe sind getrennte Prüfschritte."
+  ],
+  [
+   "Das Protokoll enthält eine vertrauliche Personalnotiz. Wie verteilst du es?",
+   "Du nimmst nur Notwendiges auf und trennst Vertrauliches.",
+   "Du nimmst alle Notizen auf, damit der Kontext vollständig bleibt.",
+   "Du schickst alles an den kompletten Verteiler ohne Prüfung.",
+   "Personendaten werden auf das notwendige Maß begrenzt und vertraulich getrennt."
+  ],
+  [
+   "Nach dem Termin sollen Aufgaben weiterleben und die Aufnahme aufgeräumt werden. Was ist richtig?",
+   "Du verteilst Aufgaben im vorhandenen Werkzeug und löschst die Aufnahme.",
+   "Du erstellst ein neues Protokoll-Werkzeug und behältst die Aufnahme unbegrenzt.",
+   "Du lässt die Aufgaben nur im Chat und speicherst die Aufnahme im Download-Ordner.",
+   "Vorhandene Werkzeuge und feste Löschregeln verhindern weitere Ablageorte."
+  ],
+  [
+   "Die Aufnahme soll für vier Personen verständlich werden. Was verbessert die Qualität?",
+   "Testaufnahme, ruhiger Raum und aussagekräftiger Dateiname.",
+   "Ein Handy mitten auf dem Tisch ohne vorherige Testaufnahme.",
+   "Ein Dateiname nur mit Uhrzeit, ohne Datum und Anlass.",
+   "Gute Aufnahme und Zuordnung sind Voraussetzung für jedes spätere Protokoll."
+  ],
+  [
+   "Wie startest du am besten mit der Protokoll-Kette?",
+   "Mit einem wiederkehrenden Termin und einer Vorlage.",
+   "Mit vielen Terminen gleichzeitig und ohne feste Vorlage.",
+   "Mit einem neuen Werkzeug, bevor Struktur und Löschregel stehen.",
+   "Ein Pilottermin zeigt, welche Regel du als Nächstes verbessern musst."
+  ]
+ ],
+ "48": [
+  [
+   "Du willst zwei Modelle für eine wiederkehrende Aufgabe vergleichen. Wie gehst du vor?",
+   "Du gibst beiden exakt denselben Auftrag und bewertest Brauchbarkeit, Tempo und Preis.",
+   "Du wählst den Benchmarksieger und testest nur dessen Standard-Prompt ohne Vergleich.",
+   "Du testest sechs Modelle jeweils mit unterschiedlichen Aufträgen und Einstellungen.",
+   "Gleicher Wortlaut und wenige Kriterien machen den Vergleich aussagekräftig."
+  ],
+  [
+   "Deine Testaufgabe enthält Kundendaten. Welche Voraussetzung klärst du zuerst?",
+   "Ob Daten herausdürfen, per Firmenvertrag oder lokalem Modell.",
+   "Ob die App ein günstiges Abo anbietet, unabhängig vom Datenweg.",
+   "Ob das Modell in einer Benchmark-Tabelle besonders gut abschneidet.",
+   "Datenschutz und Budget kommen vor den eigentlichen Modelltests."
+  ],
+  [
+   "Ein Benchmark liegt bei fast allen Modellen über einem sehr hohen Wert. Wie nutzt du ihn?",
+   "Als Anhaltspunkt, aber dein eigener Testauftrag mit Datum entscheidet.",
+   "Als alleinigen Maßstab, weil hohe Werte Objektivität garantieren.",
+   "Gar nicht nutzen und die Werte ohne Datum notieren.",
+   "Gesättigte Tests unterscheiden kaum noch; eigene Tests und Datum zählen."
+  ],
+  [
+   "Zwei Apps sehen ähnlich aus, aber die Preisstufen unterscheiden sich. Worauf prüfst du den Vergleich?",
+   "Welches Modell wirklich antwortet, nicht App oder Preis.",
+   "Dass das teurere Abo automatisch das neueste Modell enthält.",
+   "Dass der App-Name mit dem Modellnamen identisch sein muss.",
+   "Modell, App und Preisstufe sind unterschiedliche Ebenen."
+  ],
+  [
+   "Du testest einen Agenten, der Dateien und Browser nutzen darf. Welche Grenze ist zentral?",
+   "Werkzeuge, Ordner und Stopp-Regeln festlegen, bevor du loslässt.",
+   "Ihm volle Produktionsrechte geben, weil Agenten selbstständig arbeiten.",
+   "Die Limits erst nach dem ersten echten Lauf definieren.",
+   "Bei Agenten wachsen Nutzen und Risiko gemeinsam."
+  ],
+  [
+   "Wie bereitest du den ersten Agentenlauf vor?",
+   "Im Testordner, mit Protokoll und erst nach drei sauberen Läufen.",
+   "Direkt mit echten Kundendaten, damit der Test realistisch bleibt.",
+   "Ohne Protokoll, wenn die Demo im Chat bereits funktioniert.",
+   "Der erste Lauf ist ein kontrollierter Test, kein Produktiveinsatz."
+  ],
+  [
+   "Du betrachtest ein offenes Modell auf deinem eigenen Server. Welcher Vorteil und welcher Aufwand stehen einander gegenüber?",
+   "Daten bleiben lokal; Hardware, Updates und Betreuung kosten Aufwand.",
+   "Du sparst jeglichen Betreuungsaufwand und musst keine Updates einspielen.",
+   "Die Daten dürfen nur mit einem bestimmten Cloud-Anbieter verarbeitet werden.",
+   "Selbstbetrieb verschiebt Kosten eher in Betrieb als in Lizenz allein."
+  ],
+  [
+   "Du brauchst Recherche mit belegten Fundstellen. Welche Herangehensweise passt?",
+   "Du nutzt eine suchorientierte Lösung und prüfst die Quellen selbst.",
+   "Du verwendest dieselbe Lösung als alleinigen Schreibassistenten für alles.",
+   "Du übernimmst die Antwortzusammenfassung ohne Blick auf die Fundstellen oder das Datum.",
+   "Quellenangaben sind nützlich, aber die Verantwortlichkeit bleibt bei dir."
+  ],
+  [
+   "Das gewählte Modell erfindet eine falsche Information in deiner Zusammenfassung. Wer trägt die Verantwortung?",
+   "Du prüfst das Ergebnis und wechselst notfalls das Modell.",
+   "Das Modell allein, weil der Marktführer keine Fehler mehr macht.",
+   "Niemand, solange die Antwort höflich und strukturiert formuliert ist.",
+   "Jedes Modell kann Fakten erfinden; die Verantwortung bleibt beim Nutzer."
+  ],
+  [
+   "Wie hältst du deine Modellauswahl aktuell?",
+   "Du datierst die Entscheidung und wiederholst den Test nach etwa einem Vierteljahr.",
+   "Du triffst die Entscheidung einmal endgültig für die nächsten mehreren Jahre.",
+   "Du orientierst dich nur an aktuellen Werbeaussagen ohne eigenen Test.",
+   "Benchmarks und Modelle verändern sich; der Vergleich braucht Wiederholung."
+  ]
+ ],
+ "59": [
+  [
+   "Welches Bot-Projekt startest du am sinnvollsten?",
+   "Einen häufigen Prozess mit einem Kanal, einem Anliegen und klarer Zielgruppe.",
+   "Alle Kanäle und Anliegen gleichzeitig, damit der Bot alles kann.",
+   "Einen Bot ohne konkreten Prozess, nur weil die Technik verfügbar ist.",
+   "Ein Bot, ein Auftrag verhindert, dass am Ende nichts richtig funktioniert."
+  ],
+  [
+   "Der Chatbot wird nach einem Preis gefragt, den er nicht in seinen Dokumenten findet. Was tut er?",
+   "Er sagt, dass er es nicht weiß, und übergibt mit Verlauf.",
+   "Er nennt einen plausibel klingenden Preis aus allgemeinem Wissen.",
+   "Er übergibt ohne Kontext, damit der Mensch nichts lesen muss.",
+   "Erfundene Konditionen und fehlende Übergabe kosten Vertrauen."
+  ],
+  [
+   "Der E-Mail-Bot hat einen Antwortentwurf mit CRM-Kontext erstellt. Wer sendet?",
+   "Du prüfst den Entwurf und gibst den Versand frei.",
+   "Der Bot sendet alles automatisch, auch verbindliche Preiszusagen.",
+   "Der Bot sendet Vertragsdetails ohne Freigabe und ohne dass du den Entwurf siehst.",
+   "Entwürfe sparen Zeit; Versand und Zusagen bleiben kontrolliert."
+  ],
+  [
+   "Du führt einen neuen Bot ein, der noch keine Aktionen ausführen soll. Wie testest du ihn?",
+   "Im Schattenbetrieb schreibt er nur Entwürfe und du vergleichst seine Vorschläge.",
+   "Sofort im Livebetrieb mit Versand, Buchung und Zahlungen ohne Test.",
+   "Ohne Protokoll und Vergleich, damit der Test nicht verlangsamt wird.",
+   "Schattenbetrieb und stufenweise Freigabe reduzieren das Risiko."
+  ],
+  [
+   "Ein autonomer Agent soll sich weitere Teilaufträge geben. Welche Schutzgrenze brauchst du?",
+   "Harte Limits für Iterationen, Budget und Zeit sowie Protokollierung.",
+   "Keine Limits, weil der Agent seinen eigenen Fehler schon selbst korrigiert.",
+   "Nur ein Budget, aber keine Obergrenze für Runden und Laufzeit.",
+   "Selbstaktivierung ohne Limit kann in kostenintensive Schleifen laufen."
+  ],
+  [
+   "Du brauchst eine morgendliche Posteingangs-Routine und sofortige Reaktion auf neue Mails. Was passt?",
+   "Cron für den festen Termin und Wake-up-Call für das Ereignis.",
+   "Nur einen Heartbeat für alles, auch für jede einzelne neue Mail.",
+   "Nur manuelle Starts, weil automatisierte Auslöser unzuverlässig sind.",
+   "Uhr für Regelmäßigkeit, Ereignis für Dringendes."
+  ],
+  [
+   "Welche Aktionen darf ein Bot nach den Leitplanken ohne Freigabe ausführen?",
+   "Lesen; Senden, Buchen, Ändern und Zahlen brauchen Freigabe.",
+   "Alle Aktionen nach einer Woche automatisch, auch Zahlungen.",
+   "Nichts, auch nicht lesen, solange kein Verantwortlicher im Team ist.",
+   "Lesen ist harmlos; externe Wirkungen brauchen Kontrolle."
+  ],
+  [
+   "Wie verbessert der Bot sich über die erste Woche hinaus?",
+   "Du liest wöchentlich Gespräche und übernimmst unbekannte Fälle ins Wissen.",
+   "Du wartest ein Jahr und hoffst, dass die Antworten von allein besser werden.",
+   "Du misst nur die Zahl versendeter Nachrichten und nichts weiter.",
+   "Feedback aus Abbrüchen, unbeantworteten Fragen und manuellen Eingriffen schärft das Wissen."
+  ],
+  [
+   "Der Bot soll neue Kunden per Massenoutreach kontaktieren. Welcher Weg ist besser?",
+   "Wenige gut recherchierte, persönlich relevante Kontakte; der Abschluss bleibt beim Menschen.",
+   "Tausend generische Nachrichten verschicken, damit die Reichweite möglichst groß wird.",
+   "Der Bot schließt den Verkauf selbstständig ohne menschliches Gespräch ab.",
+   "Relevanz statt Masse schützt Domain, Sichtbarkeit und Ruf."
+  ],
+  [
+   "Wie beurteilst du einen Mini-Bot nach einer Testwoche?",
+   "Du zählst gelöste Anfragen, Übergaben und unbeantwortete Fragen.",
+   "Du zählst nur gesendete Nachrichten und skalierst sofort ohne weitere Daten aus.",
+   "Du beurteilst ihn allein nach dem Aussehen der Antworten ohne Messwerte.",
+   "Diese drei Messwerte zeigen, ob Ausbau oder ein anderer Prozess sinnvoll ist."
+  ]
+ ],
+ "61": [
+  [
+   "Du lässt dir einen Reiseführer für Kroatien erstellen. Welche Struktur ist am nützlichsten?",
+   "Regionen mit Charakter, getrennte Tipps sowie Quellen und Recherchedatum.",
+   "Eine ungeordnete Liste schöner Orte ohne Quellen und praktische Infos.",
+   "Nur eine Liste mit Öffnungszeiten, die du später nicht mehr prüfst.",
+   "Struktur, Quellen und Datum machen den Guide gegenprüfbar."
+  ],
+  [
+   "Wie planst du eine mehrtägige Route mit KI?",
+   "Du gibst Rahmen und feste Regeln vor und fragst Etappe für Etappe.",
+   "Du lässt Start, Budget und Alleinschränkungen komplett von der KI wählen.",
+   "Du fragst den ganzen Trip auf einmal und übernimmst jede Antwort ungeprüft.",
+   "Deine Vorgaben und kleine Schritte halten die Planung steuerbar."
+  ],
+  [
+   "Die KI nennt eine optimistisch kurze Fahrzeit und eine Öffnungszeit. Was prüfst du?",
+   "Fahrzeit in Maps und Zeiten auf der offiziellen Seite.",
+   "Du buchst sofort, weil KI-Angaben angeblich immer aktuell sind.",
+   "Du verlässt dich auf die Chat-Erinnerung und prüfst nichts mehr.",
+   "Verbindliche Reiseangaben brauchen eine unabhängige Quelle."
+  ],
+  [
+   "Du suchst ein Restaurant für einen besonderen Abend. Wie gehst du vor?",
+   "Du vergleibst Kandidaten, prüfst Karte und Zeiten auf der Restaurantseite und buchst selbst.",
+   "Du vertraust nur der durchschnittlichen Bewertungszahl ohne Kritikpunkte.",
+   "Du lässt einen Telefonassistenten reservieren, ohne die Restaurantdaten zu prüfen.",
+   "Wiederkehrende Kritik und offizielle Seiten sind besser als ein Einzelurteil."
+  ],
+  [
+   "Du suchst einen leisen Staubsauger für ein Apartment mit Hund. Wie formulierst du den Auftrag?",
+   "Du beschreibst den Anwendungsfall und vergleichst Preise und Kritik.",
+   "Du nennst nur einen Produktnamen und kaufst das erstbeste Angebot ohne Vergleich.",
+   "Du vertraust Dutzenden Fünf-Sterne-Bewertungen innerhalb weniger Tage.",
+   "Bedarf statt Produktname und kritische Auswertung verhindern Fehlkäufe."
+  ],
+  [
+   "Die KI-Suche liefert eine Antwort zu Buchung, Gesundheit oder Geld. Was machst du mit den Quellen?",
+   "Du öffnest die wichtigen Fundstellen und liest sie selbst.",
+   "Du übernimmst die Zusammenfassung ohne Blick auf die Originale.",
+   "Du löschst die Fundstellen, weil der Chatverlauf später genügt.",
+   "Bei wichtigen Entscheidungen bleibt die Prüfung bei dir."
+  ],
+  [
+   "Du erstellst ein Rezept aus einem Kühlschrankfoto. Welche Angaben nennst du zusätzlich?",
+   "Allergien, Regeln, Zeit und Pfanne nennen; Garzeiten prüfen.",
+   "Nur das Foto und die erste Garzeit ohne eigene Prüfung übernehmen.",
+   "Keine Allergienangaben, weil die KI die Zutaten erkennt und du nichts mehr prüfst.",
+   "Die KI kennt deinen Herd nicht; Erfahrung und Thermometer zählen."
+  ],
+  [
+   "Du willst ein Tutorial-Video ohne langes Ansehen auswerten. Welcher Workflow passt?",
+   "Du nutzt Transkript und Zeitmarken und vergleicht zwei Videos.",
+   "Du schaust zehn Videos komplett, ohne Transkript oder Vergleich.",
+   "Du übernimmst die Erklärung eines einzigen Videos ohne Gegenprobe.",
+   "Transkript und Vergleich sparen Zeit und zeigen widersprüchliche Lehrmeinungen."
+  ],
+  [
+   "Ein Buchungsagent bereitet Flüge und Hotels vor. Was übernimmst du selbst?",
+   "Die verbindliche Buchung sowie Bestätigung und Stornobedingungen selbst sichern.",
+   "Die automatische Buchung ohne eigene Kontrolle und ohne Belege speichern.",
+   "Die Erinnerung an Chat-Angaben statt einer Buchungsbestätigung.",
+   "KI bereitet vor; verbindliche Schritte und Belege bleiben bei dir."
+  ],
+  [
+   "Reiseregeln wie Visa, Maut oder Badeverbote könnten sich geändert haben. Wie recherchierst du?",
+   "Du nutzt Websuche, prüfst das Datum und gehst zur offiziellen Quelle.",
+   "Du verlässt dich auf den Wissensstand des Modells und prüfst das Datum nicht.",
+   "Du unterstellst, dass solche Regeln seit Jahren unverändert bleiben.",
+   "Veränderliche Regeln brauchen aktuelle, datierte Quellen."
+  ]
+ ],
+ "62": [
+  [
+   "Bevor ein Algorithmus dynamische Preise vorschlägt, was legst du fest?",
+   "Mindestmarge, Höchstrabatt, geschützte Artikel und Änderungshäufigkeit festlegen.",
+   "Nichts; der Algorithmus bestimmt Preise ohne vorab festgelegte Regeln.",
+   "Nur den Wunschpreis festlegen und Ausreißer nicht protokollieren.",
+   "Der Rahmen kommt vor die Maschine; der Händler gibt frei."
+  ],
+  [
+   "Ein Preisvorschlag liegt unter dem Einkaufspreis. Was passiert mit ihm?",
+   "Er landet im Audit-Log und wird vor der Freigabe menschlich geprüft.",
+   "Er wird automatisch veröffentlicht, weil die KI ihn bereits berechnet hat.",
+   "Er wird ignoriert, solange die Abweichung nur klein und unbedeutend aussieht.",
+   "Anomale Vorschläge brauchen Protokoll und menschliche Kontrolle."
+  ],
+  [
+   "Du möchtest Treuekartendaten für Kundenanalysen nutzen. Welche Regel gilt?",
+   "Einwilligung und Zweckbindung, möglichst anonymisierte Auswertung ohne Personenbezug.",
+   "Du nutzt die Daten ohne Einwilligung, wenn du nur anonyme Segmente bildest.",
+   "Du leitest sensible Merkmale aus Vermutungen über Alter oder Wohnort ab.",
+   "Verhaltensbasierte Analyse braucht Datenschutz und Zweckbegrenzung."
+  ],
+  [
+   "Wie erstellt der Bot eine Frischebestellung?",
+   "Aus Historie, Kalender und Wetter einen Vorschlag, den du freigibst.",
+   "Immer dieselbe Palettenzahl ohne Verkaufs-, Kalender- und Wetterdaten.",
+   "Automatisch ohne Freigabe, damit keine Bestellung liegen bleibt.",
+   "Prognose und menschliche Freigabe verbinden Mengenplanung und Kontrolle."
+  ],
+  [
+   "Nachfrage und Restlaufzeit widersprechen sich. Wann ist ein Aktionspreis sinnvoll?",
+   "Bei geringer Nachfrage und kurzer Restlaufzeit.",
+   "Immer, sobald das Mindesthaltbarkeitsdatum nahe ist.",
+   "Nur bei hoher Nachfrage und viel Restlaufzeit.",
+   "Die Zwei-Uhren-Logik kombiniert Nachfrage und Verfall."
+  ],
+  [
+   "Wie gestaltest du Rabatte für frische Ware?",
+   "Gestuft nach Restlaufzeit, mengenbegrenzt und nur für verkehrsfähige Ware.",
+   "Plötzlich und ungestuft für alles, auch wenn die Ware nicht mehr verkehrsfähig ist.",
+   "Ohne Mengenlimit, damit möglichst viele Aufkäufer zugreifen können.",
+   "Mindesthaltbarkeit ist nicht dasselbe wie Verbrauchsdatum."
+  ],
+  [
+   "Du lässt KI-Werbung für mehrere Kanäle erstellen. Was ist der gute Workflow?",
+   "Varianten je Kanal testen und lokale Details sowie Bestände nutzen.",
+   "Dieselbe generische Botschaft überall unverändert und ohne Test veröffentlichen.",
+   "Produkte bewerben, die im Regal deines Ladens nicht vorhanden sind.",
+   "Tests und Lokalkontext machen Werbung konkreter und überprüfbar."
+  ],
+  [
+   "Wie testest du Rabattstufen für einen Artikel mit Verfallsdatum?",
+   "Mit echten Zahlen zwei Wochen simulieren und Ausschuss sowie Marge vergleichen.",
+   "Ohne Ist-Zahlen sofort in allen Filialen und für alle Artikel einführen.",
+   "Nur mit Bauchgefühl und ohne Vergleich zum bisherigen Ergebnis.",
+   "Simulation und Pilot mit einem Artikel reduzieren das Risiko."
+  ],
+  [
+   "Wie sollte ein Next-Best-Offer aussehen?",
+   "Passend zum Kaufverhalten und datenschutzkonform.",
+   "Basierend auf geratenem Alter oder Wohnort für jeden Kunden.",
+   "Für jeden Kunden identisch, ohne Bezug zum Warenkorb.",
+   "Relevanz und Einwilligung sind wichtiger als maximale Ansprache."
+  ],
+  [
+   "Wie nutzt du Rohstoffmarkt-Ausblicke für deinen Handel?",
+   "Für Szenarien bei Einkaufskosten, Sortiment und Preisvorbereitung.",
+   "Als Anlagetipp für eigene Termingeschäfte ohne jede fachliche Prüfung.",
+   "Nur weil ein Marktkurs steigt, ohne Szenario und ohne fachliche Prüfung.",
+   "Das Modul ist keine Anlageberatung und nicht zur Spekulation gedacht."
+  ]
+ ],
+ "67": [
+  [
+   "Du möchtest ein amtliches Formular mit KI vorbereiten. Was ist der sinnvolle Ablauf?",
+   "Zeilen erklären, Checkliste erstellen und Zuständigkeit auf der Amtseite prüfen.",
+   "Formular ungeprüft ausfüllen und ohne Kontrolle sofort absenden.",
+   "Die KI mit der Zuständigkeit beauftragen, ohne die amtliche Website zu prüfen.",
+   "KI strukturiert die Vorbereitung; du prüfst die verbindlichen Angaben."
+  ],
+  [
+   "Du hast einen Bescheid erhalten. Wie nutzt du die KI-Zusammenfassung?",
+   "Du prüfst Entscheidung, Begründung, Frist und Optionen im Original und entscheidest selbst.",
+   "Du lässt die KI entscheiden, ob du widersprichst oder akzeptierst.",
+   "Du ignorierst die Frist, weil die KI-Zusammenfassung kurz ist.",
+   "Die Zusammenfassung hilft beim Verstehen, ersetzt aber keine eigene Entscheidung."
+  ],
+  [
+   "In einer Akte stehen personenbezogene Daten anderer Personen. Wo darfst du sie hochladen?",
+   "Nur in einen geprüften Dienst mit AV-Vertrag oder lokal.",
+   "In jeden offenen Chat hochladen, solange der Text amtlich ist.",
+   "In einen beliebigen kostenlosen Dienst ohne Weiterprüfung.",
+   "Fremde Personendaten gehören nicht in ungeprüfte Cloud-Dienste."
+  ],
+  [
+   "Dein Team lässt Standardantworten und Bescheidentwürfe erstellen. Was gilt vor dem Versand?",
+   "Ein Mensch liest und gibt im Vier-Augen-Prinzip frei.",
+   "Der Bot versendet Standardantworten ohne weitere Kontrolle.",
+   "Die KI unterschreibt die Akte anstelle des Sachbearbeiters.",
+   "Die KI bereitet vor; Verantwortung und Unterschrift bleiben menschlich."
+  ],
+  [
+   "Die KI hat Fristen aus eingehenden Dokumenten extrahiert. Wie kontrollierst du sie?",
+   "Du übernimmst sie in den Kalender und prüfst stichprobenartig.",
+   "Du übernimmst sie ohne Kontrolle in den Kalender und löschst die Originale.",
+   "Du löschst die Originale sofort nach der Extraktion durch die KI.",
+   "Eine verpasste Frist ist teurer als die stichprobenartige Prüfung."
+  ],
+  [
+   "Die KI nennt ein Urteil und einen Paragraphen für deinen Fall. Was musst du tun?",
+   "Jedes Zitat und jede Fundstelle im Original nachlesen.",
+   "Das plausible Zitat verwenden, ohne das Original zu öffnen.",
+   "Ein zweites KI-Modell als Beweis für das erste Zitat nehmen.",
+   "KI liefert Hinweise; das Original liefert den Beleg."
+  ],
+  [
+   "Du sortierst Belege für die Steuererklärung. Welche Grenze beachtest du?",
+   "Du sortierst vor; die Beurteilung bleibt beim Steuerberater.",
+   "Die KI gibt dir eine verbindliche Steuerberatung ohne Profi.",
+   "Du reichst unsichere Fälle selbst ein, ohne Beratung zu prüfen.",
+   "Struktur und Ordnung sind Assistenz, keine Steuerberatung."
+  ],
+  [
+   "Ein Hochrisiko-System soll über Sozialleistungen mitentscheiden. Welches Prinzip gilt?",
+   "Eine Person entscheidet und unterschreibt; Dokumentation und menschliche Aufsicht bleiben.",
+   "Das System entscheidet vollständig automatisch ohne dokumentierte menschliche Aufsicht.",
+   "Die Verantwortung für die Entscheidung geht auf den KI-Anbieter über.",
+   "Hoheitliche Entscheidung und Verantwortung sind nicht delegierbar."
+  ],
+  [
+   "Historische Daten könnten frühere Benachteiligungen reproduzieren. Wie gehst du vor?",
+   "Du prüfst Stichproben und schaltest das System bei Bedarf ab.",
+   "Du vertraust der Objektivität des Modells und prüfst keine Aufsicht mehr.",
+   "Du verwendest das System unverändert, weil es auf Daten basiert.",
+   "Alte Daten können Diskriminierungsmuster übernehmen."
+  ],
+  [
+   "Ein Anbieter schlägt ein Social Scoring zur pauschalen Bewertung von Menschen vor. Was gilt?",
+   "Das ist verboten und darf nicht umgesetzt werden.",
+   "Es ist erlaubt, wenn die Bewertung nur anonymisiert erfolgt.",
+   "Es ist erlaubt, wenn die Betroffenen zustimmen, ohne weitere Prüfung.",
+   "Social Scoring ist eine verbotene Praxis nach dem EU AI Act."
+  ]
+ ],
+ "68": [
+  [
+   "Du möchtest aus Aufmaß, Fotos und Notizen ein Angebot erstellen. Was prüfst du?",
+   "Zahlen, Mengen und Preise gegen deine eigene Liste und den Auftrag.",
+   "Nur den Schlusssatz, während Positionen und Preise ungeprüft bleiben.",
+   "Nichts, weil das KI-Angebot automatisch versendet wird.",
+   "Die KI strukturiert; du verantwortest die kaufmännischen Angaben."
+  ],
+  [
+   "Eine Maschine zeigt einen Fehlercode. Wie nutzt du die KI-Diagnose?",
+   "Du prüfst mögliche Ursachen und die empfohlene Reihenfolge am Objekt oder im Handbuch.",
+   "Du führst die vorgeschlagene Reparatur ohne Messung oder Gegenprobe aus.",
+   "Du übernimmst die Diagnose als abschließende Freigabe ohne Prüfung.",
+   "Die KI ordnet ein, ersetzt aber keine Prüfung am Objekt."
+  ],
+  [
+   "Die KI erklärt eine Arbeit an Strom, Gas oder Lastaufnahme. Wer darf sie ausführen?",
+   "Nur ein qualifizierter Fachbetrieb mit Zertifizierung.",
+   "Jede Person nach einer KI-generierten Schrittfolge ausführen lassen.",
+   "Der Bot selbst, wenn er die Anleitung bereits verstanden hat.",
+   "Sicherheitsrelevante Arbeiten bleiben bei qualifizierten Fachbetrieben."
+  ],
+  [
+   "Du willst Qualitätskontrolle per Kamera einführen. Wie startest du klein?",
+   "Mit einem Prüfpunkt, einer Kamera und einem sauberen Referenzvergleich starten.",
+   "Mit der Automation der gesamten Fabrik und aller Prüfpunkte auf einmal.",
+   "Ohne Referenzbild und ohne messbares Pilotprojekt starten.",
+   "Ein kleiner Prüfpunkt liefert eher einen belastbaren Beweis."
+  ],
+  [
+   "Sensordaten einer Maschine weichen vom Normalzustand ab. Was ist der sinnvolle nächste Schritt?",
+   "Wartung nach Zustand prüfen, bevor der Stillstand kommt.",
+   "Immer bis zum Ausfall warten und die Sensormeldung ignorieren.",
+   "Die Sensordaten löschen, weil sie nur Schwankungen zeigen.",
+   "Vorausschauende Wartung nutzt Abweichungen als Frühwarnsignal."
+  ],
+  [
+   "Die KI erstellt Allergenangaben für eine mehrsprachige Speisekarte. Was prüfst du?",
+   "Du prüfst sie gegen deine Zutatenlisten und verantwortest den Inhalt.",
+   "Du veröffentlichst sie ohne Prüfung, weil die KI sie bereits formuliert hat.",
+   "Du verlässt dich auf das Gedächtnis der KI statt auf die Rezeptur.",
+   "Allergene sind sicherheitsrelevant und brauchen eine echte Gegenprobe."
+  ],
+  [
+   "Der Hotel-Chatbot beantwortet Gästeanfragen mehrsprachig. Was kontrollierst du vor dem Versand?",
+   "Jede Nachricht, besonders nicht haltbare Versprechen.",
+   "Nichts kontrollieren; der Bot darf beliebige Annehmlichkeiten erfinden.",
+   "Nur die Grammatik, während Preise und Leistungen ungeprüft bleiben.",
+   "Ausgehende Nachrichten brauchen menschliche inhaltliche Kontrolle."
+  ],
+  [
+   "Die KI soll HACCP- und Temperaturprotokolle ausfüllen. Wie ist das zulässig im Workflow?",
+   "Sie hilft beim Format und sammelt echte Werte; erfundene Protokolle sind tabu.",
+   "Sie erfindet plausible Temperaturen, damit das Protokoll vollständig und sauber aussieht.",
+   "Du übernimmst jede KI-Angabe ohne eigene Messung oder Originalbeleg.",
+   "Dokumentation muss auf realen Werten beruhen."
+  ],
+  [
+   "Rezepturen, Kalkulationen und Kundenlisten sollen mit KI verarbeitet werden. Wo gehört das hin?",
+   "In geprüfte Dienste mit Datenschutz oder in lokale Verarbeitung.",
+   "In einen offenen Chat, der die Daten für sein Training verwenden darf.",
+   "In eine öffentliche Ablage ohne Zugriffsbeschränkung und ohne Löschregel.",
+   "Betriebsgeheimnisse brauchen kontrollierte Verarbeitung."
+  ],
+  [
+   "Wie sieht ein realistischer 30-Tage-Einstieg im Betrieb aus?",
+   "Eine Schmerzstelle wählen, Vorlagen bauen, kleinen Erstkontakt testen und bilanzieren.",
+   "Den ganzen Betrieb gleichzeitig automatisieren und später messen.",
+   "Ohne Ausgangsmessung starten und den Erfolg danach schätzen.",
+   "Stunden und Fehler nach vier Wochen zeigen, ob ein Ausbau sinnvoll ist."
+  ]
+ ],
+ "84": [
+  [
+   "Du baust ein neues Browser-Game im vorhandenen Spielpark. Was bleibt beim Bauvertrag?",
+   "Dasselbe Skelett kopieren, Baukasten unverändert lassen und Stellwerte in config.js ablegen.",
+   "Den Baukasten für jedes Spiel umbauen und die Stellwerte im Code verteilen.",
+   "Bei null anfangen, damit jedes Spiel eine völlig eigene Architektur bekommt.",
+   "Ein festes Gerüst macht Code vergleichbar und Fehler leichter findbar."
+  ],
+  [
+   "Wie trennst du Simulation und Grafik in deinem Projekt?",
+   "sim.js verarbeitet Zustände ohne DOM; view.js übernimmt die Grafik.",
+   "sim.js greift direkt auf den Bildschirm zu; view.js steuert die Darstellung.",
+   "Beide Dateien mischen Logik und Darstellung beliebig.",
+   "Ohne DOM läuft die Logik auch in Node und ist leichter testbar."
+  ],
+  [
+   "Wie testest du Physik in einem Merge- oder Fallspiel?",
+   "Mit Toleranzen: Der Ball darf variieren, aber nicht durch die Wand.",
+   "Mit exakt gleichen Werten in jedem Lauf, auch wenn die Physik variiert.",
+   "Gar nicht, wenn das Spiel im Browser bereits startet.",
+   "Physik-Tests prüfen Verhalten statt starrer Einzelwerte."
+  ],
+  [
+   "Welche drei Test-Ebenen gehören zum Game-Workflow?",
+   "Sim-Test in Node, Browser-Test in Headless Chrome und Online-/PWA-Test.",
+   "Nur ein manueller Test durch eine Person am Bildschirm ohne Automatisierung.",
+   "Nur der Online-Test ohne Sim-Test, weil Logik und Steuerung gleich bleiben.",
+   "Die Ebenen decken Logik, echte Eingaben und PWA-Vollständigkeit ab."
+  ],
+  [
+   "Was braucht das PWA-Skelett für den Offline-Betrieb?",
+   "Manifest, Service Worker, Icons und lokale Highscores ohne Konto oder Tracking.",
+   "Ein Konto und eine ständige Serververbindung für jeden Spielstart.",
+   "Extern geladene Bibliotheken bei jedem Start statt lokaler Dateien im Ordner.",
+   "Offline-Funktion und lokaler Speicher halten die Sammlung wartbar."
+  ],
+  [
+   "Wie gestaltest du die Touch-Steuerung für Handy-Browser?",
+   "Mindestens 44 Pixel große Ziele und relative Gesten mit Tabelle.",
+   "Sehr kleine Ziele und ausschließlich absolute Fingerpositionen.",
+   "Nur Tastatursteuerung und keine mobilen Inputs oder Steuerungstabelle testen.",
+   "Touch kommt zuerst und muss für alle Zielgeräte dokumentiert sein."
+  ],
+  [
+   "Du möchtest einen bekannten 2D-Klassiker nachbauen. Was ist erlaubt im Modul?",
+   "Mechanik nachbauen, aber eigene Grafiken, Sounds und Titel; keine fremden Marken.",
+   "Original-Grafiken und Markennamen übernehmen, weil es nur ein kleines Schulprojekt ist.",
+   "Fremde Assets klauen und später nur den Neon-Look des Spiels ändern.",
+   "Mechanik ja, fremdes Aussehen und Marken nein."
+  ],
+  [
+   "Das Spiel funktioniert, fühlt sich aber schlecht an. Wie iterierst du?",
+   "Ein konkretes Problem notieren, eine config-Zahl ändern und erneut spielen.",
+   "Mehrere Funktionen gleichzeitig bauen und viele Werte zufällig ändern.",
+   "Auf das erste KI-Ergebnis vertrauen und keinen Praxistest machen.",
+   "Der Spielspaß entsteht durch Praxistest-Iterationen, nicht durch den ersten Prompt."
+  ],
+  [
+   "Dein 3D-Spiel ruckelt auf älteren Handys. Was ist die passende Gegenmaßnahme?",
+   "Einfache Objekte und Low-Poly-Stil nutzen, um das Frame-Budget einzuhalten.",
+   "So viele Details wie möglich hinzufügen, unabhängig von der Framerate auf alten Handys.",
+   "Die Engine bei jedem Start aus dem Netz laden statt lokal.",
+   "Ein Spiel, das ruckelt, wird eher geschlossen."
+  ],
+  [
+   "Die KI liefert fertigen Code für eine neue Funktion. Wann gilt er als freigegeben?",
+   "Nach bestandenen Tests und einem echten Praxistest.",
+   "Sobald die Antwort selbstbewusst und vollständig formuliert ist.",
+   "Ohne Tests, wenn die Vorführung im Chat bereits wie ein Spiel aussieht.",
+   "KI-Antworten sind Code erst nach getestbarem Beweis."
+  ]
  ]
 }
