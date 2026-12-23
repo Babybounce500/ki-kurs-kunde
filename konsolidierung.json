@@ -115,7 +115,7 @@
  {
   "id": "bildung",
   "name": "KI in der Bildung",
-  "dauer": 2528.22,
+  "dauer": 2527.02,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_bildung.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_bildung.vtt",
   "teile": [
@@ -123,56 +123,56 @@
     "nr": 69,
     "name": "KI im Kindergarten und Frühe Bildung",
     "offset": 0.0,
-    "dauer": 301.67,
+    "dauer": 301.54,
     "anzeige": 32
    },
    {
     "nr": 70,
     "name": "KI in der Schule",
-    "offset": 301.67,
-    "dauer": 617.87,
+    "offset": 301.54,
+    "dauer": 617.83,
     "anzeige": 33
    },
    {
     "nr": 71,
     "name": "KI an der Universität",
-    "offset": 919.54,
-    "dauer": 282.47,
+    "offset": 919.37,
+    "dauer": 282.42,
     "anzeige": 34
    },
    {
     "nr": 72,
     "name": "KI für Autodidakten",
-    "offset": 1202.01,
-    "dauer": 261.73,
+    "offset": 1201.79,
+    "dauer": 261.46,
     "anzeige": 35
    },
    {
     "nr": 73,
     "name": "KI in der Forschung",
-    "offset": 1463.74,
-    "dauer": 260.4,
+    "offset": 1463.25,
+    "dauer": 260.21,
     "anzeige": 36
    },
    {
     "nr": 74,
     "name": "KI in der Medizin",
-    "offset": 1724.14,
-    "dauer": 259.4,
+    "offset": 1723.46,
+    "dauer": 259.13,
     "anzeige": 37
    },
    {
     "nr": 75,
     "name": "KI in der Technik",
-    "offset": 1983.54,
-    "dauer": 259.53,
+    "offset": 1982.59,
+    "dauer": 259.33,
     "anzeige": 38
    },
    {
     "nr": 76,
     "name": "KI in Kirche und Katechese",
-    "offset": 2243.07,
-    "dauer": 285.13,
+    "offset": 2241.92,
+    "dauer": 285.08,
     "anzeige": 39
    }
   ]
@@ -300,7 +300,7 @@
  {
   "id": "recht",
   "name": "Verträge, Testament und Vorsorge mit KI",
-  "dauer": 1182.29,
+  "dauer": 1181.94,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_recht.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_recht.vtt",
   "teile": [
@@ -308,14 +308,14 @@
     "nr": 80,
     "name": "KI für Verträge und Recht",
     "offset": 0.0,
-    "dauer": 599.87,
+    "dauer": 599.71,
     "anzeige": 64
    },
    {
     "nr": 83,
     "name": "Testament, Vollmachten und Vorsorge mit KI",
-    "offset": 599.87,
-    "dauer": 582.4,
+    "offset": 599.71,
+    "dauer": 582.21,
     "anzeige": 65
    }
   ]
