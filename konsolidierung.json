@@ -245,29 +245,6 @@
   ]
  },
  {
-  "id": "finanzen",
-  "name": "Finanzsektor und Trading mit KI",
-  "dauer": 1786.09,
-  "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_finanzen.mp4",
-  "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_finanzen.vtt",
-  "teile": [
-   {
-    "nr": 11,
-    "name": "KI im Finanzsektor",
-    "offset": 0.0,
-    "dauer": 1168.07,
-    "anzeige": 51
-   },
-   {
-    "nr": 57,
-    "name": "Trading mit KI",
-    "offset": 1168.07,
-    "dauer": 618.0,
-    "anzeige": 47
-   }
-  ]
- },
- {
   "id": "sprache",
   "name": "Sprache und Mathematik mit KI",
   "dauer": 1122.51,
