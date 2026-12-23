@@ -270,7 +270,7 @@
  {
   "id": "geld",
   "name": "Geld und Wohnen mit KI",
-  "dauer": 1310.35,
+  "dauer": 1303.98,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_geld.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_geld.vtt",
   "teile": [
@@ -278,21 +278,21 @@
     "nr": 78,
     "name": "Buchhaltung und Steuern mit KI",
     "offset": 0.0,
-    "dauer": 346.8,
+    "dauer": 346.58,
     "anzeige": 61
    },
    {
     "nr": 79,
     "name": "KI im Immobilienwesen",
-    "offset": 346.8,
-    "dauer": 415.0,
+    "offset": 346.58,
+    "dauer": 414.83,
     "anzeige": 62
    },
    {
     "nr": 82,
     "name": "KI für Finanzen und Konsum",
-    "offset": 761.8,
-    "dauer": 548.53,
+    "offset": 761.41,
+    "dauer": 542.54,
     "anzeige": 63
    }
   ]
@@ -323,7 +323,7 @@
  {
   "id": "produktiv",
   "name": "Meetings, Präsentationen und Belege mit KI",
-  "dauer": 1001.82,
+  "dauer": 1001.52,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_produktiv.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_produktiv.vtt",
   "teile": [
@@ -331,14 +331,14 @@
     "nr": 44,
     "name": "Meetings, Recherche, Agenten und lokale Modelle",
     "offset": 0.0,
-    "dauer": 235.73,
+    "dauer": 235.58,
     "anzeige": 48
    },
    {
     "nr": 64,
     "name": "Präsentationen, Werbung und Belege mit KI",
-    "offset": 235.73,
-    "dauer": 766.07,
+    "offset": 235.58,
+    "dauer": 765.92,
     "anzeige": 50
    }
   ]
