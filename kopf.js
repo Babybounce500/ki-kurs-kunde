@@ -23,6 +23,7 @@
   kopf.innerHTML =
     '<div class="kopf-innen"><a class="logo" href="' + url('kurs.html') + '">KI-Kurs</a>' +
     '<nav class="hauptnav" aria-label="Hauptmenü">' + KURZ.map(k => '<a href="' + url(flach[k[0]]) + '"' + cur(k[0]) + '>' + k[1] + '</a>').join('') + '</nav>' +
+    '<button class="thema" type="button" aria-label="Zum hellen Design wechseln" title="Hell/Dunkel"><svg aria-hidden="true" viewBox="0 0 24 24"><g class="sonne"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g><path class="mond" d="M21 13.2A8.5 8.5 0 1 1 10.8 3a6.8 6.8 0 0 0 10.2 10.2z"/></svg></button>' +
     '<button class="burger" type="button" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen"><span></span></button></div>';
   // Das Menü liegt neben der Kopfzeile, nicht darin: backdrop-filter würde sonst die Bezugsfläche von position:fixed ändern.
   const panel = document.createElement('nav');
@@ -41,6 +42,24 @@
   fuss.className = 'fuss';
   fuss.innerHTML = '<div class="seite"><span>© Domvs Avrea O.P.N GmbH</span><a href="' + url('impressum.html') + '">Impressum</a><a href="' + url('datenschutz.html') + '">Datenschutz</a><a href="' + url('agb.html') + '">AGB</a></div>';
   document.body.appendChild(fuss);
+
+  // Hell/Dunkel: data-theme steht auf <html> (theme.js setzt es früh), Wahl in localStorage "kk-theme"
+  const themaKnopf = kopf.querySelector('.thema'), root = document.documentElement;
+  const metaTheme = document.querySelector('meta[name=theme-color]');
+  function themaAnzeige() {
+    const hell = root.getAttribute('data-theme') === 'light';
+    themaKnopf.setAttribute('aria-label', hell ? 'Zum dunklen Design wechseln' : 'Zum hellen Design wechseln');
+    themaKnopf.setAttribute('aria-pressed', hell ? 'true' : 'false');
+    if (metaTheme) metaTheme.setAttribute('content', hell ? '#ffffff' : '#0a121c');
+  }
+  if (!root.getAttribute('data-theme')) root.setAttribute('data-theme', 'dark');
+  themaAnzeige();
+  themaKnopf.addEventListener('click', () => {
+    const neu = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', neu);
+    try { localStorage.setItem('kk-theme', neu); } catch (e) {}
+    themaAnzeige();
+  });
 
   const knopf = kopf.querySelector('.burger'), menue = panel;
   let letzterFokus = null;
