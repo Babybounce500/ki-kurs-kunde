@@ -180,7 +180,7 @@
  {
   "id": "content",
   "name": "Content und Kreativität mit KI",
-  "dauer": 1852.97,
+  "dauer": 1852.65,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_content.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_content.vtt",
   "teile": [
@@ -188,35 +188,35 @@
     "nr": 35,
     "name": "Bilder und Design mit KI",
     "offset": 0.0,
-    "dauer": 291.87,
+    "dauer": 291.75,
     "anzeige": 40
    },
    {
     "nr": 36,
     "name": "Video und Avatare",
-    "offset": 291.87,
-    "dauer": 298.13,
+    "offset": 291.75,
+    "dauer": 297.96,
     "anzeige": 41
    },
    {
     "nr": 37,
     "name": "Social Media mit KI",
-    "offset": 590.0,
-    "dauer": 258.8,
+    "offset": 589.71,
+    "dauer": 258.67,
     "anzeige": 42
    },
    {
     "nr": 55,
     "name": "Copywriting mit KI",
-    "offset": 848.8,
-    "dauer": 434.41,
+    "offset": 848.38,
+    "dauer": 434.71,
     "anzeige": 43
    },
    {
     "nr": 56,
     "name": "Creative Writing mit KI",
-    "offset": 1283.21,
-    "dauer": 569.73,
+    "offset": 1283.09,
+    "dauer": 569.54,
     "anzeige": 44
    }
   ]
@@ -224,7 +224,7 @@
  {
   "id": "verkauf",
   "name": "Verkaufen und Service mit KI",
-  "dauer": 506.82,
+  "dauer": 505.9,
   "video": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_verkauf.mp4",
   "vtt": "https://babybounce500.github.io/ki-kurs-kunde-videos/videos/Block_verkauf.vtt",
   "teile": [
@@ -232,14 +232,14 @@
     "nr": 38,
     "name": "Produkte verkaufen mit KI",
     "offset": 0.0,
-    "dauer": 271.4,
+    "dauer": 270.71,
     "anzeige": 45
    },
    {
     "nr": 43,
     "name": "Telefon, Chatbot, Sichtbarkeit und Qualität",
-    "offset": 271.4,
-    "dauer": 235.4,
+    "offset": 270.71,
+    "dauer": 235.17,
     "anzeige": 46
    }
   ]
