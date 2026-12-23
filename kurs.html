@@ -72,7 +72,7 @@ const BM={on:lies('bm-an')==='1',track:Math.min(MUSIK.length-1,Math.max(0,parseI
   setVol(v){this.vol=v;if(!this.x)this.a[this.cur].volume=v}};
 const M=$('#m');
 const mod=n=>MODS[n];
-const ZNR={},ZSEK={};let zZ=Math.max(...HAUPT);
+const ZNR={},ZSEK={};let zZ=10;
 for(const[sn,ns]of SEKTIONEN)for(const n of ns){ZNR[n]=++zZ;ZSEK[n]=sn}
 const ZLISTE=SEKTIONEN.flatMap(s=>s[1]);
 const href=m=>'#'+(m.block?m.nr:'m'+m.nr);
@@ -80,7 +80,7 @@ const fortschritt=m=>Math.min(100,Math.round(100*(parseFloat(lies('kpos'+m.nr))|
 const thumb=(m,i)=>m.block?thumbF(m,i):tdir(m.nr)+String(m.nr).padStart(2,'0')+'/'+String(i).padStart(3,'0')+'.jpg';
 const thumbF=(m,i)=>{const f=m.folien[i-1]||m.folien[0];return tdir(f.p)+String(f.p).padStart(2,'0')+'/'+String(f.ln).padStart(3,'0')+'.jpg'};
 const mmUrl=(n,w)=>LIVE+'mindmaps/index.html#modul-'+String(n).padStart(2,'0')+'/'+w;
-const titel=m=>(m.hb?'':m.zusatz?(ZNR[m.nr]?ZNR[m.nr]+'. ':''):'Modul '+m.nr+': ')+m.name;
+const titel=m=>(m.hb?'':m.zusatz?(ZNR[m.nr]?ZNR[m.nr]+'. ':''):'Modul '+(m.nr===11?'X':m.nr)+': ')+m.name;
 
 function karte(m){
   const tag=m.hb?'<span class="tag">Handbuch</span>':m.block?'':m.zusatz?'<span class="tag z">Zusatzmodul</span>':'';
