@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a121c">
+<meta name="robots" content="noindex">
+<title>Desktop-Werkzeuge – KI-Kurs</title>
+<link rel="stylesheet" href="../kunde.css">
+<script src="../theme.js"></script>
+<style>
+.lm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.lm-tabs .knopf[aria-selected=true]{background:var(--akzent);color:var(--auf-akzent);border-color:var(--akzent)}
+.js .lm-panel[hidden]{display:none}
+.lm-panel{outline:none}
+.lm-k{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin-bottom:16px}
+.lm-k h3{color:var(--akzent-hell);margin-bottom:10px;font-size:16px}
+.lm-k ul{margin:0 0 0 20px}.lm-k li{margin:6px 0}
+.lm-ber{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;color:var(--gedaempft);font-size:14px}
+.lm-karte{display:block;width:100%;min-height:200px;background:var(--karte);color:var(--text);border:1px solid var(--linie);border-radius:var(--r-gross);padding:28px 22px;font:600 clamp(18px,3vw,22px)/1.4 var(--sans);text-align:center;cursor:pointer;display:grid;place-items:center}
+.lm-karte:hover{border-color:var(--akzent);box-shadow:var(--glow)}
+.lm-karte[data-seite=rueck]{background:var(--karte-hoch);border-color:var(--akzent)}
+.lm-karte small{display:block;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--akzent);margin-bottom:10px}
+.lm-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.lm-ue{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin-bottom:16px}
+.lm-ue h3{margin-bottom:6px}.lm-ue .lm-aufg{margin:10px 0 12px}
+.lm-ue .lm-lsg{margin-top:12px;padding:12px 14px;border-left:4px solid var(--akzent);background:var(--bg-tief);border-radius:0 var(--r) var(--r) 0}
+.lm-ue .lm-lsg p{margin:0 0 8px}.lm-ue .lm-lsg p:last-child{margin:0}
+.lm-antw{display:grid;gap:10px;margin:16px 0}
+.lm-antw .knopf{justify-content:flex-start;text-align:left;height:auto;padding:12px 16px;min-height:var(--tap)}
+.lm-antw .gut{border-color:var(--ok);background:var(--gut-bg);color:var(--text)}
+.lm-antw .schlecht{border-color:var(--fehler);background:var(--schlecht-bg);color:var(--text)}
+.lm-antw .knopf[disabled]{opacity:1;pointer-events:none}
+.lm-erk{margin:12px 0}
+.lm-baum{list-style:none;margin:0;padding:0}
+.lm-wurzel{background:var(--akzent);color:var(--auf-akzent);font:700 clamp(18px,3vw,22px) var(--display);padding:16px 20px;border-radius:var(--r-gross);text-align:center;margin-bottom:16px}
+.lm-aeste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));position:relative}
+.lm-ast{background:var(--karte);border:1px solid var(--linie);border-top:4px solid var(--akzent2);border-radius:var(--r-gross);padding:14px 16px}
+.lm-ast h3{margin-bottom:8px;color:var(--akzent-hell)}
+.lm-ast ul{margin:0 0 0 18px}.lm-ast li{margin:4px 0}
+.lm-raum{color:var(--gedaempft);margin-bottom:16px}
+.lm-stationen{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.lm-st{counter-increment:st;position:relative;background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:16px 18px 16px 62px}
+.lm-st::before{content:counter(st);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--akzent);color:var(--auf-akzent);display:grid;place-items:center;font:700 15px var(--display)}
+.lm-st .ort{font-size:13px;color:var(--akzent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.lm-st h3{margin:2px 0 6px}.lm-st p{margin:0 0 6px}.lm-st .bild{color:var(--gedaempft);font-style:italic}
+</style>
+</head>
+<body data-aktiv="lernmaterial">
+<main>
+<div class="seite">
+<div class="seitenkopf"><span class="augenbraue">Lernmaterial, Modul 105</span><h1>Desktop-Werkzeuge</h1><p class="lead">Du lernst den Desktop als Startpunkt kennen und sechs Werkzeuge für Code, Web und Dokumente.</p><p class="klein"><a href="index.html">Alle Lernmaterialien</a></p></div><div class="lm-tabs" role="tablist" aria-label="Lernmaterial"><button class="knopf knopf-zweit" role="tab" id="t-spickzettel" type="button" data-panel="spickzettel" aria-selected="false" aria-controls="spickzettel">Spickzettel</button><button class="knopf knopf-zweit" role="tab" id="t-kk" type="button" data-panel="kk" aria-selected="false" aria-controls="kk">Karteikarten</button><button class="knopf knopf-zweit" role="tab" id="t-uebungen" type="button" data-panel="uebungen" aria-selected="false" aria-controls="uebungen">Übungen</button><button class="knopf knopf-zweit" role="tab" id="t-selbsttest" type="button" data-panel="selbsttest" aria-selected="false" aria-controls="selbsttest">Selbsttest</button><button class="knopf knopf-zweit" role="tab" id="t-mindmap" type="button" data-panel="mindmap" aria-selected="false" aria-controls="mindmap">Mind Map</button><button class="knopf knopf-zweit" role="tab" id="t-palace" type="button" data-panel="palace" aria-selected="false" aria-controls="palace">Memory Palace</button></div><section class="lm-panel" id="spickzettel" role="tabpanel" aria-labelledby="t-spickzettel"><h2 class="nur-leser">Spickzettel</h2><div class="lm-k"><p class="lead" style="margin:0">Du lernst den Desktop als Startpunkt kennen und sechs Werkzeuge für Code, Web und Dokumente.</p></div>
+<div class="lm-k"><h3>Der Desktop</h3><ul><li>Du öffnest den KI-Kurs Desktop über die Tools-Seite.</li><li>Im Desktop findest du den Explorer unter Werkzeuge.</li><li>Arbeite nur mit erfundenen Dateien.</li><li>Öffne Ausgabe, Vorschau oder Export selbst, um das Ergebnis zu prüfen.</li></ul></div>
+<div class="lm-k"><h3>Die sechs Werkzeuge</h3><ul><li>Python-IDE: Beschreibe ein Python-Programm und starte es.</li><li>Batch Prozessor: Ein Prompt pro Zeile, Ergebnisse als ZIP.</li><li>AI HTML Studio: Webseite mit Live-Vorschau und Fehlerhilfe.</li><li>AI HTML Studio 2: KI-Chat, Prompt-Bibliothek und ganzes Projekt.</li><li>WebGen Pro: Formular ausfüllen und Website als HTML erhalten.</li><li>Universal Editor: Word, PDF, CSV und Markdown bearbeiten.</li></ul></div>
+<div class="lm-k"><h3>Erster Test je Werkzeug</h3><ul><li>Python: Ein kleines Programm starten und die Ausgabe lesen.</li><li>Batch: Wenige Prompts testen und das ZIP öffnen.</li><li>AI HTML Studio: Eine Testseite bauen und die Vorschau prüfen.</li><li>AI HTML Studio 2: Ein kleines Projekt öffnen und eine Änderung prüfen.</li><li>WebGen Pro: Formular mit Testdaten ausfüllen und HTML exportieren.</li><li>Universal Editor: Testdatei öffnen und den Export als Kopie sichern.</li></ul></div>
+<div class="lm-k"><h3>Code und Web oder Dokument</h3><ul><li>Code und Web: Python-IDE, AI HTML Studio, AI HTML Studio 2 oder WebGen Pro.</li><li>Dokument: Der Universal Editor bearbeitet Word, PDF, CSV und Markdown.</li><li>Batch Prozessor: für viele Prompts, einer pro Zeile</li></ul></div>
+<div class="lm-k"><h3>KI-Kennzeichen</h3><ul><li>Werkzeuge mit KI-Kennzeichen senden deine Eingaben an einen KI-Anbieter.</li><li>Gib keine personenbezogenen Daten, Passwörter oder vertraulichen Unterlagen ein.</li><li>Nutze nur erfundene Testdaten und sichere Originale.</li></ul></div></section><section class="lm-panel" id="kk" role="tabpanel" aria-labelledby="t-kk"><h2 class="nur-leser">Karteikarten</h2><div id="lm-kk"></div><noscript><p class="hinweis">Für die Karteikarten wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="uebungen" role="tabpanel" aria-labelledby="t-uebungen"><h2 class="nur-leser">Übungen</h2><p class="klein">Du brauchst nur Papier oder einen Texteditor. Tipp und Lösung öffnest du erst nach deinem eigenen Versuch.</p><div id="lm-ue"><div class="lm-ue" id="ue0"><div class="lm-ber"><span class="chip">leicht</span><span class="chip">5 Min.</span></div><h3>Werkzeuge zuordnen</h3><p class="lm-aufg">Ordne die sechs Werkzeuge ihrem Zweck zu. Teile danach alle Werkzeuge außer dem Batch Prozessor in „Code und Web“ und „Dokument“ ein. Alle Beispiele sind ausgedacht.</p></div><div class="lm-ue" id="ue1"><div class="lm-ber"><span class="chip">mittel</span><span class="chip">10 Min.</span></div><h3>Erster Test</h3><p class="lm-aufg">Schreibe für ein Werkzeug deiner Wahl einen ersten Test auf. Nenne die ausgedachte Testdatei, das erwartete Ergebnis und was du in Ausgabe, Vorschau oder Export prüfst. Alle Dateien sind ausgedacht.</p></div><div class="lm-ue" id="ue2"><div class="lm-ber"><span class="chip">anspruchsvoll</span><span class="chip">15 Min.</span></div><h3>Dein erster Desktop-Start</h3><p class="lm-aufg">Entwirf einen Ablauf „Dein erster Desktop-Start“: Werkzeug öffnen, ersten Schritt ausführen, Ergebnis prüfen. Ergänze eine Datenschutz-Checkliste. Was darf bei Werkzeugen mit KI-Kennzeichen nicht eingegeben werden? Was machst du mit deinem Original? Alle Beispieldateien sind ausgedacht.</p></div></div><noscript><p class="hinweis">Für Tipp und Lösung wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="selbsttest" role="tabpanel" aria-labelledby="t-selbsttest"><h2 class="nur-leser">Selbsttest</h2><p class="klein">Nur für dich: keine Note, kein Zertifikat, nichts wird gesendet.</p><div class="lm-k" id="lm-st"></div><noscript><p class="hinweis">Für den Selbsttest wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="mindmap" role="tabpanel" aria-labelledby="t-mindmap"><h2 class="nur-leser">Mind Map</h2><div class="lm-wurzel">Desktop-Werkzeuge: sechs Werkzeuge im Überblick</div><div class="lm-aeste"><div class="lm-ast"><h3>Der Desktop als Startpunkt</h3><ul><li>Desktop über die Tools-Seite öffnen</li><li>Im Desktop den Explorer unter Werkzeuge öffnen</li><li>Nur mit erfundenen Dateien arbeiten</li></ul></div><div class="lm-ast"><h3>Werkzeuge für Code, Web, Prompts</h3><ul><li>Python-IDE: Programm beschreiben und starten</li><li>Batch Prozessor: ein Prompt pro Zeile, Ergebnis als ZIP</li><li>AI HTML Studio und Studio 2: Vorschau, KI-Chat, Projekt</li><li>WebGen Pro: Formular ausfüllen, Website als HTML</li></ul></div><div class="lm-ast"><h3>Dokumente bearbeiten</h3><ul><li>Universal Editor für Word, PDF, CSV und Markdown</li><li>Testdatei öffnen, Export als Kopie sichern</li></ul></div><div class="lm-ast"><h3>Ersten Test je Werkzeug</h3><ul><li>Python: kleines Programm starten, Ausgabe lesen</li><li>Batch: wenige Prompts testen, ZIP öffnen</li><li>HTML: Testseite bauen, Vorschau prüfen</li><li>WebGen: Formular mit Testdaten, HTML exportieren</li></ul></div><div class="lm-ast"><h3>KI-Hinweis und Testdaten</h3><ul><li>Werkzeuge mit KI-Kennzeichen senden Eingaben an KI-Anbieter</li><li>Keine personenbezogenen Daten, Passwörter oder vertraulichen Unterlagen</li><li>Nur erfundene Testdaten, Originale sichern</li></ul></div><div class="lm-ast"><h3>Tutorial und Prompt-Bibliothek</h3><ul><li>Video: So nutzt du die Tools auf der Tools-Seite</li><li>Prompts: Code erklären lassen, Responsive Seite, Weiterbauen</li></ul></div></div></section><section class="lm-panel" id="palace" role="tabpanel" aria-labelledby="t-palace"><h2 class="nur-leser">Memory Palace</h2><p class="lm-raum">Raum: Werkstatt mit Desktop-Regal. Gehe die Stationen der Reihe nach ab.</p><ol class="lm-stationen"><li class="lm-st"><div class="ort">Schreibtisch mit Monitor</div><h3>Desktop</h3><p class="bild">Ein Schreibtisch mit Monitor, auf dem der Desktop aufgeklappt ist</p><p>Der Desktop ist dein Startpunkt: Öffne ihn über die Tools-Seite, dann den Explorer unter Werkzeuge.</p></li><li class="lm-st"><div class="ort">Laptop an der Wand</div><h3>Python-IDE</h3><p class="bild">Ein Laptop mit einer Schlange auf dem Bildschirm, die ein Programm startet</p><p>Die Python-IDE erzeugt und startet Python-Programme.</p></li><li class="lm-st"><div class="ort">Fließband in der Halle</div><h3>Batch Prozessor</h3><p class="bild">Eine Fließband-Maschine schluckt Zettel und spuckt ein ZIP aus</p><p>Der Batch Prozessor nimmt einen Prompt pro Zeile entgegen und liefert Ergebnisse als ZIP.</p></li><li class="lm-st"><div class="ort">Fensterbank mit Vorschau</div><h3>AI HTML Studio</h3><p class="bild">Ein Fenster zeigt live die Webseite, die ein Baumeister gerade baut</p><p>Die HTML-Studios bauen Webseiten mit Vorschau.</p></li><li class="lm-st"><div class="ort">Formular am Tisch</div><h3>WebGen Pro</h3><p class="bild">Ein Formular fällt in eine Maschine, und eine Website kommt heraus</p><p>WebGen Pro erstellt eine Website aus einem Formular.</p></li><li class="lm-st"><div class="ort">Werkzeugwand</div><h3>Universal Editor</h3><p class="bild">Ein Schweizer Taschenmesser mit Lupe für Word, PDF und Tabellen</p><p>Der Universal Editor bearbeitet Word, PDF, CSV und Markdown.</p></li><li class="lm-st"><div class="ort">Briefkasten am Ausgang</div><h3>KI-Anbieter</h3><p class="bild">Ein Briefumschlag mit KI-Kennzeichen fliegt zu einem fremden Server</p><p>Werkzeuge mit KI-Kennzeichen senden deine Eingaben an einen KI-Anbieter.</p></li><li class="lm-st"><div class="ort">Puppenhaus in der Ecke</div><h3>Testdaten</h3><p class="bild">Ein Puppenhaus statt einer echten Wohnung, mit erfundenen Möbeln</p><p>Nutze nur erfundene Testdaten und sichere Originale.</p></li></ol></section></div>
+</main>
+<script type="application/json" id="lm-daten">{"nr":105,"karten":[["Wo öffnest du den Desktop?","Über die Tools-Seite."],["Wo findest du die Werkzeuge im Desktop?","Im Explorer unter Werkzeuge."],["Was macht die Python-IDE?","Du beschreibst ein Python-Programm und startest es."],["Was macht der Batch Prozessor?","Du gibst einen Prompt pro Zeile ein. Die Ergebnisse kommen als ZIP."],["Was zeigt AI HTML Studio?","Eine Webseite mit Live-Vorschau und Fehlerhilfe."],["Was ist AI HTML Studio 2?","Ein Werkzeug mit KI-Chat, Prompt-Bibliothek und ganzem Projekt."],["Was macht WebGen Pro?","Du füllst ein Formular aus und erhältst die Website als HTML."],["Was bearbeitet der Universal Editor?","Word, PDF, CSV und Markdown."],["Was ist eine Testdatei?","Eine erfundene Datei. Du arbeitest nur mit solchen Dateien."],["Was prüfst du nach dem ersten Schritt?","Ausgabe, Vorschau oder Export, selbst öffnen."],["Was machst du mit dem Export im Universal Editor?","Du sicherst ihn als Kopie."],["Was bedeutet ein KI-Kennzeichen?","Das Werkzeug sendet deine Eingaben an einen KI-Anbieter."],["Was gibst du bei KI-Werkzeugen nicht ein?","Keine personenbezogenen Daten, Passwörter oder vertraulichen Unterlagen."],["Welche Werkzeuge gehören zu Code und Web?","Python-IDE, AI HTML Studio, AI HTML Studio 2 und WebGen Pro."]],"uebungen":[{"t":"Lies bei jedem Werkzeug die Kurzbeschreibung. Achte auf Wörter wie Code, Webseite, Formular oder Dokument.","l":"Python-IDE: Python-Programm beschreiben und starten. Batch Prozessor: Ein Prompt pro Zeile, Ergebnisse als ZIP. AI HTML Studio: Webseite mit Live-Vorschau. AI HTML Studio 2: KI-Chat und ganzes Projekt. WebGen Pro: Formular zu Website. Universal Editor: Word, PDF, CSV, Markdown. Code und Web: Python-IDE, AI HTML Studio, AI HTML Studio 2, WebGen Pro. Dokument: Universal Editor. Batch Prozessor: für viele Prompts, einer pro Zeile."},{"t":"Beschreibe die Testdatei in einem Satz. Schreibe dann auf, woran du das Ergebnis erkennst.","l":"Beispiel Batch Prozessor: Testdatei mit wenigen Prompts, eine Zeile pro Prompt. Erwartetes Ergebnis: Ein ZIP mit den Ergebnissen. Prüfung: Das ZIP selbst öffnen und die Ergebnisse lesen."},{"t":"Schreibe die Schritte in der Reihenfolge, in der du sie machst. Denke bei der Checkliste an die Hinweise zu KI-Kennzeichen.","l":"Ablauf: Desktop über die Tools-Seite öffnen. Im Explorer unter Werkzeuge ein Werkzeug wählen. Mit einer erfundenen Testdatei den ersten Schritt ausführen. Ausgabe, Vorschau oder Export selbst prüfen. Checkliste: Keine personenbezogenen Daten, Passwörter oder vertraulichen Unterlagen eingeben. Nur erfundene Testdaten nutzen. Originale sichern."}],"selbsttest":[{"f":"Wo öffnest du den Desktop?","o":["Über die Tools-Seite","Über die Prompt-Bibliothek","Über den Universal Editor"],"r":0,"e":"Den KI-Kurs Desktop startest du über die Tools-Seite."},{"f":"Welches Werkzeug bearbeitet Word, PDF, CSV und Markdown?","o":["Batch Prozessor","Universal Editor","WebGen Pro"],"r":1,"e":"Der Universal Editor ist für Dokumente gedacht."},{"f":"Welches Werkzeug arbeitet mit einem Prompt pro Zeile und liefert ein ZIP?","o":["AI HTML Studio","Python-IDE","Batch Prozessor"],"r":2,"e":"Beim Batch Prozessor steht ein Prompt pro Zeile, und die Ergebnisse kommen als ZIP."},{"f":"Welches Werkzeug erstellt eine Website aus einem Formular?","o":["WebGen Pro","Python-IDE","Universal Editor"],"r":0,"e":"Bei WebGen Pro füllst du ein Formular aus und erhältst die Website als HTML."},{"f":"Was gibst du bei Werkzeugen mit KI-Kennzeichen nicht ein?","o":["Einen Prompt ohne Personendaten","Passwörter","Erfundene Testdaten"],"r":1,"e":"Keine Passwörter, personenbezogenen Daten oder vertraulichen Unterlagen. Nur erfundene Testdaten sind erlaubt."},{"f":"Was bedeutet ein KI-Kennzeichen?","o":["Das Werkzeug bearbeitet nur Markdown","Das Werkzeug sendet deine Eingaben an einen KI-Anbieter","Das Werkzeug arbeitet nur offline"],"r":1,"e":"Werkzeuge mit KI-Kennzeichen senden deine Eingaben an einen KI-Anbieter."},{"f":"Mit welchen Dateien arbeitest du in den Werkzeugen?","o":["Mit echten Originalen ohne Kopie","Mit vertraulichen Unterlagen","Nur mit erfundenen Dateien"],"r":2,"e":"Du arbeitest nur mit erfundenen Dateien und sicherst Originale."}]}</script>
+<script src="../kopf.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('lm-daten').textContent);
+  document.documentElement.classList.add('js');
+  function el(t, c, x){ var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function leer(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.lm-panel'));
+  function zeige(id, fokus){
+    var ok = false;
+    tabs.forEach(function(t){ if (t.dataset.panel === id) ok = true; });
+    if (!ok) id = tabs[0].dataset.panel;
+    tabs.forEach(function(t){ var a = t.dataset.panel === id; t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1; if (a && fokus) t.focus(); });
+    panels.forEach(function(p){ p.hidden = p.id !== id; });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ zeige(t.dataset.panel); });
+    t.addEventListener('keydown', function(ev){
+      var n = null;
+      if (ev.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = tabs.length - 1;
+      if (n !== null){ ev.preventDefault(); zeige(tabs[n].dataset.panel, true); }
+    });
+  });
+  zeige((location.hash || '').slice(1));
+
+  /* Karteikarten */
+  var kk = D.karten, ki = 0, rueck = false, kBox = document.getElementById('lm-kk');
+  if (kk && kBox){
+    var kBtn = el('button', 'lm-karte'); kBtn.type = 'button';
+    var kZ = el('span', 'klein'), kPrev = el('button', 'knopf knopf-zweit', 'Zurück'), kNext = el('button', 'knopf knopf-haupt', 'Weiter');
+    var kMisch = el('button', 'knopf knopf-text', 'Mischen');
+    kPrev.type = kNext.type = kMisch.type = 'button';
+    var nav = el('div', 'lm-nav'); nav.appendChild(kPrev); nav.appendChild(kZ); nav.appendChild(kNext);
+    kBox.appendChild(kBtn); kBox.appendChild(nav);
+    var z2 = el('div', 'lm-nav'); z2.appendChild(el('span', 'klein', 'Klick auf die Karte dreht sie um. Pfeiltasten blättern, Leertaste dreht.')); z2.appendChild(kMisch); kBox.appendChild(z2);
+    var reihe = kk.map(function(_, i){ return i; });
+    function kZeig(){
+      var k = kk[reihe[ki]];
+      leer(kBtn); kBtn.dataset.seite = rueck ? 'rueck' : 'vorn';
+      var d = el('div'); d.appendChild(el('small', null, rueck ? 'Antwort' : 'Frage oder Begriff')); d.appendChild(el('span', null, rueck ? k[1] : k[0])); kBtn.appendChild(d);
+      kBtn.setAttribute('aria-label', (rueck ? 'Antwort: ' : 'Frage: ') + (rueck ? k[1] : k[0]) + '. Zum Umdrehen klicken.');
+      kZ.textContent = (ki + 1) + ' von ' + kk.length;
+      kPrev.disabled = ki === 0; kNext.disabled = ki === kk.length - 1;
+    }
+    kBtn.addEventListener('click', function(){ rueck = !rueck; kZeig(); });
+    kPrev.addEventListener('click', function(){ if (ki > 0){ ki--; rueck = false; kZeig(); } });
+    kNext.addEventListener('click', function(){ if (ki < kk.length - 1){ ki++; rueck = false; kZeig(); } });
+    kMisch.addEventListener('click', function(){ for (var i = reihe.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = reihe[i]; reihe[i] = reihe[j]; reihe[j] = t; } ki = 0; rueck = false; kZeig(); });
+    document.getElementById('kk').addEventListener('keydown', function(ev){
+      if (ev.target.tagName === 'BUTTON' && ev.key === ' ') return;
+      if (ev.key === 'ArrowRight') kNext.click(); else if (ev.key === 'ArrowLeft') kPrev.click();
+    });
+    kZeig();
+  }
+
+  /* Übungen: Tipp und Lösung erst nach Klick (Text kommt erst dann aus den Daten in die Seite) */
+  var ub = document.getElementById('lm-ue');
+  if (ub && D.uebungen){
+    D.uebungen.forEach(function(u, i){
+      var box = document.getElementById('ue' + i); if (!box) return;
+      var knopf = el('button', 'knopf knopf-zweit', 'Lösung zeigen'); knopf.type = 'button';
+      var feld = el('div'); feld.setAttribute('aria-live', 'polite');
+      knopf.setAttribute('aria-expanded', 'false');
+      knopf.addEventListener('click', function(){
+        if (feld.firstChild){ leer(feld); knopf.textContent = 'Lösung zeigen'; knopf.setAttribute('aria-expanded', 'false'); return; }
+        var l = el('div', 'lm-lsg');
+        var p1 = el('p'); p1.appendChild(el('strong', null, 'Tipp: ')); p1.appendChild(document.createTextNode(u.t)); l.appendChild(p1);
+        var p2 = el('p'); p2.appendChild(el('strong', null, 'Lösung: ')); p2.appendChild(document.createTextNode(u.l)); l.appendChild(p2);
+        feld.appendChild(l); knopf.textContent = 'Lösung verbergen'; knopf.setAttribute('aria-expanded', 'true');
+      });
+      box.appendChild(knopf); box.appendChild(feld);
+    });
+  }
+
+  /* Selbsttest */
+  var st = D.selbsttest, sBox = document.getElementById('lm-st');
+  if (st && sBox){
+    var KEY = 'lm-best-' + D.nr, i = 0, punkte = 0;
+    function best(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function speichere(){ try { var b = parseInt(localStorage.getItem(KEY) || '-1', 10); if (punkte > b) localStorage.setItem(KEY, String(punkte)); } catch (e) {} }
+    function start(){ i = 0; punkte = 0; frage(); }
+    function frage(){
+      leer(sBox);
+      var f = st[i];
+      sBox.appendChild(el('p', 'klein', 'Frage ' + (i + 1) + ' von ' + st.length));
+      var h = el('h3', null, f.f); h.style.fontSize = '19px'; h.style.fontFamily = 'var(--sans)'; sBox.appendChild(h);
+      var liste = el('div', 'lm-antw'); sBox.appendChild(liste);
+      var fb = el('div', 'lm-erk'); fb.setAttribute('aria-live', 'polite'); sBox.appendChild(fb);
+      var knoepfe = [];
+      f.o.forEach(function(o, k){
+        var b = el('button', 'knopf knopf-zweit', o); b.type = 'button'; knoepfe.push(b);
+        b.addEventListener('click', function(){
+          knoepfe.forEach(function(x, j){ x.disabled = true; if (j === f.r) x.classList.add('gut'); });
+          if (k === f.r){ punkte++; fb.appendChild(el('p', null, 'Richtig.')); }
+          else { b.classList.add('schlecht'); fb.appendChild(el('p', null, 'Leider falsch. Richtig ist die grün markierte Antwort.')); }
+          if (f.e) fb.appendChild(el('p', 'klein', f.e));
+          var w = el('button', 'knopf knopf-haupt', i < st.length - 1 ? 'Nächste Frage' : 'Ergebnis zeigen'); w.type = 'button';
+          w.addEventListener('click', function(){ i++; if (i < st.length) frage(); else ende(); });
+          fb.appendChild(w); w.focus();
+        });
+        liste.appendChild(b);
+      });
+    }
+    function ende(){
+      speichere(); leer(sBox);
+      sBox.appendChild(el('h3', null, 'Ergebnis: ' + punkte + ' von ' + st.length));
+      var b = best(); if (b !== null) sBox.appendChild(el('p', 'leise klein', 'Dein bestes Ergebnis in diesem Browser: ' + b + ' von ' + st.length));
+      sBox.appendChild(el('p', null, 'Nur für dich: keine Note, kein Zertifikat, nichts wird gesendet.'));
+      var n = el('button', 'knopf knopf-haupt', 'Nochmal versuchen'); n.type = 'button'; n.addEventListener('click', start); sBox.appendChild(n);
+    }
+    start();
+  }
+})();
+</script>
+</body>
+</html>

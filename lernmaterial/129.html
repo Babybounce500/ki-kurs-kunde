@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a121c">
+<meta name="robots" content="noindex">
+<title>Betriebsführung und Gedächtnis – KI-Kurs</title>
+<link rel="stylesheet" href="../kunde.css">
+<script src="../theme.js"></script>
+<style>
+.lm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.lm-tabs .knopf[aria-selected=true]{background:var(--akzent);color:var(--auf-akzent);border-color:var(--akzent)}
+.js .lm-panel[hidden]{display:none}
+.lm-panel{outline:none}
+.lm-k{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin-bottom:16px}
+.lm-k h3{color:var(--akzent-hell);margin-bottom:10px;font-size:16px}
+.lm-k ul{margin:0 0 0 20px}.lm-k li{margin:6px 0}
+.lm-ber{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;color:var(--gedaempft);font-size:14px}
+.lm-karte{display:block;width:100%;min-height:200px;background:var(--karte);color:var(--text);border:1px solid var(--linie);border-radius:var(--r-gross);padding:28px 22px;font:600 clamp(18px,3vw,22px)/1.4 var(--sans);text-align:center;cursor:pointer;display:grid;place-items:center}
+.lm-karte:hover{border-color:var(--akzent);box-shadow:var(--glow)}
+.lm-karte[data-seite=rueck]{background:var(--karte-hoch);border-color:var(--akzent)}
+.lm-karte small{display:block;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--akzent);margin-bottom:10px}
+.lm-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.lm-ue{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin-bottom:16px}
+.lm-ue h3{margin-bottom:6px}.lm-ue .lm-aufg{margin:10px 0 12px}
+.lm-ue .lm-lsg{margin-top:12px;padding:12px 14px;border-left:4px solid var(--akzent);background:var(--bg-tief);border-radius:0 var(--r) var(--r) 0}
+.lm-ue .lm-lsg p{margin:0 0 8px}.lm-ue .lm-lsg p:last-child{margin:0}
+.lm-antw{display:grid;gap:10px;margin:16px 0}
+.lm-antw .knopf{justify-content:flex-start;text-align:left;height:auto;padding:12px 16px;min-height:var(--tap)}
+.lm-antw .gut{border-color:var(--ok);background:var(--gut-bg);color:var(--text)}
+.lm-antw .schlecht{border-color:var(--fehler);background:var(--schlecht-bg);color:var(--text)}
+.lm-antw .knopf[disabled]{opacity:1;pointer-events:none}
+.lm-erk{margin:12px 0}
+.lm-baum{list-style:none;margin:0;padding:0}
+.lm-wurzel{background:var(--akzent);color:var(--auf-akzent);font:700 clamp(18px,3vw,22px) var(--display);padding:16px 20px;border-radius:var(--r-gross);text-align:center;margin-bottom:16px}
+.lm-aeste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));position:relative}
+.lm-ast{background:var(--karte);border:1px solid var(--linie);border-top:4px solid var(--akzent2);border-radius:var(--r-gross);padding:14px 16px}
+.lm-ast h3{margin-bottom:8px;color:var(--akzent-hell)}
+.lm-ast ul{margin:0 0 0 18px}.lm-ast li{margin:4px 0}
+.lm-raum{color:var(--gedaempft);margin-bottom:16px}
+.lm-stationen{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.lm-st{counter-increment:st;position:relative;background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:16px 18px 16px 62px}
+.lm-st::before{content:counter(st);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--akzent);color:var(--auf-akzent);display:grid;place-items:center;font:700 15px var(--display)}
+.lm-st .ort{font-size:13px;color:var(--akzent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.lm-st h3{margin:2px 0 6px}.lm-st p{margin:0 0 6px}.lm-st .bild{color:var(--gedaempft);font-style:italic}
+</style>
+</head>
+<body data-aktiv="lernmaterial">
+<main>
+<div class="seite">
+<div class="seitenkopf"><span class="augenbraue">Lernmaterial, Modul 129</span><h1>Betriebsführung und Gedächtnis</h1><p class="lead">Wie eine Fabrik weiterläuft, auch wenn du gerade nicht am Platz bist.</p><p class="klein"><a href="index.html">Alle Lernmaterialien</a></p></div><div class="lm-tabs" role="tablist" aria-label="Lernmaterial"><button class="knopf knopf-zweit" role="tab" id="t-spickzettel" type="button" data-panel="spickzettel" aria-selected="false" aria-controls="spickzettel">Spickzettel</button><button class="knopf knopf-zweit" role="tab" id="t-kk" type="button" data-panel="kk" aria-selected="false" aria-controls="kk">Karteikarten</button><button class="knopf knopf-zweit" role="tab" id="t-uebungen" type="button" data-panel="uebungen" aria-selected="false" aria-controls="uebungen">Übungen</button><button class="knopf knopf-zweit" role="tab" id="t-selbsttest" type="button" data-panel="selbsttest" aria-selected="false" aria-controls="selbsttest">Selbsttest</button><button class="knopf knopf-zweit" role="tab" id="t-mindmap" type="button" data-panel="mindmap" aria-selected="false" aria-controls="mindmap">Mind Map</button><button class="knopf knopf-zweit" role="tab" id="t-palace" type="button" data-panel="palace" aria-selected="false" aria-controls="palace">Memory Palace</button></div><section class="lm-panel" id="spickzettel" role="tabpanel" aria-labelledby="t-spickzettel"><h2 class="nur-leser">Spickzettel</h2><div class="lm-k"><p class="lead" style="margin:0">Wie eine Fabrik weiterläuft, auch wenn du gerade nicht am Platz bist.</p></div>
+<div class="lm-k"><h3>Drei Gedächtnisse</h3><ul><li>Arbeitsgedächtnis: die laufende Sitzung, schnell aber flüchtig.</li><li>Projektgedächtnis: Regeldatei, Status und Übergabe, bei jedem Start gelesen.</li><li>Langzeitgedächtnis: Memory-Dateien und Runbooks, über viele Projekte hinweg gültig.</li><li>Wissen im Chat verschwindet mit der Sitzung. In Dateien bleibt es.</li></ul></div>
+<div class="lm-k"><h3>Der Handoff</h3><ul><li>Stand: wo die Linie gerade steht.</li><li>Ziel: was am Ende fertig sein soll.</li><li>Nächster Schritt: die eine Aktion, die als Nächstes kommt.</li><li>Offene Fragen: was noch entschieden werden muss.</li><li>Ein Handoff-Prompt setzt eine neue Sitzung auf denselben Stand.</li></ul></div>
+<div class="lm-k"><h3>Schutzregeln und Etappen</h3><ul><li>Schutzregeln: geschützte Dateien stehen auf einer Liste und sind technisch gesperrt.</li><li>Poka-Yoke heißt, einen Fehler unmöglich zu machen.</li><li>Etappen: nach jeder Etappe prüft der Mensch und gibt die nächste frei.</li></ul></div>
+<div class="lm-k"><h3>Wächter, Wecker und Hänger</h3><ul><li>Der Wächter prüft in festen Abständen und ist eine Kontrollstation.</li><li>Der Autopilot-Wecker führt nur freigegebene Schritte weiter.</li><li>Ein Hänger ist still: ohne Fehlermeldung kommt der Lauf nicht voran.</li><li>Die Hänger-Regel stoppt und meldet nach festgelegter Zeit, das Stoppsignal heißt Andon.</li></ul></div>
+<div class="lm-k"><h3>Heartbeat und Sicherung</h3><ul><li>Heartbeat: Die Linie meldet sich selbst in festem Abstand.</li><li>Der Dead-Man-Switch schlägt Alarm, wenn das Lebenszeichen ausbleibt.</li><li>Vor Batch-Änderungen sichern, dann ändern, dann prüfen.</li></ul></div></section><section class="lm-panel" id="kk" role="tabpanel" aria-labelledby="t-kk"><h2 class="nur-leser">Karteikarten</h2><div id="lm-kk"></div><noscript><p class="hinweis">Für die Karteikarten wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="uebungen" role="tabpanel" aria-labelledby="t-uebungen"><h2 class="nur-leser">Übungen</h2><p class="klein">Du brauchst nur Papier oder einen Texteditor. Tipp und Lösung öffnest du erst nach deinem eigenen Versuch.</p><div id="lm-ue"><div class="lm-ue" id="ue0"><div class="lm-ber"><span class="chip">leicht</span><span class="chip">5 Min.</span></div><h3>Wissen dem Gedächtnis zuordnen</h3><p class="lm-aufg">Schreibe auf Papier sechs Wissensstücke aus einem erfundenen Mini-Projekt auf. Die Stücke: Entscheidung zur Ordnerstruktur. Anleitung für einen wiederkehrenden Fall. Besprochenes aus dieser Sitzung. Aktueller Status. Regel für viele Projekte. Offene Frage. Ordne jedes Stück einem Gedächtnis zu: Arbeitsgedächtnis, Projektgedächtnis oder Langzeitgedächtnis.</p></div><div class="lm-ue" id="ue1"><div class="lm-ber"><span class="chip">mittel</span><span class="chip">10 Min.</span></div><h3>Handoff-Datei schreiben</h3><p class="lm-aufg">Schreibe für ein erfundenes Mini-Projekt namens Lagerliste eine kurze Handoff-Datei als Text. Sie hat vier Teile: Stand, Ziel, nächster Schritt und offene Fragen. Die Datei muss so klar sein, dass jemand allein mit ihr weitermachen kann.</p></div><div class="lm-ue" id="ue2"><div class="lm-ber"><span class="chip">anspruchsvoll</span><span class="chip">15 Min.</span></div><h3>Betriebsmappe auf Papier und Ausfall-Test</h3><p class="lm-aufg">Nutze deine Handoff-Datei aus der vorigen Übung zum Projekt Lagerliste. Entwirf auf Papier eine kleine Betriebsmappe dazu. Sie enthält eine Schutzliste mit erfundenen Dateinamen, eine Hänger-Regel mit Zeitgrenze und Meldeweg sowie einen Prüfabstand. Spiele danach gedanklich einen Ausfall durch: Die Sitzung bricht ab. Prüfe, ob du nur mit der Handoff-Datei weitermachen kannst.</p></div></div><noscript><p class="hinweis">Für Tipp und Lösung wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="selbsttest" role="tabpanel" aria-labelledby="t-selbsttest"><h2 class="nur-leser">Selbsttest</h2><p class="klein">Nur für dich: keine Note, kein Zertifikat, nichts wird gesendet.</p><div class="lm-k" id="lm-st"></div><noscript><p class="hinweis">Für den Selbsttest wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="mindmap" role="tabpanel" aria-labelledby="t-mindmap"><h2 class="nur-leser">Mind Map</h2><div class="lm-wurzel">Betriebsführung und Gedächtnis</div><div class="lm-aeste"><div class="lm-ast"><h3>Drei Gedächtnisse</h3><ul><li>Arbeitsgedächtnis: laufende Sitzung, schnell, flüchtig</li><li>Projektgedächtnis: Regeldatei, Status, Übergabe</li><li>Langzeitgedächtnis: Memory-Dateien und Runbooks</li></ul></div><div class="lm-ast"><h3>Handoff</h3><ul><li>Stand: wo die Linie gerade steht</li><li>Ziel und nächster Schritt</li><li>Offene Fragen</li></ul></div><div class="lm-ast"><h3>Schutzregeln</h3><ul><li>Geschützte Dateien stehen auf einer Liste</li><li>Technisch gesperrt, etwa schreibgeschützt</li><li>Poka-Yoke im Betrieb</li></ul></div><div class="lm-ast"><h3>Etappen und Freigabe</h3><ul><li>Auftrag in Etappen mit prüfbarem Ergebnis</li><li>Mensch prüft jede Etappe vor der nächsten Freigabe</li></ul></div><div class="lm-ast"><h3>Wächter und Wecker</h3><ul><li>Wächter prüft in festen Abständen</li><li>Autopilot-Wecker führt nur freigegebene Schritte aus</li><li>Alles Unfreigegebene wartet auf einen Menschen</li></ul></div><div class="lm-ast"><h3>Hänger und Heartbeat</h3><ul><li>Hänger: Lauf ohne Fehlermeldung kommt nicht voran</li><li>Hänger-Regel stoppt nach festgelegter Zeit (Andon)</li><li>Heartbeat: Ausbleiben löst Dead-Man-Switch aus</li></ul></div></div></section><section class="lm-panel" id="palace" role="tabpanel" aria-labelledby="t-palace"><h2 class="nur-leser">Memory Palace</h2><p class="lm-raum">Raum: Eine Fabrik mit einem Archivschrank voller Mappen. Gehe die Stationen der Reihe nach ab.</p><ol class="lm-stationen"><li class="lm-st"><div class="ort">Am Arbeitstisch in der Mitte</div><h3>Arbeitsgedächtnis</h3><p class="bild">Ein Notizblock auf dem Tisch wird schnell vollgeschrieben und am Feierabend weggeworfen.</p><p>Das Arbeitsgedächtnis ist die laufende Sitzung: schnell, aber flüchtig.</p></li><li class="lm-st"><div class="ort">Am Regal mit den Projektmappen</div><h3>Projektgedächtnis</h3><p class="bild">Eine Mappe mit Regeln, Status und Übergabe wartet im Regal auf jeden neuen Start.</p><p>Das Projektgedächtnis sind Dateien im Projekt, die bei jedem Start gelesen werden.</p></li><li class="lm-st"><div class="ort">Am Archivschrank ganz hinten</div><h3>Langzeitgedächtnis</h3><p class="bild">Ein Schrank voller Runbooks, in dem jede Schublade eine Anleitung enthält.</p><p>Das Langzeitgedächtnis sind Memory-Dateien und Runbooks, die über viele Projekte gelten.</p></li><li class="lm-st"><div class="ort">Am Übergabefenster</div><h3>Handoff</h3><p class="bild">Ein Briefumschlag mit Stand, Ziel und nächstem Schritt wird weitergereicht, ein Fragezeichen steht auf dem Umschlag.</p><p>Eine Handoff-Datei hält vier Dinge fest: Stand, Ziel, nächster Schritt und offene Fragen.</p></li><li class="lm-st"><div class="ort">An der Tür mit der Sperrliste</div><h3>Schutzregeln</h3><p class="bild">Eine Tür mit Vorhängeschloss lässt keinen Agenten an die geschützten Kisten.</p><p>Geschützte Dateien stehen auf einer Liste und sind technisch gesperrt.</p></li><li class="lm-st"><div class="ort">An der Wand mit den Etappenschildern</div><h3>Etappe</h3><p class="bild">Ein Schild nach dem anderen, und vor jedem wartet ein Prüfer mit Stempel.</p><p>Nach jeder Etappe prüft ein Mensch das Ergebnis und gibt die nächste frei.</p></li><li class="lm-st"><div class="ort">An der Wächterstation mit Stoppuhr</div><h3>Wächter</h3><p class="bild">Ein Wächter mit Stoppuhr schaut in festen Abständen nach, ob die Linie noch arbeitet.</p><p>Der Wächter prüft in festen Abständen, ob es Fortschritt, einen Fehler oder Stillstand gibt.</p></li><li class="lm-st"><div class="ort">Am Alarmkasten über der Tür</div><h3>Dead-Man-Switch</h3><p class="bild">Ein Alarmkasten schrillt los, weil das grüne Lebenszeichen-Lämpchen nicht mehr blinkt.</p><p>Bleibt das Lebenszeichen aus, schlägt der Dead-Man-Switch an.</p></li></ol></section></div>
+</main>
+<script type="application/json" id="lm-daten">{"nr":129,"karten":[["Welche drei Gedächtnisse hat die Fabrik?","Arbeitsgedächtnis, Projektgedächtnis und Langzeitgedächtnis."],["Was ist das Arbeitsgedächtnis?","Die laufende Sitzung. Schnell, aber flüchtig."],["Was gehört zum Projektgedächtnis?","Die Regeldatei deines Agenten, Status und Übergabe. Sie werden bei jedem Start gelesen."],["Was ist im Langzeitgedächtnis?","Memory-Dateien und Runbooks, die über viele Projekte hinweg gelten."],["Was ist ein Runbook?","Eine Schritt-für-Schritt-Anleitung für wiederkehrende Fälle."],["Was ist eine Handoff-Datei?","Eine Übergabe mit Stand, Ziel, nächstem Schritt und offenen Fragen."],["Was macht ein Handoff-Prompt?","Er startet eine neue Sitzung oder ein anderes Modell genau dort, wo das letzte aufgehört hat."],["Was bedeutet Poka-Yoke?","Einen Fehler unmöglich machen, statt auf Aufmerksamkeit zu hoffen."],["Was ist eine Etappe?","Ein klar abgegrenzter Teil des Auftrags mit eigenem Ergebnis. Der Mensch gibt die nächste frei."],["Was ist ein Wächter?","Eine Kontrollstation, die in festen Abständen Fortschritt, Fehler und Stillstand prüft. Kein Urteilsmodell."],["Was macht der Autopilot-Wecker?","Er führt nur freigegebene Schritte weiter. Alles andere wartet auf einen Menschen."],["Was ist die Hänger-Regel?","Sie stoppt und meldet einen Lauf nach festgelegter Zeit ohne Fortschritt."],["Was ist der Heartbeat?","Ein regelmäßiges Lebenszeichen der Linie in festem Abstand."],["Was macht der Dead-Man-Switch?","Er schlägt Alarm, wenn das Lebenszeichen ausbleibt."]],"uebungen":[{"t":"Frage dich bei jedem Stück: Gilt das nur für diese Sitzung, oder soll es beim nächsten Start noch da sein?","l":"Entscheidung zur Ordnerstruktur: Projektgedächtnis, denn sie bleibt im Projekt. Anleitung für einen wiederkehrenden Fall: Langzeitgedächtnis als Runbook. Besprochenes aus dieser Sitzung: Arbeitsgedächtnis, also flüchtig, deshalb gehört das Wichtige in eine Datei. Aktueller Status: Projektgedächtnis. Regel für viele Projekte: Langzeitgedächtnis. Offene Frage: Projektgedächtnis, sie steht in der Übergabe."},{"t":"Schreibe so, als würde eine neue Sitzung die Datei als einzige Information lesen.","l":"Gute Handoff-Datei: Stand nennt den aktuellen Punkt. Ziel beschreibt das Ende. Nächster Schritt ist genau eine Aktion. Offene Fragen listen alles, was noch entschieden werden muss. Beispiel (ausgedacht): Stand: Die Liste kann Einträge anlegen. Ziel: Einträge lassen sich auch löschen. Nächster Schritt: Löschfunktion bauen. Offene Fragen: Soll vor dem Löschen eine Rückfrage kommen?"},{"t":"Prüfe bei jedem Teil: Steht es in der Handoff-Datei, oder nur in deinem Kopf?","l":"Schutzliste: Die Dateien stehen darauf und sind technisch gesperrt, nicht nur im Text erwähnt. Hänger-Regel: Zeitgrenze festlegen, dann stoppen und melden. Prüfabstand: feste Abstände, nicht zufällig. Ausfall: Gelingt die Fortsetzung allein aus der Handoff-Datei, funktioniert das Gedächtnis."}],"selbsttest":[{"f":"Welche vier Teile hat eine Handoff-Datei?","o":["Stand, Ziel, nächster Schritt, offene Fragen","Stand, Termin, Team, Verlauf","Ziel, Werkzeug, Verlauf, Fehler"],"r":0,"e":"Die Handoff-Datei beantwortet vier Fragen: Wo stehen wir, was ist das Ziel, was ist der nächste Schritt und was ist noch offen."},{"f":"Welches Gedächtnis ist die laufende Sitzung?","o":["Langzeitgedächtnis","Projektgedächtnis","Arbeitsgedächtnis"],"r":2,"e":"Das Arbeitsgedächtnis ist schnell, aber flüchtig."},{"f":"Was ist ein Runbook?","o":["Ein Protokoll der laufenden Sitzung","Eine Schritt-für-Schritt-Anleitung für wiederkehrende Fälle","Eine Liste aller Schutzregeln"],"r":1,"e":"Runbooks gehören zum Langzeitgedächtnis und gelten über viele Projekte hinweg."},{"f":"Was ist der Unterschied zwischen Wächter und Heartbeat?","o":["Beide sind Urteilsmodelle, die Ergebnisse bewerten.","Der Wächter schaut nach, beim Heartbeat meldet sich die Linie selbst.","Der Wächter meldet sich selbst, beim Heartbeat schaut jemand nach."],"r":1,"e":"Anders als beim Wächter meldet sich beim Heartbeat die Linie selbst, in festem Abstand."},{"f":"Was gilt für eine Schutzregel, die nur im Fließtext steht?","o":["Sie ist ein vollständiger Schutz.","Sie ersetzt die Handoff-Datei.","Sie wird leicht überlesen, echter Schutz braucht eine technische Sperre."],"r":2,"e":"Eine Regel nur im Fließtext wird überlesen. Echter Schutz entsteht erst, wenn die Datei technisch gesperrt ist."},{"f":"Was macht der Autopilot-Wecker mit unfreigegebenen Schritten?","o":["Er löscht sie.","Er führt sie sofort aus.","Er lässt sie liegen, bis ein Mensch entscheidet."],"r":2,"e":"Der Wecker darf nur freigegebene Schritte weiterführen. Alles andere wartet auf einen Menschen."},{"f":"Welcher Mechanismus schlägt Alarm, wenn das Lebenszeichen ausbleibt?","o":["Der Autopilot-Wecker","Der Dead-Man-Switch","Die Schutzliste"],"r":1,"e":"Der Dead-Man-Switch macht einen stillen Ausfall sichtbar."}]}</script>
+<script src="../kopf.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('lm-daten').textContent);
+  document.documentElement.classList.add('js');
+  function el(t, c, x){ var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function leer(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.lm-panel'));
+  function zeige(id, fokus){
+    var ok = false;
+    tabs.forEach(function(t){ if (t.dataset.panel === id) ok = true; });
+    if (!ok) id = tabs[0].dataset.panel;
+    tabs.forEach(function(t){ var a = t.dataset.panel === id; t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1; if (a && fokus) t.focus(); });
+    panels.forEach(function(p){ p.hidden = p.id !== id; });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ zeige(t.dataset.panel); });
+    t.addEventListener('keydown', function(ev){
+      var n = null;
+      if (ev.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = tabs.length - 1;
+      if (n !== null){ ev.preventDefault(); zeige(tabs[n].dataset.panel, true); }
+    });
+  });
+  zeige((location.hash || '').slice(1));
+
+  /* Karteikarten */
+  var kk = D.karten, ki = 0, rueck = false, kBox = document.getElementById('lm-kk');
+  if (kk && kBox){
+    var kBtn = el('button', 'lm-karte'); kBtn.type = 'button';
+    var kZ = el('span', 'klein'), kPrev = el('button', 'knopf knopf-zweit', 'Zurück'), kNext = el('button', 'knopf knopf-haupt', 'Weiter');
+    var kMisch = el('button', 'knopf knopf-text', 'Mischen');
+    kPrev.type = kNext.type = kMisch.type = 'button';
+    var nav = el('div', 'lm-nav'); nav.appendChild(kPrev); nav.appendChild(kZ); nav.appendChild(kNext);
+    kBox.appendChild(kBtn); kBox.appendChild(nav);
+    var z2 = el('div', 'lm-nav'); z2.appendChild(el('span', 'klein', 'Klick auf die Karte dreht sie um. Pfeiltasten blättern, Leertaste dreht.')); z2.appendChild(kMisch); kBox.appendChild(z2);
+    var reihe = kk.map(function(_, i){ return i; });
+    function kZeig(){
+      var k = kk[reihe[ki]];
+      leer(kBtn); kBtn.dataset.seite = rueck ? 'rueck' : 'vorn';
+      var d = el('div'); d.appendChild(el('small', null, rueck ? 'Antwort' : 'Frage oder Begriff')); d.appendChild(el('span', null, rueck ? k[1] : k[0])); kBtn.appendChild(d);
+      kBtn.setAttribute('aria-label', (rueck ? 'Antwort: ' : 'Frage: ') + (rueck ? k[1] : k[0]) + '. Zum Umdrehen klicken.');
+      kZ.textContent = (ki + 1) + ' von ' + kk.length;
+      kPrev.disabled = ki === 0; kNext.disabled = ki === kk.length - 1;
+    }
+    kBtn.addEventListener('click', function(){ rueck = !rueck; kZeig(); });
+    kPrev.addEventListener('click', function(){ if (ki > 0){ ki--; rueck = false; kZeig(); } });
+    kNext.addEventListener('click', function(){ if (ki < kk.length - 1){ ki++; rueck = false; kZeig(); } });
+    kMisch.addEventListener('click', function(){ for (var i = reihe.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = reihe[i]; reihe[i] = reihe[j]; reihe[j] = t; } ki = 0; rueck = false; kZeig(); });
+    document.getElementById('kk').addEventListener('keydown', function(ev){
+      if (ev.target.tagName === 'BUTTON' && ev.key === ' ') return;
+      if (ev.key === 'ArrowRight') kNext.click(); else if (ev.key === 'ArrowLeft') kPrev.click();
+    });
+    kZeig();
+  }
+
+  /* Übungen: Tipp und Lösung erst nach Klick (Text kommt erst dann aus den Daten in die Seite) */
+  var ub = document.getElementById('lm-ue');
+  if (ub && D.uebungen){
+    D.uebungen.forEach(function(u, i){
+      var box = document.getElementById('ue' + i); if (!box) return;
+      var knopf = el('button', 'knopf knopf-zweit', 'Lösung zeigen'); knopf.type = 'button';
+      var feld = el('div'); feld.setAttribute('aria-live', 'polite');
+      knopf.setAttribute('aria-expanded', 'false');
+      knopf.addEventListener('click', function(){
+        if (feld.firstChild){ leer(feld); knopf.textContent = 'Lösung zeigen'; knopf.setAttribute('aria-expanded', 'false'); return; }
+        var l = el('div', 'lm-lsg');
+        var p1 = el('p'); p1.appendChild(el('strong', null, 'Tipp: ')); p1.appendChild(document.createTextNode(u.t)); l.appendChild(p1);
+        var p2 = el('p'); p2.appendChild(el('strong', null, 'Lösung: ')); p2.appendChild(document.createTextNode(u.l)); l.appendChild(p2);
+        feld.appendChild(l); knopf.textContent = 'Lösung verbergen'; knopf.setAttribute('aria-expanded', 'true');
+      });
+      box.appendChild(knopf); box.appendChild(feld);
+    });
+  }
+
+  /* Selbsttest */
+  var st = D.selbsttest, sBox = document.getElementById('lm-st');
+  if (st && sBox){
+    var KEY = 'lm-best-' + D.nr, i = 0, punkte = 0;
+    function best(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function speichere(){ try { var b = parseInt(localStorage.getItem(KEY) || '-1', 10); if (punkte > b) localStorage.setItem(KEY, String(punkte)); } catch (e) {} }
+    function start(){ i = 0; punkte = 0; frage(); }
+    function frage(){
+      leer(sBox);
+      var f = st[i];
+      sBox.appendChild(el('p', 'klein', 'Frage ' + (i + 1) + ' von ' + st.length));
+      var h = el('h3', null, f.f); h.style.fontSize = '19px'; h.style.fontFamily = 'var(--sans)'; sBox.appendChild(h);
+      var liste = el('div', 'lm-antw'); sBox.appendChild(liste);
+      var fb = el('div', 'lm-erk'); fb.setAttribute('aria-live', 'polite'); sBox.appendChild(fb);
+      var knoepfe = [];
+      f.o.forEach(function(o, k){
+        var b = el('button', 'knopf knopf-zweit', o); b.type = 'button'; knoepfe.push(b);
+        b.addEventListener('click', function(){
+          knoepfe.forEach(function(x, j){ x.disabled = true; if (j === f.r) x.classList.add('gut'); });
+          if (k === f.r){ punkte++; fb.appendChild(el('p', null, 'Richtig.')); }
+          else { b.classList.add('schlecht'); fb.appendChild(el('p', null, 'Leider falsch. Richtig ist die grün markierte Antwort.')); }
+          if (f.e) fb.appendChild(el('p', 'klein', f.e));
+          var w = el('button', 'knopf knopf-haupt', i < st.length - 1 ? 'Nächste Frage' : 'Ergebnis zeigen'); w.type = 'button';
+          w.addEventListener('click', function(){ i++; if (i < st.length) frage(); else ende(); });
+          fb.appendChild(w); w.focus();
+        });
+        liste.appendChild(b);
+      });
+    }
+    function ende(){
+      speichere(); leer(sBox);
+      sBox.appendChild(el('h3', null, 'Ergebnis: ' + punkte + ' von ' + st.length));
+      var b = best(); if (b !== null) sBox.appendChild(el('p', 'leise klein', 'Dein bestes Ergebnis in diesem Browser: ' + b + ' von ' + st.length));
+      sBox.appendChild(el('p', null, 'Nur für dich: keine Note, kein Zertifikat, nichts wird gesendet.'));
+      var n = el('button', 'knopf knopf-haupt', 'Nochmal versuchen'); n.type = 'button'; n.addEventListener('click', start); sBox.appendChild(n);
+    }
+    start();
+  }
+})();
+</script>
+</body>
+</html>

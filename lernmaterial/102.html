@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a121c">
+<meta name="robots" content="noindex">
+<title>Gemini: App und AI Studio – KI-Kurs</title>
+<link rel="stylesheet" href="../kunde.css">
+<script src="../theme.js"></script>
+<style>
+.lm-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 22px}
+.lm-tabs .knopf[aria-selected=true]{background:var(--akzent);color:var(--auf-akzent);border-color:var(--akzent)}
+.js .lm-panel[hidden]{display:none}
+.lm-panel{outline:none}
+.lm-k{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin-bottom:16px}
+.lm-k h3{color:var(--akzent-hell);margin-bottom:10px;font-size:16px}
+.lm-k ul{margin:0 0 0 20px}.lm-k li{margin:6px 0}
+.lm-ber{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:10px;color:var(--gedaempft);font-size:14px}
+.lm-karte{display:block;width:100%;min-height:200px;background:var(--karte);color:var(--text);border:1px solid var(--linie);border-radius:var(--r-gross);padding:28px 22px;font:600 clamp(18px,3vw,22px)/1.4 var(--sans);text-align:center;cursor:pointer;display:grid;place-items:center}
+.lm-karte:hover{border-color:var(--akzent);box-shadow:var(--glow)}
+.lm-karte[data-seite=rueck]{background:var(--karte-hoch);border-color:var(--akzent)}
+.lm-karte small{display:block;font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--akzent);margin-bottom:10px}
+.lm-nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.lm-ue{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin-bottom:16px}
+.lm-ue h3{margin-bottom:6px}.lm-ue .lm-aufg{margin:10px 0 12px}
+.lm-ue .lm-lsg{margin-top:12px;padding:12px 14px;border-left:4px solid var(--akzent);background:var(--bg-tief);border-radius:0 var(--r) var(--r) 0}
+.lm-ue .lm-lsg p{margin:0 0 8px}.lm-ue .lm-lsg p:last-child{margin:0}
+.lm-antw{display:grid;gap:10px;margin:16px 0}
+.lm-antw .knopf{justify-content:flex-start;text-align:left;height:auto;padding:12px 16px;min-height:var(--tap)}
+.lm-antw .gut{border-color:var(--ok);background:var(--gut-bg);color:var(--text)}
+.lm-antw .schlecht{border-color:var(--fehler);background:var(--schlecht-bg);color:var(--text)}
+.lm-antw .knopf[disabled]{opacity:1;pointer-events:none}
+.lm-erk{margin:12px 0}
+.lm-baum{list-style:none;margin:0;padding:0}
+.lm-wurzel{background:var(--akzent);color:var(--auf-akzent);font:700 clamp(18px,3vw,22px) var(--display);padding:16px 20px;border-radius:var(--r-gross);text-align:center;margin-bottom:16px}
+.lm-aeste{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));position:relative}
+.lm-ast{background:var(--karte);border:1px solid var(--linie);border-top:4px solid var(--akzent2);border-radius:var(--r-gross);padding:14px 16px}
+.lm-ast h3{margin-bottom:8px;color:var(--akzent-hell)}
+.lm-ast ul{margin:0 0 0 18px}.lm-ast li{margin:4px 0}
+.lm-raum{color:var(--gedaempft);margin-bottom:16px}
+.lm-stationen{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:st}
+.lm-st{counter-increment:st;position:relative;background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:16px 18px 16px 62px}
+.lm-st::before{content:counter(st);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--akzent);color:var(--auf-akzent);display:grid;place-items:center;font:700 15px var(--display)}
+.lm-st .ort{font-size:13px;color:var(--akzent);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.lm-st h3{margin:2px 0 6px}.lm-st p{margin:0 0 6px}.lm-st .bild{color:var(--gedaempft);font-style:italic}
+</style>
+</head>
+<body data-aktiv="lernmaterial">
+<main>
+<div class="seite">
+<div class="seitenkopf"><span class="augenbraue">Lernmaterial, Modul 102</span><h1>Gemini: App und AI Studio</h1><p class="lead">Die Gemini-App ist für Gespräche da, AI Studio ist das Entwicklerwerkzeug im Browser.</p><p class="klein"><a href="index.html">Alle Lernmaterialien</a></p></div><div class="lm-tabs" role="tablist" aria-label="Lernmaterial"><button class="knopf knopf-zweit" role="tab" id="t-spickzettel" type="button" data-panel="spickzettel" aria-selected="false" aria-controls="spickzettel">Spickzettel</button><button class="knopf knopf-zweit" role="tab" id="t-kk" type="button" data-panel="kk" aria-selected="false" aria-controls="kk">Karteikarten</button><button class="knopf knopf-zweit" role="tab" id="t-uebungen" type="button" data-panel="uebungen" aria-selected="false" aria-controls="uebungen">Übungen</button><button class="knopf knopf-zweit" role="tab" id="t-selbsttest" type="button" data-panel="selbsttest" aria-selected="false" aria-controls="selbsttest">Selbsttest</button><button class="knopf knopf-zweit" role="tab" id="t-mindmap" type="button" data-panel="mindmap" aria-selected="false" aria-controls="mindmap">Mind Map</button><button class="knopf knopf-zweit" role="tab" id="t-palace" type="button" data-panel="palace" aria-selected="false" aria-controls="palace">Memory Palace</button></div><section class="lm-panel" id="spickzettel" role="tabpanel" aria-labelledby="t-spickzettel"><h2 class="nur-leser">Spickzettel</h2><div class="lm-k"><p class="lead" style="margin:0">Die Gemini-App ist für Gespräche da, AI Studio ist das Entwicklerwerkzeug im Browser.</p></div>
+<div class="lm-k"><h3>Zwei Zugänge</h3><ul><li>Gemini-App: für Gespräche, Dateien und erste Entwürfe</li><li>AI Studio: Werkbank für Prompts, API und Dateien im Browser</li><li>Die Gemini API bindet Gemini in eigene Programme ein</li><li>Für AI Studio musst du volljährig sein</li></ul></div>
+<div class="lm-k"><h3>Datenschutz in der App</h3><ul><li>Im Gemini-Verlauf steuerst du über Chatinhalte, ob Chats zum Training genutzt werden</li><li>Bei Bedarf schaltest du das Training aus</li><li>Erster Test nur mit erfundenem Auftrag</li></ul></div>
+<div class="lm-k"><h3>Regionale Regeln</h3><ul><li>Im Europäischen Wirtschaftsraum gelten für AI Studio die Datenregeln der bezahlten Dienste auch für kostenlose Nutzung</li><li>Außerhalb davon können kostenlose Eingaben zur Verbesserung genutzt und von Menschen gelesen werden</li><li>API-Bedingungen gelten getrennt von der App</li></ul></div>
+<div class="lm-k"><h3>AI Studio im Alltag</h3><ul><li>Schreibe deinen Prompt mit Ziel, Material und gewünschter Form</li><li>Nutze PDFs, Text oder Tabellen als Eingabe</li><li>Ergänze aktuelle Quellen oder eigene Dokumente</li><li>Mit Arbeitskonto entscheidet der Admin, ob AI Studio freigeschaltet ist</li><li>Prüfe Kosten, Verfügbarkeit und Datenschutz je Zugang</li></ul></div>
+<div class="lm-k"><h3>Sicherheit</h3><ul><li>Nutze nur erfundene Testdateien</li><li>API-Schlüssel nie in Code, Chats, Screenshots oder Git</li><li>Prüfe jede Antwort und ersetze alle Platzhalter im Universal-Prompt</li></ul></div></section><section class="lm-panel" id="kk" role="tabpanel" aria-labelledby="t-kk"><h2 class="nur-leser">Karteikarten</h2><div id="lm-kk"></div><noscript><p class="hinweis">Für die Karteikarten wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="uebungen" role="tabpanel" aria-labelledby="t-uebungen"><h2 class="nur-leser">Übungen</h2><p class="klein">Du brauchst nur Papier oder einen Texteditor. Tipp und Lösung öffnest du erst nach deinem eigenen Versuch.</p><div id="lm-ue"><div class="lm-ue" id="ue0"><div class="lm-ber"><span class="chip">leicht</span><span class="chip">5 Min.</span></div><h3>App oder Entwicklerwerkzeug</h3><p class="lm-aufg">Schreibe auf Papier fünf Aufgaben: Gespräch, Prompt-Test, API-Einbindung, erster Entwurf und Programm bauen. Ordne jede Aufgabe der Gemini-App oder AI Studio zu.</p></div><div class="lm-ue" id="ue1"><div class="lm-ber"><span class="chip">mittel</span><span class="chip">10 Min.</span></div><h3>Prompt auf Papier</h3><p class="lm-aufg">Schreibe auf Papier einen Prompt mit Ziel, Material und gewünschter Form. Nutze eine erfundene Beispiel-Eingabe in Textform. Du brauchst dafür nur Papier.</p></div><div class="lm-ue" id="ue2"><div class="lm-ber"><span class="chip">anspruchsvoll</span><span class="chip">15 Min.</span></div><h3>Entscheidungstabelle Datenschutz</h3><p class="lm-aufg">Erstelle eine Tabelle auf Papier oder in einer Tabellenkalkulation auf deinem Rechner. Spalten: Region, Zugang, Eingabe, Ergebnis. Notiere für drei ausgedachte Fälle, was erlaubt ist oder was du prüfen musst. Alle Fälle sind Testdaten.</p></div></div><noscript><p class="hinweis">Für Tipp und Lösung wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="selbsttest" role="tabpanel" aria-labelledby="t-selbsttest"><h2 class="nur-leser">Selbsttest</h2><p class="klein">Nur für dich: keine Note, kein Zertifikat, nichts wird gesendet.</p><div class="lm-k" id="lm-st"></div><noscript><p class="hinweis">Für den Selbsttest wird JavaScript gebraucht.</p></noscript></section><section class="lm-panel" id="mindmap" role="tabpanel" aria-labelledby="t-mindmap"><h2 class="nur-leser">Mind Map</h2><div class="lm-wurzel">Gemini-App und AI Studio</div><div class="lm-aeste"><div class="lm-ast"><h3>Gemini-App starten</h3><ul><li>Gemini-App öffnen und anmelden</li><li>Einstellung Chatinhalte im Verlauf prüfen</li><li>Neuer Chat mit kleinem erfundenen Auftrag</li></ul></div><div class="lm-ast"><h3>AI Studio als Entwicklerwerkzeug</h3><ul><li>Für Prompts, API und Dateien</li><li>Volljährig sein, Anmeldung mit Google-Konto</li><li>PDFs, Text oder Tabellen als Eingabe</li></ul></div><div class="lm-ast"><h3>App oder AI Studio</h3><ul><li>Gemini-App für Gespräche und erste Entwürfe</li><li>AI Studio für Entwickler und eigene Programme</li><li>Gemini API bindet Gemini in eigene Programme ein</li></ul></div><div class="lm-ast"><h3>Datenschutz und Regionen</h3><ul><li>Chatinhalte steuern das Training</li><li>Im Europäischen Wirtschaftsraum gelten Datenregeln der bezahlten Dienste</li><li>Nur erfundene Dateien verwenden</li></ul></div><div class="lm-ast"><h3>Workspace und Sicherheit</h3><ul><li>Mit Arbeitskonto entscheidet der Admin über AI Studio</li><li>API-Schlüssel nie in Code, Chats oder Git</li></ul></div><div class="lm-ast"><h3>Handbuch und Prompt-Bibliothek</h3><ul><li>Gemini-Handbuch erklärt AI Studio, API, Dateien</li><li>Universal-Prompt nutzen, Platzhalter ersetzen</li></ul></div></div></section><section class="lm-panel" id="palace" role="tabpanel" aria-labelledby="t-palace"><h2 class="nur-leser">Memory Palace</h2><p class="lm-raum">Raum: Gemini-Werkstatt mit zwei Türen. Gehe die Stationen der Reihe nach ab.</p><ol class="lm-stationen"><li class="lm-st"><div class="ort">Sofa am Eingang</div><h3>Gemini-App</h3><p class="bild">Ein kleiner Assistent winkt vom Sofa, und ein Gespräch läuft</p><p>Die Gemini-App ist für Gespräche und erste Entwürfe.</p></li><li class="lm-st"><div class="ort">Werkbank in der Mitte</div><h3>AI Studio</h3><p class="bild">Eine Werkbank, auf der Prompts wie Bauteile liegen</p><p>AI Studio ist die Werkbank im Browser, zum Ausprobieren von Prompts.</p></li><li class="lm-st"><div class="ort">Kabel an der Werkbank</div><h3>Gemini API</h3><p class="bild">Ein Kabel verbindet die Werkbank mit einem fremden Programm</p><p>Die Gemini API bindet Gemini in eigene Programme ein.</p></li><li class="lm-st"><div class="ort">Verlaufsregal mit Schalter</div><h3>Chatinhalte</h3><p class="bild">Ein Schalter am Verlaufsregal, den du vor dem Start prüfst</p><p>Über Chatinhalte steuerst du, ob deine Chats zum Training genutzt werden.</p></li><li class="lm-st"><div class="ort">Landkarte an der Wand</div><h3>Europäischen Wirtschaftsraum</h3><p class="bild">Eine Landkarte mit Grenzsteinen, an denen andere Datenregeln gelten</p><p>Im Europäischen Wirtschaftsraum gelten für AI Studio die Datenregeln der bezahlten Dienste.</p></li><li class="lm-st"><div class="ort">Bürotor am Ausgang</div><h3>Workspace</h3><p class="bild">Ein Bürotor mit Schlüsselbund, den der Admin verwaltet</p><p>Mit Arbeitskonto entscheidet dein Admin, ob AI Studio freigeschaltet ist.</p></li><li class="lm-st"><div class="ort">Pult mit Universal-Schlüssel</div><h3>Universal-Prompt</h3><p class="bild">Ein Universalschlüssel passt in jedes Schloss, wenn die Platzhalter ersetzt sind</p><p>Nutze den Universal-Prompt und ersetze alle Platzhalter.</p></li><li class="lm-st"><div class="ort">Lesepult mit Buch</div><h3>Gemini-Handbuch</h3><p class="bild">Ein Buch mit Lesezeichen liegt aufgeschlagen auf dem Pult</p><p>Das Gemini-Handbuch erklärt AI Studio, API und Dateien.</p></li></ol></section></div>
+</main>
+<script type="application/json" id="lm-daten">{"nr":102,"karten":[["Wofür ist die Gemini-App da?","Für Gespräche, Dateien und erste Entwürfe."],["Wofür ist AI Studio da?","Für Prompts, API und Dateien im Browser. Es ist ein Entwicklerwerkzeug."],["Was macht die Gemini API?","Sie bindet Gemini in eigene Programme ein."],["Was steuert die Einstellung Chatinhalte?","Ob deine Chats zum Training genutzt werden."],["Was musst du für AI Studio sein?","Volljährig."],["Welche Regel gilt im Europäischen Wirtschaftsraum?","Für AI Studio gelten die Datenregeln der bezahlten Dienste auch für kostenlose Nutzung."],["Was ist bei AI Studio außerhalb des Europäischen Wirtschaftsraums mit kostenlosen Eingaben möglich?","Kostenlose Eingaben können zur Verbesserung genutzt und von Menschen gelesen werden."],["Gelten die API-Bedingungen wie in der App?","Nein. Sie gelten getrennt von der App."],["Was entscheidet der Admin bei einem Arbeitskonto?","Ob AI Studio freigeschaltet ist."],["Welche Eingaben nutzt du in AI Studio?","PDFs, Text oder Tabellen."],["Welche Dateien nutzt du für den ersten Test?","Nur erfundene Dateien."],["Wohin gehört ein API-Schlüssel nie?","In Code, Chats, Screenshots oder Git."],["Was prüfst du bei jedem Zugang?","Kosten, Verfügbarkeit und Datenschutz."]],"uebungen":[{"t":"Frage dich: Ist es ein Gespräch im Alltag oder eine Arbeit für Entwickler?","l":"Gemini-App: Gespräch und erster Entwurf. AI Studio: Prompt-Test, API-Einbindung und Programm bauen."},{"t":"Beginne mit dem Ziel. Die Beispiel-Eingabe ist ein kurzer, erfundener Text.","l":"Ziel: Ein Testtext soll in drei Stichpunkte zusammengefasst werden. Material: Ein erfundener Absatz über ein Testprodukt. Gewünschte Form: Drei kurze Stichpunkte in einfacher Sprache."},{"t":"Frage zuerst: In welcher Region liegt der Fall? Dann: Um welchen Zugang geht es?","l":"Fall A: Region außerhalb des Europäischen Wirtschaftsraums, AI Studio, erfundener Testtext. Kostenlose Eingaben können zur Verbesserung genutzt und von Menschen gelesen werden. Nutze nur erfundene Dateien. Fall B: Region im Europäischen Wirtschaftsraum, AI Studio, erfundene Tabelle. Die Datenregeln der bezahlten Dienste gelten auch für kostenlose Nutzung. Prüfe Kosten, Verfügbarkeit und Datenschutz. Fall C: Arbeitskonto, AI Studio, erfundenes PDF. Der Admin entscheidet, ob AI Studio freigeschaltet ist. Frage zuerst nach."}],"selbsttest":[{"f":"Wofür ist die Gemini-App gedacht?","o":["Für das Verwalten von Arbeitskonten","Für eigene Programme mit der API","Für Gespräche, Dateien und erste Entwürfe"],"r":2,"e":"Die Gemini-App ist für Gespräche, Dateien und erste Entwürfe da."},{"f":"Was ist AI Studio?","o":["Eine Einstellung im Gemini-Verlauf","Ein Handbuch für die Einrichtung","Ein Entwicklerwerkzeug im Browser für Prompts, API und Dateien"],"r":2,"e":"AI Studio ist ein Entwicklerwerkzeug für Prompts, API und Dateien."},{"f":"Was steuert die Einstellung Chatinhalte?","o":["Ob deine Chats zum Training genutzt werden","Die Sprache der Oberfläche","Die Größe der Antworten"],"r":0,"e":"Über Chatinhalte steuerst du, ob deine Chats zum Training genutzt werden."},{"f":"Was musst du sein, um AI Studio zu nutzen?","o":["Volljährig","Ein Admin","Ein Entwickler ohne Verlauf"],"r":0,"e":"Für AI Studio musst du volljährig sein."},{"f":"Welche Regel gilt im Europäischen Wirtschaftsraum für AI Studio?","o":["Es gelten dieselben Bedingungen wie in der Gemini-App","Die Datenregeln der bezahlten Dienste gelten auch für kostenlose Nutzung","Es gibt keine Datenregeln"],"r":1,"e":"Im Europäischen Wirtschaftsraum gelten die Datenregeln der bezahlten Dienste auch für kostenlose Nutzung."},{"f":"Was ist bei AI Studio außerhalb des Europäischen Wirtschaftsraums mit kostenlosen Eingaben möglich?","o":["Sie werden grundsätzlich gelöscht","Sie können zur Verbesserung genutzt und von Menschen gelesen werden","Sie sind immer geschützt"],"r":1,"e":"Außerhalb des Europäischen Wirtschaftsraums können kostenlose Eingaben zur Verbesserung genutzt und von Menschen gelesen werden."},{"f":"Was gehört nie in Code, Chats, Screenshots oder Git?","o":["Der API-Schlüssel","Erfundene Testdateien","Der Universal-Prompt"],"r":0,"e":"Den API-Schlüssel schützt du selbst. Er gehört nie in Code, Chats, Screenshots oder Git."},{"f":"Welche Dateien nutzt du für den ersten Test?","o":["Alle Dateien aus dem Arbeitskonto","Nur erfundene Dateien","Echte Kundendaten"],"r":1,"e":"Für den ersten Test nutzt du nur erfundene Dateien."}]}</script>
+<script src="../kopf.js"></script>
+<script>
+(function(){
+  'use strict';
+  var D = JSON.parse(document.getElementById('lm-daten').textContent);
+  document.documentElement.classList.add('js');
+  function el(t, c, x){ var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }
+  function leer(n){ while (n.firstChild) n.removeChild(n.firstChild); }
+
+  /* Tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role=tab]'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.lm-panel'));
+  function zeige(id, fokus){
+    var ok = false;
+    tabs.forEach(function(t){ if (t.dataset.panel === id) ok = true; });
+    if (!ok) id = tabs[0].dataset.panel;
+    tabs.forEach(function(t){ var a = t.dataset.panel === id; t.setAttribute('aria-selected', a); t.tabIndex = a ? 0 : -1; if (a && fokus) t.focus(); });
+    panels.forEach(function(p){ p.hidden = p.id !== id; });
+    try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ zeige(t.dataset.panel); });
+    t.addEventListener('keydown', function(ev){
+      var n = null;
+      if (ev.key === 'ArrowRight') n = (i + 1) % tabs.length;
+      else if (ev.key === 'ArrowLeft') n = (i + tabs.length - 1) % tabs.length;
+      else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = tabs.length - 1;
+      if (n !== null){ ev.preventDefault(); zeige(tabs[n].dataset.panel, true); }
+    });
+  });
+  zeige((location.hash || '').slice(1));
+
+  /* Karteikarten */
+  var kk = D.karten, ki = 0, rueck = false, kBox = document.getElementById('lm-kk');
+  if (kk && kBox){
+    var kBtn = el('button', 'lm-karte'); kBtn.type = 'button';
+    var kZ = el('span', 'klein'), kPrev = el('button', 'knopf knopf-zweit', 'Zurück'), kNext = el('button', 'knopf knopf-haupt', 'Weiter');
+    var kMisch = el('button', 'knopf knopf-text', 'Mischen');
+    kPrev.type = kNext.type = kMisch.type = 'button';
+    var nav = el('div', 'lm-nav'); nav.appendChild(kPrev); nav.appendChild(kZ); nav.appendChild(kNext);
+    kBox.appendChild(kBtn); kBox.appendChild(nav);
+    var z2 = el('div', 'lm-nav'); z2.appendChild(el('span', 'klein', 'Klick auf die Karte dreht sie um. Pfeiltasten blättern, Leertaste dreht.')); z2.appendChild(kMisch); kBox.appendChild(z2);
+    var reihe = kk.map(function(_, i){ return i; });
+    function kZeig(){
+      var k = kk[reihe[ki]];
+      leer(kBtn); kBtn.dataset.seite = rueck ? 'rueck' : 'vorn';
+      var d = el('div'); d.appendChild(el('small', null, rueck ? 'Antwort' : 'Frage oder Begriff')); d.appendChild(el('span', null, rueck ? k[1] : k[0])); kBtn.appendChild(d);
+      kBtn.setAttribute('aria-label', (rueck ? 'Antwort: ' : 'Frage: ') + (rueck ? k[1] : k[0]) + '. Zum Umdrehen klicken.');
+      kZ.textContent = (ki + 1) + ' von ' + kk.length;
+      kPrev.disabled = ki === 0; kNext.disabled = ki === kk.length - 1;
+    }
+    kBtn.addEventListener('click', function(){ rueck = !rueck; kZeig(); });
+    kPrev.addEventListener('click', function(){ if (ki > 0){ ki--; rueck = false; kZeig(); } });
+    kNext.addEventListener('click', function(){ if (ki < kk.length - 1){ ki++; rueck = false; kZeig(); } });
+    kMisch.addEventListener('click', function(){ for (var i = reihe.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = reihe[i]; reihe[i] = reihe[j]; reihe[j] = t; } ki = 0; rueck = false; kZeig(); });
+    document.getElementById('kk').addEventListener('keydown', function(ev){
+      if (ev.target.tagName === 'BUTTON' && ev.key === ' ') return;
+      if (ev.key === 'ArrowRight') kNext.click(); else if (ev.key === 'ArrowLeft') kPrev.click();
+    });
+    kZeig();
+  }
+
+  /* Übungen: Tipp und Lösung erst nach Klick (Text kommt erst dann aus den Daten in die Seite) */
+  var ub = document.getElementById('lm-ue');
+  if (ub && D.uebungen){
+    D.uebungen.forEach(function(u, i){
+      var box = document.getElementById('ue' + i); if (!box) return;
+      var knopf = el('button', 'knopf knopf-zweit', 'Lösung zeigen'); knopf.type = 'button';
+      var feld = el('div'); feld.setAttribute('aria-live', 'polite');
+      knopf.setAttribute('aria-expanded', 'false');
+      knopf.addEventListener('click', function(){
+        if (feld.firstChild){ leer(feld); knopf.textContent = 'Lösung zeigen'; knopf.setAttribute('aria-expanded', 'false'); return; }
+        var l = el('div', 'lm-lsg');
+        var p1 = el('p'); p1.appendChild(el('strong', null, 'Tipp: ')); p1.appendChild(document.createTextNode(u.t)); l.appendChild(p1);
+        var p2 = el('p'); p2.appendChild(el('strong', null, 'Lösung: ')); p2.appendChild(document.createTextNode(u.l)); l.appendChild(p2);
+        feld.appendChild(l); knopf.textContent = 'Lösung verbergen'; knopf.setAttribute('aria-expanded', 'true');
+      });
+      box.appendChild(knopf); box.appendChild(feld);
+    });
+  }
+
+  /* Selbsttest */
+  var st = D.selbsttest, sBox = document.getElementById('lm-st');
+  if (st && sBox){
+    var KEY = 'lm-best-' + D.nr, i = 0, punkte = 0;
+    function best(){ try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function speichere(){ try { var b = parseInt(localStorage.getItem(KEY) || '-1', 10); if (punkte > b) localStorage.setItem(KEY, String(punkte)); } catch (e) {} }
+    function start(){ i = 0; punkte = 0; frage(); }
+    function frage(){
+      leer(sBox);
+      var f = st[i];
+      sBox.appendChild(el('p', 'klein', 'Frage ' + (i + 1) + ' von ' + st.length));
+      var h = el('h3', null, f.f); h.style.fontSize = '19px'; h.style.fontFamily = 'var(--sans)'; sBox.appendChild(h);
+      var liste = el('div', 'lm-antw'); sBox.appendChild(liste);
+      var fb = el('div', 'lm-erk'); fb.setAttribute('aria-live', 'polite'); sBox.appendChild(fb);
+      var knoepfe = [];
+      f.o.forEach(function(o, k){
+        var b = el('button', 'knopf knopf-zweit', o); b.type = 'button'; knoepfe.push(b);
+        b.addEventListener('click', function(){
+          knoepfe.forEach(function(x, j){ x.disabled = true; if (j === f.r) x.classList.add('gut'); });
+          if (k === f.r){ punkte++; fb.appendChild(el('p', null, 'Richtig.')); }
+          else { b.classList.add('schlecht'); fb.appendChild(el('p', null, 'Leider falsch. Richtig ist die grün markierte Antwort.')); }
+          if (f.e) fb.appendChild(el('p', 'klein', f.e));
+          var w = el('button', 'knopf knopf-haupt', i < st.length - 1 ? 'Nächste Frage' : 'Ergebnis zeigen'); w.type = 'button';
+          w.addEventListener('click', function(){ i++; if (i < st.length) frage(); else ende(); });
+          fb.appendChild(w); w.focus();
+        });
+        liste.appendChild(b);
+      });
+    }
+    function ende(){
+      speichere(); leer(sBox);
+      sBox.appendChild(el('h3', null, 'Ergebnis: ' + punkte + ' von ' + st.length));
+      var b = best(); if (b !== null) sBox.appendChild(el('p', 'leise klein', 'Dein bestes Ergebnis in diesem Browser: ' + b + ' von ' + st.length));
+      sBox.appendChild(el('p', null, 'Nur für dich: keine Note, kein Zertifikat, nichts wird gesendet.'));
+      var n = el('button', 'knopf knopf-haupt', 'Nochmal versuchen'); n.type = 'button'; n.addEventListener('click', start); sBox.appendChild(n);
+    }
+    start();
+  }
+})();
+</script>
+</body>
+</html>
