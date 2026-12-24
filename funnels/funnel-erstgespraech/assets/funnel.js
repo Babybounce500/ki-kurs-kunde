@@ -4,7 +4,7 @@
   - füllt Texte aus config.js in die Seite (Attribute data-cfg, data-cfg-href, data-cfg-mail)
   - zeigt "Schritt X von N" (X aus dem Dateinamen, N aus <body data-total>)
   - gibt UTM-Parameter und Vorname nur per URL-Parameter weiter (keine Cookies, kein Speicher)
-  - prüft Formulare live und leitet nur weiter (Formulare SENDEN NICHTS)
+  - prüft Formulare live und leitet weiter (ohne action im Formular wird nichts gesendet, mit action nach bestandener Prüfung abgesendet)
   - Countdown und .ics-Datei nur, wenn in config.js ein echtes Datum steht
   Nicht anfassen müssen Lernende dieses Skript. Werte kommen aus config.js.
 */
@@ -150,7 +150,20 @@
         if (erster) { erster.focus(); return; }
         // Echter Formular-Dienst (action gesetzt): Prüfung bestanden, jetzt normal absenden (siehe README). Ohne action bleibt es die Demo.
         var action = form.getAttribute("action");
-        if (action && action !== "#") { HTMLFormElement.prototype.submit.call(form); return; }
+        if (action && action !== "#") {
+          // Doppelklick-Schutz: nur ein Absenden, Schaltfläche danach deaktiviert (nach "Zurück" wieder frei).
+          if (form.dataset.gesendet) return;
+          // Ja/Nein-Ergebnis merken, damit 03-termin.html es auch nach der Weiterleitung durch den Formular-Dienst kennt.
+          try { sessionStorage.setItem("qualifiziert", form.querySelector("input[data-ausschluss]:checked") ? "nein" : "ja"); } catch (err) { /* Speicher gesperrt: dann nur per Adresse */ }
+          form.dataset.gesendet = "1";
+          var sendeKnopf = form.querySelector('[type="submit"], button:not([type])');
+          if (sendeKnopf) sendeKnopf.disabled = true;
+          window.addEventListener("pageshow", function (ev) {
+            if (ev.persisted) { delete form.dataset.gesendet; if (sendeKnopf) sendeKnopf.disabled = false; }
+          });
+          HTMLFormElement.prototype.submit.call(form);
+          return;
+        }
 
         var extra = {};
         var v = form.querySelector('input[name="vorname"]');
@@ -198,6 +211,10 @@
   // data-zeige-ohne="schluessel": nur anzeigen, wenn der Parameter in der URL fehlt (Direktaufruf).
   function bedingt() {
     var src = new URLSearchParams(location.search);
+    // Fallback: Ergebnis aus dem Fragebogen (bei echtem Absenden leitet der Dienst ohne Parameter weiter).
+    if (!src.has("qualifiziert")) {
+      try { var q = sessionStorage.getItem("qualifiziert"); if (q === "ja" || q === "nein") src.set("qualifiziert", q); } catch (err) { /* ignorieren */ }
+    }
     document.querySelectorAll("[data-zeige-wenn]").forEach(function (el) {
       var teile = el.getAttribute("data-zeige-wenn").split("=");
       el.hidden = src.get(teile[0]) !== teile[1];

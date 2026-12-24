@@ -11,7 +11,7 @@ Für wen: Coaches, Berater, alle, die am Anfang stehen und eine erste Liste aufb
         |
         v
 01-landing.html   Nutzen + Anmeldung (E-Mail, Einwilligung)
-        |  Formular (sendet nichts, nur Weiterleitung)
+        |  Formular (ohne action nur Weiterleitung, mit action Absenden)
         v
 02-danke.html     Download-Link + Hinweis auf Bestätigung   (noindex)
         |
@@ -43,7 +43,7 @@ Richtwerte sind keine Zusage. Miss deine eigenen Zahlen über drei bis vier Woch
 
 ## Formular einbinden
 
-Ohne `action` senden die Formulare in dieser Vorlage nichts (Demo). Sie prüfen die Pflichtfelder und leiten nur weiter. Mit `action` wird nach bestandener Prüfung (Pflichtfelder, Einwilligung) wirklich abgesendet.
+Ohne `action` senden die Formulare in dieser Vorlage nichts (Demo). Sie prüfen die Pflichtfelder und leiten nur weiter. Mit `action` wird nach bestandener Prüfung (Pflichtfelder, Einwilligung) wirklich abgesendet; der Formular-Dienst muss danach auf die Folgeseite weiterleiten.
 
 - An der Stelle `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` in 01-landing.html ein `action` mit dem Endpunkt deines Formular-Dienstes und `method="post"` setzen. Das `data-next`-Attribut stehen lassen: Die Prüfung der Pflichtfelder und der Einwilligung hängt daran.
 - Oder ein `mailto:`-Link als einfache Variante (weniger komfortabel, Adresse ist dann öffentlich lesbar).
@@ -73,7 +73,7 @@ Kopiere den folgenden Block in eine KI deiner Wahl. Füge danach deine Angaben a
 Du passt eine statische HTML-Vorlage für einen Lead-Magnet-Funnel an. Regeln:
 - Nur HTML, CSS und JavaScript, keine Frameworks, keine CDNs, keine externen Schriften, keine Tracker.
 - Alle Werte in config.js (window.FUNNEL) ändern, nicht im HTML hart codieren.
-- Die Formulare senden nichts. Behalte die Weiterleitung und den Kommentar "HIER Formular-Dienst/Endpunkt eintragen".
+- Ohne `action` senden die Formulare nichts (Demo). Behalte `data-next` (Prüfung und Weiterleitung hängen daran) und den Kommentar "HIER Formular-Dienst/Endpunkt eintragen". Mit `action` muss der Formular-Dienst nach dem Absenden auf die Folgeseite weiterleiten (dort im Dienst einstellen). Den sichtbaren Demo-Hinweis im Formular dann entfernen.
 - Keine Heilversprechen, keine Einkommensversprechen, keine erfundenen Fristen oder Testimonials.
 - Einwilligungs-Checkbox bleibt NICHT vorangekreuzt. Datenschutz-Verweis bleibt.
 - Zahlungslinks nur als Platzhalter, keinen Anbieter nennen.

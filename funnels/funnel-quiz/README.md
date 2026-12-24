@@ -39,12 +39,12 @@ Hinweis: Die Antworten im Quiz sind Beispiele. Sie sollten zu deinem Angebot pas
 
 ## Formular einrichten (Echtbetrieb)
 
-In `03-ergebnis.html` und in `assets/funnel.js` steht heute eine Demo-Weiterleitung. Zwei Wege:
+In `03-ergebnis.html` steht heute eine Demo-Weiterleitung (Skript leitet nur weiter, solange kein `action` gesetzt ist). Zwei Wege:
 
 **A) Formular-Dienst (empfohlen):**
 1. Beim Formular-Dienst, den du wählst, ein Formular mit den Feldern `vorname`, `email` und `einwilligung` anlegen. Dort die Weiterleitung nach dem Absenden auf `04-danke.html` einstellen.
 2. In `03-ergebnis.html` das `<form>` so ändern: `action="<Endpunkt aus dem Dienst>"` und `method="post"`. Den Kommentar `HIER Formular-Dienst/Endpunkt eintragen` entfernen.
-3. In `assets/funnel.js` den Abschnitt „4. Formulare“ so ändern, dass der Block mit `e.preventDefault()` nicht mehr greift (Demo-Weiterleitung entfernen). Die Validierung darf bleiben.
+3. `assets/funnel.js` **nicht ändern** und `data-next` im `<form>` stehen lassen. Das Skript prüft Pflichtfelder und Einwilligung und sendet dann an `action`. Ohne `action` leitet es nur weiter (Demo). Wichtig: Das Formular hat `novalidate`. Wer `e.preventDefault()` oder die Prüfung entfernt, hebelt die Einwilligungsprüfung aus. Den sichtbaren Demo-Hinweis („sendet noch nichts“) im Formular entfernen.
 4. Datenschutzerklärung ergänzen: Name des Dienstes, Zweck, Speicherdauer, Standort der Server. Bei Diensten außerhalb der EU Angemessenheit prüfen lassen. Mit dem Anbieter einen Auftragsverarbeitungsvertrag abschließen.
 
 **B) mailto: (nur zum Testen):** `action="mailto:<deine Adresse>"` und `enctype="text/plain"`. Es gibt keine Einwilligungsverwaltung und keine Bestätigung. Für echte Anmeldungen nicht geeignet.

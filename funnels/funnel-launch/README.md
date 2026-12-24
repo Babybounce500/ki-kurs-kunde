@@ -42,12 +42,12 @@ Optional: `farbe` als Hex-Wert setzen. Kontrast prüfen.
 
 ## Formular einrichten (Echtbetrieb)
 
-In `01-warteliste.html` und in `assets/funnel.js` steht heute eine Demo-Weiterleitung. Zwei Wege:
+In `01-warteliste.html` steht heute eine Demo-Weiterleitung (Skript leitet nur weiter, solange kein `action` gesetzt ist). Zwei Wege:
 
 **A) Formular-Dienst (empfohlen):**
 1. Beim Formular-Dienst ein Formular mit den Feldern `vorname`, `email` und `einwilligung` anlegen. Die Weiterleitung nach dem Absenden auf `02-danke-warteliste.html` einstellen.
 2. In `01-warteliste.html` das `<form>` so ändern: `action="<Endpunkt aus dem Dienst>"` und `method="post"`. Den Kommentar `HIER Formular-Dienst/Endpunkt eintragen` entfernen.
-3. In `assets/funnel.js` den Abschnitt „6. Formulare“ so ändern, dass die Demo-Weiterleitung nicht mehr greift. Die Validierung darf bleiben.
+3. `assets/funnel.js` **nicht ändern** und `data-next` im `<form>` stehen lassen. Das Skript prüft Pflichtfelder und Einwilligung und sendet dann an `action` (Doppelklick wird abgefangen). Ohne `action` leitet es nur weiter (Demo). Den sichtbaren Demo-Hinweis („sendet noch nichts“) im Formular entfernen.
 4. Datenschutzerklärung ergänzen: Name des Dienstes, Zweck, Speicherdauer, Standort der Server. Bei Diensten außerhalb der EU Angemessenheit prüfen lassen. Mit dem Anbieter einen Auftragsverarbeitungsvertrag abschließen.
 
 **B) mailto: (nur zum Testen):** `action="mailto:<deine Adresse>"` und `enctype="text/plain"`. Keine Einwilligungsverwaltung, keine Bestätigung. Für echte Listen nicht geeignet.

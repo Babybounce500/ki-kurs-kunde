@@ -1,2 +1,7 @@
 *.py
 chrome-app-*/
+
+__pycache__/
+*.vor-*
+*.bak.*
+*.vorher.*

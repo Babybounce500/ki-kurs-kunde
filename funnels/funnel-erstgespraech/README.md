@@ -45,7 +45,8 @@ Kosten je gebuchtem Termin sind die Kennzahl, die zählt. Richtwerte sind keine 
 
 ## Formular und Übergabe
 
-Die Vorlage speichert und sendet keine Antworten. Sie leitet nur weiter, mit dem Ergebnis `qualifiziert=ja` oder `qualifiziert=nein` in der Adresse.
+Ohne `action` speichert und sendet die Vorlage nichts. Sie leitet nur weiter, mit `qualifiziert=ja` oder `qualifiziert=nein` in der Adresse.
+Mit `action` wird nach bestandener Prüfung abgesendet (Doppelklick wird abgefangen). Das Ergebnis merkt sich das Skript im Browser (sessionStorage), sodass `03-termin.html` Termin oder Leitfaden auch dann richtig zeigt, wenn der Formular-Dienst ohne Parameter weiterleitet. Der Dienst muss auf `03-termin.html` weiterleiten (dort im Dienst einstellen). Wird die Seite in einem anderen Browser oder Tab geöffnet, fehlt das Ergebnis: dann ist `03-termin.html?qualifiziert=ja` bzw. `?qualifiziert=nein` als Weiterleitung nötig.
 
 - Antworten sollen **nicht** per URL an einen Kalenderdienst übergeben werden. Das sind personenbezogene Daten in der Adresszeile. Der Buchungsdienst fragt nur, was er braucht.
 - Wenn du Antworten speichern willst: Formular-Dienst anschließen, in der Datenschutzerklärung nennen, Einwilligung einholen.

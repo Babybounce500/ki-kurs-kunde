@@ -108,7 +108,18 @@
       if (!ok) { erster.focus(); return; }
       // Echter Formular-Dienst (action gesetzt): Prüfung bestanden, jetzt normal absenden (siehe README). Ohne action bleibt es die Demo.
       var action = form.getAttribute("action");
-      if (action && action !== "#") { HTMLFormElement.prototype.submit.call(form); return; }
+      if (action && action !== "#") {
+        // Doppelklick-Schutz: nur ein Absenden, Schaltfläche danach deaktiviert (nach "Zurück" wieder frei).
+        if (form.dataset.gesendet) return;
+        form.dataset.gesendet = "1";
+        var sendeKnopf = form.querySelector('[type="submit"], button:not([type])');
+        if (sendeKnopf) sendeKnopf.disabled = true;
+        window.addEventListener("pageshow", function (ev) {
+          if (ev.persisted) { delete form.dataset.gesendet; if (sendeKnopf) sendeKnopf.disabled = false; }
+        });
+        HTMLFormElement.prototype.submit.call(form);
+        return;
+      }
       // DEMO (ohne action): Hier wird nichts gesendet. Echtbetrieb: siehe README, Abschnitt "Formular einrichten".
       window.location.href = mit(form.getAttribute("data-next"));
     });

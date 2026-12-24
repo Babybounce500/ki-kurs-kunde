@@ -11,7 +11,7 @@ Für wen: Kurse, Beratung, alle, die eine Stunde Inhalt geben und danach ein Ang
         |
         v
 01-anmeldung.html   Titel, Termin, 3 Lerninhalte, Anmeldung
-        |  Formular (sendet nichts, nur Weiterleitung)
+        |  Formular (ohne action nur Weiterleitung, mit action Absenden)
         v
 02-danke.html       Kalenderdatei (.ics), Hinweis Bestätigung    (noindex)
         |
@@ -48,7 +48,7 @@ Richtwerte sind keine Zusage. Miss drei bis vier Termine, bevor du etwas umstell
 
 ## Formular einbinden
 
-Ohne `action` senden die Formulare nichts (Demo). Sie prüfen die Pflichtfelder und leiten nur weiter. Mit `action` wird nach bestandener Prüfung (Pflichtfelder, Einwilligung) wirklich abgesendet.
+Ohne `action` senden die Formulare nichts (Demo). Sie prüfen die Pflichtfelder und leiten nur weiter. Mit `action` wird nach bestandener Prüfung (Pflichtfelder, Einwilligung) wirklich abgesendet; der Formular-Dienst muss danach auf die Folgeseite weiterleiten.
 
 - In 01-anmeldung.html an der Stelle `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` das `action` mit dem Endpunkt deines Formular-Dienstes und `method="post"` setzen. Das Attribut `data-next` stehen lassen: Die Prüfung der Pflichtfelder und der Einwilligung hängt daran.
 - Datenschutzerklärung um den Dienst ergänzen (Empfänger, Speicherdauer, Drittland falls zutreffend).
@@ -83,7 +83,7 @@ Kopiere den folgenden Block in eine KI deiner Wahl. Füge danach deine Angaben a
 Du passt eine statische HTML-Vorlage für einen Webinar-Funnel an. Regeln:
 - Nur HTML, CSS und JavaScript, keine Frameworks, keine CDNs, keine externen Schriften, keine Tracker.
 - Alle Werte in config.js (window.FUNNEL) ändern, nicht im HTML hart codieren, wo ein data-cfg-Attribut steht.
-- Die Formulare senden nichts. Behalte die Weiterleitung und den Kommentar "HIER Formular-Dienst/Endpunkt eintragen".
+- Ohne `action` senden die Formulare nichts (Demo). Behalte `data-next` (Prüfung und Weiterleitung hängen daran) und den Kommentar "HIER Formular-Dienst/Endpunkt eintragen". Mit `action` muss der Formular-Dienst nach dem Absenden auf die Folgeseite weiterleiten (dort im Dienst einstellen). Den sichtbaren Demo-Hinweis im Formular dann entfernen.
 - Countdown und .ics nur mit echtem Datum aus config.js. Keine erfundene Knappheit, keine erfundenen Fristen.
 - Keine Heilversprechen, keine Einkommensversprechen, keine erfundenen Testimonials.
 - Zahlungslinks nur als Platzhalter, keinen Anbieter nennen. Preis inkl. MwSt.

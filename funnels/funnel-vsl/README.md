@@ -52,7 +52,7 @@ Keine Verknappung im Video: kein Countdown, keine „nur noch wenige Plätze“-
 
 ## Formular einrichten (nur, wenn du eines ergänzt)
 
-Die Vorlage hat kein Formular. Wenn du eine Mail-Anmeldung vor der Bestellseite einbauen willst, gilt: Formular-Dienst einrichten, `action` im `<form>` setzen, die Demo-Weiterleitung in `assets/funnel.js` (Abschnitt „5. Formulare“) entfernen und die Datenschutzerklärung ergänzen. Die Vorlage nutzt dafür bereits den Platzhalter `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` als Vorbild.
+Die Vorlage hat kein Formular. Wenn du eine Mail-Anmeldung vor der Bestellseite einbauen willst, gilt: Formular-Dienst einrichten, `action` im `<form>` setzen, `data-next` stehen lassen (das Skript prüft Pflichtfelder und Einwilligung und sendet dann an `action`, ohne `action` leitet es nur weiter) und die Datenschutzerklärung ergänzen. Die Vorlage nutzt dafür bereits den Platzhalter `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` als Vorbild.
 
 ## Go-live-Checkliste
 

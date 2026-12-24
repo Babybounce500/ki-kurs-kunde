@@ -74,12 +74,12 @@ Wenn es heute nicht passt, ist das in Ordnung. Die Seiten bleiben erreichbar.
 ## Mail 4: Abschluss und Angebot (nach Tag 3)
 
 **Zeitpunkt:** am Tag nach Tag 3, mit echter Frist nur, wenn in config.js ein Datum steht.
-**Betreff:** Du hast die drei Tage geschafft. Und jetzt?
+**Betreff:** Die drei Tage sind vorbei. Und jetzt?
 **Preheader:** Ein Blick auf das Vollprogramm.
 
 Hallo {{vorname}},
 
-du hast die drei Tage durchgearbeitet. Das ist mehr, als die meisten Menschen mit einem neuen Thema schaffen.
+die drei Tage sind vorbei. Wer sie durchgearbeitet hat, hat mehr geschafft als die meisten Menschen mit einem neuen Thema. Wenn nicht alles geklappt hat: kein Problem, du kannst jederzeit einsteigen.
 
 Wenn du tiefer einsteigen möchtest, gibt es das Vollprogramm mit Begleitung:
 
