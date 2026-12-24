@@ -138,8 +138,7 @@ function modul(n,t){
   const heft=!(m.hb||m.keinHeft);
   const player=`<video id="v" controls playsinline preload="metadata" crossorigin="anonymous" src="${m.video}" poster="${thumb(m,1)}"><track kind="subtitles" srclang="de" label="Deutsch" src="${m.vtt}" default></video>`;
   const kopfzeile=m.block
-    ?`<div class="kapitel" id="kap" role="list" aria-label="Kapitel">${m.teile.map((k,i)=>`<button type="button" class="kap" role="listitem" data-i="${i}" data-s="${k.offset}"><span>${i+1}</span>${esc(k.name)}<small>${mm(k.dauer)}</small></button>`).join('')}</div>
-      <div class="kapbox">${m.teile.map((k,i)=>`<details${i===0?' open':''}><summary>Kapitel ${i+1}: ${esc(k.name)}</summary><div class="zeile">${knoepfe(k,!k.keinHeft)}</div></details>`).join('')}</div>`
+    ?`<div class="kapitel" id="kap" role="list" aria-label="Kapitel">${m.teile.map((k,i)=>`<button type="button" class="kap" role="listitem" data-i="${i}" data-s="${k.offset}"><span>${i+1}</span>${esc(k.name)}<small>${mm(k.dauer)}</small></button>`).join('')}</div>`
     :`<div class="zeile">${knoepfe(m,heft)}</div>`;
   const tipp=m.block?'':`<p class="klein">Tipp: Beim Video an „Übung“-Folien anhalten, den Auftrag aus dem PDF kopieren und mit deiner KI bearbeiten.</p>`;
   const kmI=(k,i,l,t)=>`<button type="button" class="kap kmi" role="listitem" data-k="${k}" data-s="${t[0]}"><span>${i}</span>${esc(l)}<small>${mm(t[0])}</small></button>`;
@@ -149,7 +148,7 @@ function modul(n,t){
     const fn=m.block?f.ln:f.n,fm=m.block?f.p:n,mh=m.block?!m.teile.find(k=>k.nr===f.p).keinHeft:heft;
     return kopf+`<div class="f" data-s="${f.s}" data-n="${f.n}"><img loading="lazy" src="${thumb(m,f.n)}" alt="">${f.u&&mh?`<a class="u" href="uebungen.html#m${fm}-f${fn}" title="Zur passenden Übung im Arbeitsheft" onclick="event.stopPropagation()">Übung ↗</a>`:f.u?'<span class="u">Übung</span>':''}<div class="n">${fn}. ${esc(f.t)}<small>${mm(f.s)}</small></div></div>`}).join('');
   M.innerHTML=`<div class="seitenkopf"><a class="zurueck" href="#">← Alle Module</a><h1>${esc(titel(m))}</h1><p class="lead"><span class="tag ${PROBE.includes(n)?'p':''}">${esc(gruppe)}</span></p></div>
-  ${m.block?'':kopfzeile}${tipp}
+  ${m.block?'<p class="klein" style="margin:0 0 6px" id="blk-t"></p><div class="zeile" id="blk-kn"></div>':kopfzeile}${tipp}
   <div class="spiel"><div><div class="vid">${player}</div>${kmHtml}${m.block?kopfzeile:''}<p class="klein" style="margin-top:8px" id="info"></p><label class="apl"><input type="checkbox" id="ap"> Autoplay: nächstes Video automatisch starten</label><div class="bm"><label class="apl"><input type="checkbox" id="bm"> Hintergrundmusik (optional)</label><span id="bmx" class="bmx" hidden><select id="bms" aria-label="Soundtrack wählen">${MUSIK.map((x,i)=>`<option value="${i}">${x[1]} (${x[2]})</option>`).join('')}</select><input type="range" id="bmv" min="0" max="100" step="1" aria-label="Lautstärke der Hintergrundmusik"></span></div><div id="zuUe" style="margin-top:8px"></div>
   <div class="zeile">${prv?`<a class="knopf knopf-text" href="${href(prv)}">← ${esc(prv.name)}</a>`:''}${nxt?`<a class="knopf knopf-text" href="${href(nxt)}">${esc(nxt.name)} →</a>`:''}</div></div>
   <div><h3>Folien (${m.folien.length})</h3><div class="fl seite2" id="fl">${folienHtml}</div></div></div>`;
@@ -162,7 +161,7 @@ function modul(n,t){
     bmv.oninput=()=>{BM.setVol(bmv.value/100);merke('bm-vol',bmv.value)};
     v.addEventListener('play',()=>BM.play());['pause','ended'].forEach(ev=>v.addEventListener(ev,()=>BM.pause())); }
   const aktiv=s=>{let a=m.folien[0];for(const f of m.folien)if(f.s<=s+0.3)a=f;fl.querySelectorAll('.f').forEach(e=>e.classList.toggle('on',e.dataset.n==a.n));
-    if(m.block){let ki=0;m.teile.forEach((k,i)=>{if(k.offset<=s+0.3)ki=i});document.querySelectorAll('#kap .kap').forEach(b=>{const on=+b.dataset.i===ki;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+    if(m.block){let ki=0;m.teile.forEach((k,i)=>{if(k.offset<=s+0.3)ki=i});const bk=document.getElementById('blk-kn');if(bk&&bk.dataset.k!==String(ki)){bk.dataset.k=String(ki);const kt=m.teile[ki];bk.innerHTML=knoepfe(kt,!kt.keinHeft);document.getElementById('blk-t').textContent='Zum aktuellen Kapitel: '+(ki+1)+'. '+kt.name}document.querySelectorAll('#kap .kap').forEach(b=>{const on=+b.dataset.i===ki;b.classList.toggle('on',on);if(on)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
     const kp=document.getElementById('kmp');if(kp){let ki=-1;if(m.block){ki=0;m.teile.forEach((k,i)=>{if(k.offset<=s+0.3)ki=i})}
       kp.querySelectorAll('.kmi').forEach(b=>{const on=b.dataset.k==='f'+a.n||b.dataset.k==='t'+ki;if(on!==b.classList.contains('on')){b.classList.toggle('on',on);if(on){b.setAttribute('aria-current','true');if(!kp.hidden&&b.dataset.k[0]==='f')kp.scrollTop=Math.max(0,b.offsetTop-kp.clientHeight/2)}else b.removeAttribute('aria-current')}})}
     const z=$('#zuUe');const fm=m.block?a.p:n,fn=m.block?a.ln:a.n,mh=m.block?!m.teile.find(k=>k.nr===a.p).keinHeft:heft;
