@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  02-quiz.html – Quiz-Funnel, Schritt 2 von 4: das Quiz.
+  Zweck: 6 Fragen, je eine pro Bildschirm. Punkte werden im Browser gezählt (siehe funnel.js).
+  Fragen und Antworten stehen NUR in config.js (Block quiz.fragen). Punkte-Schlüssel a/b/c
+  müssen zu den Ergebnissen passen. Ohne JavaScript bleibt die Seite leer (Hinweis unten).
+  Weiter: 03-ergebnis.html?typ=a|b|c (wird automatisch gesetzt).
+  Vorlage/Demo: Keine Daten werden gespeichert.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz: Frage im Überblick</title>
+  <meta name="description" content="Beantworte 6 kurze Fragen. Die Auswertung erfolgt im Browser.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="2" data-steps="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="logo">KI-Kurs</div>
+    <p class="schritt">Schritt <span data-schritt>2</span> von <span data-schritte>4</span></p>
+    <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="2">
+      <span data-fortschritt></span>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <section class="karte" id="quiz" aria-label="Quiz">
+      <div class="quiz-kopf">
+        <p id="quiz-zaehler" aria-live="polite">Quiz wird geladen …</p>
+        <div class="quiz-balken" aria-hidden="true"><span id="quiz-balken"></span></div>
+      </div>
+
+      <h1 id="quiz-frage" class="frage" tabindex="-1">Bitte aktiviere JavaScript, damit das Quiz startet.</h1>
+
+      <div id="quiz-optionen" class="optionen"></div>
+      <p id="quiz-fehler" class="fehler" aria-live="polite"></p>
+
+      <div class="quiz-nav">
+        <button type="button" class="btn btn-leise" id="quiz-zurueck" hidden>Zurück</button>
+        <button type="button" class="btn" id="quiz-weiter">Weiter</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

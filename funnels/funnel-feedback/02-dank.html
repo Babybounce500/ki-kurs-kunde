@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 2 von 3: Dank.
+  Zweck: Bestätigen, dass die Antworten angekommen sind. Kontakt für Rückmeldungen, auch kritische.
+  Weiter: 03-bewertung.html (Einladung für ALLE, nicht abhängig von der Antwort).
+  Anpassen: Dankestext, Kontaktmail in config.js.
+  noindex: Dankseiten nicht suchbar machen. Entfernen erst beim Livegang, wenn gewünscht.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Danke für deine Antworten</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <p class="kicker">Danke</p>
+  <h1>Deine Antworten sind angekommen.</h1>
+  <p class="lead">Vielen Dank, dass du dir die Zeit genommen hast. Jede Rückmeldung wird gelesen.</p>
+
+  <section class="karte" aria-labelledby="kontakt">
+    <h2 id="kontakt">Etwas war nicht gut?</h2>
+    <p>Wenn du uns etwas direkt mitteilen möchtest, schreib uns. Das geht auch, wenn du in der Umfrage etwas Kritisches angegeben hast.</p>
+    <p>Schreib uns an: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </section>
+
+  <section class="karte" aria-labelledby="bewertung">
+    <h2 id="bewertung">Du magst uns bewerten?</h2>
+    <p>Wenn du Zeit hast, kannst du uns auf einem Bewertungsportal bewerten. Diese Einladung gilt für alle, unabhängig davon, wie du geantwortet hast.</p>
+    <div class="aktionen">
+      <a class="btn" href="03-bewertung.html">Zur Bewertung</a>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span></p>
+  </div>
+</footer>
+</body>
+</html>

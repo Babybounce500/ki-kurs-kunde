@@ -1,0 +1,74 @@
+<!--
+  FUNNEL TRIPWIRE | Schritt 1 von 4 | 01-landing.html
+  Zweck: Einstiegsangebot mit klarem Nutzen und Preis. Ein Ziel: zur Bestellseite.
+  Weiter zu: 02-bestellung.html.
+  Anpassen: Produktname, Versprechen, Preis, Farbe in config.js. Inhalte im HTML.
+  Keine erfundene Knappheit. Preis inkl. MwSt. angeben.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einstieg | Tripwire-Vorlage</title>
+  <meta name="description" content="Günstiger Einstieg mit klarem Nutzen. Vorlage für einen Tripwire-Funnel.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 1 von 4</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Der Einstieg</p>
+    <h1 data-cfg="produktname">KI-Startpaket: Vorlagen für deinen Alltag</h1>
+    <p class="lead" data-cfg="versprechen">Zehn fertige Vorlagen, die du heute in deinem Alltag einsetzen kannst.</p>
+
+    <div class="karte karte-hervor">
+      <p class="sticker"><span data-cfg="preisText">XX €</span><small>inkl. MwSt., einmalig</small></p>
+      <h2>Das bekommst du</h2>
+      <ul class="liste">
+        <li>10 Vorlagen zum Kopieren, z. B. für Angebote, Mails und Notizen</li>
+        <li>Eine Schritt-für-Schritt-Anleitung in 30 Minuten</li>
+        <li>Eine Checkliste für den ersten Einsatz</li>
+      </ul>
+      <p class="hinweis">Beispielinhalte. Bitte nur beschreiben, was du wirklich lieferst.</p>
+      <div class="knopfzeile">
+        <a class="btn" href="02-bestellung.html" data-weiter>Jetzt einsteigen</a>
+      </div>
+    </div>
+
+    <h2>Für wen das ist</h2>
+    <ul class="liste">
+      <li>Für Selbstständige, die KI ausprobieren wollen, ohne Technik-Vorkenntnisse</li>
+      <li>Für alle, die einen günstigen ersten Schritt suchen, bevor sie mehr investieren</li>
+    </ul>
+
+    <h2>Fragen</h2>
+    <div class="karte">
+      <p><strong>Brauche ich Vorkenntnisse?</strong><br>Nein. Jede Vorlage hat eine Erklärung in einem Satz.</p>
+      <p><strong>Wie bekomme ich den Zugang?</strong><br>Direkt nach der Zahlung. Details in der Bestätigungs-Mail [bitte ergänzen].</p>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+  </footer>
+</body>
+</html>

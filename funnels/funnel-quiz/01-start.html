@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!--
+  01-start.html – Quiz-Funnel, Schritt 1 von 4: Startseite.
+  Zweck: Neugier wecken und Erwartung setzen (Dauer, Nutzen, keine Kosten für das Quiz). Kein Druck.
+  Weiter: 02-quiz.html (6 Fragen, Punkte im Browser).
+  Anpassen: nur config.js (produktname, versprechen, logoText) und die Texte unten.
+  Vorlage/Demo: Es werden keine Daten erhoben.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz: Welcher KI-Einstieg passt zu dir?</title>
+  <meta name="description" content="Ein kurzes Quiz mit 6 Fragen zeigt, welcher KI-Einstieg zu deinem Alltag passt.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="1" data-steps="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="logo">KI-Kurs</div>
+    <p class="schritt">Schritt <span data-schritt>1</span> von <span data-schritte>4</span></p>
+    <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1">
+      <span data-fortschritt></span>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">6 Fragen · ca. 2 Minuten · kostenlos</p>
+      <h1>Welcher KI-Einstieg passt zu deinem Alltag?</h1>
+      <p class="lead" data-cfg="versprechen">[Ein Satz: Was bekommt die Person, in welcher Zeit?]</p>
+      <ul class="haken">
+        <li>Du beantwortest kurze Fragen mit je drei Antworten.</li>
+        <li>Die Auswertung passiert direkt in deinem Browser.</li>
+        <li>Du bekommst einen Ergebnistyp mit einem passenden nächsten Schritt.</li>
+      </ul>
+      <p>
+        <a class="btn btn-block" href="02-quiz.html" data-next="02-quiz.html">Quiz starten</a>
+      </p>
+      <p class="klein">Das Quiz ist eine Orientierung und kein Gutachten. Es ersetzt keine persönliche Beratung.</p>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<!--
+  05-danke.html – Launch-Funnel, Schritt 5 von 5: Danke nach der Bestellung.
+  Zweck: Bestätigung, wie der Zugang kommt, Kontakt bei Fragen.
+  noindex: Danke-Seiten sollen nicht in Suchmaschinen erscheinen. Nur entfernen, wenn du das bewusst willst.
+  Diese Seite prüft keine Zahlung. Das macht der Zahlungsdienst.
+  Anpassen: nur config.js (kontaktMail, anbieter) und die Platzhalter unten.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Danke für deine Bestellung</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="5" data-steps="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf-innen">
+      <div class="logo">KI-Kurs</div>
+      <p class="schritt">Schritt <span data-schritt>5</span> von <span data-schritte>5</span></p>
+      <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="5">
+        <span data-fortschritt></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">Bestellung abgeschlossen</p>
+      <h1>Danke, du bist dabei.</h1>
+      <p class="lead">Die Bestätigung und der Zugang kommen per E-Mail. Schau auch im Spam-Ordner nach.</p>
+      <ul class="haken">
+        <li>[Platzhalter: Wann der Zugang startet, nur wenn es ein echtes Datum gibt]</li>
+        <li>[Platzhalter: Wo findet man die Materialien und die Gruppe]</li>
+      </ul>
+      <p class="klein">Fragen? Schreib an <span data-cfg="kontaktMail">[kontakt@deine-domain.de]</span>.</p>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

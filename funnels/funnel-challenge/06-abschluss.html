@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 6 von 6: Abschluss mit Angebot.
+  Zweck: Rückblick (Aufgaben-Zähler aus dem Browser) und Angebot für das Vollprogramm.
+  Weiter: Zahlungslink aus config.js (zahlungsLink), nur Platzhalter bis du deinen eingetragen hast.
+  Anpassen: Angebotstext, Preis in config.js (preisText), Stimmen (Beispiel-Kennzeichnung durch echte ersetzen).
+  Countdown: Erscheint NUR, wenn config.js ein echtes Datum in "frist" hat.
+  Widerruf: Bei digitalen Inhalten Widerrufsbelehrung und Hinweis zum vorzeitigen Erlöschen einbauen (rechtliches.html).
+  noindex: Bestellseite nicht suchbar machen. Entfernen erst beim Livegang, wenn gewünscht.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Abschluss: Angebot für das Vollprogramm</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <section class="hero">
+    <p class="kicker">Geschafft</p>
+    <h1>Du hast die drei Tage durchgezogen, <span data-vorname data-fallback="">&nbsp;</span></h1>
+    <p class="lead" data-zaehler>0 von 3 Aufgaben erledigt</p>
+  </section>
+
+  <section class="karte" aria-labelledby="rueckblick">
+    <h2 id="rueckblick">Dein Rückblick</h2>
+    <ul class="haken">
+      <li>Ein Werkzeug ist eingerichtet und du hast eine echte Frage gestellt.</li>
+      <li>Du hast eine wiederkehrende Aufgabe gelöst und das Ergebnis geprüft.</li>
+      <li>Du hast einen festen Termin für deine Routine gesetzt.</li>
+    </ul>
+  </section>
+
+  <section class="angebot" aria-labelledby="angebot">
+    <p class="kicker" style="background:rgba(255,255,255,.18);color:#fff;">Vollprogramm</p>
+    <h2 id="angebot"><span data-cfg="produktname">KI-Start in 3 Tagen</span>: weiterlernen mit Begleitung</h2>
+    <p data-cfg="versprechen">Drei Tage, je 15 Minuten: Du probierst ein KI-Werkzeug für deinen Alltag aus und nimmst am Ende einen konkreten nächsten Schritt mit.</p>
+    <p class="countdown" data-countdown></p>
+    <p class="preis" data-cfg="preisText">XX € inkl. MwSt.</p>
+    <div class="aktionen">
+      <!-- Zahlungslink wird aus config.js (zahlungsLink) gesetzt. Kein Anbieter im Code. -->
+      <a class="btn" href="#zahlung" data-cfg-href="zahlungsLink">Zahlungspflichtig bestellen</a>
+      <a class="btn btn-zweit" href="rechtliches.html#widerruf">Widerrufsbelehrung lesen</a>
+    </div>
+    <p class="klein" style="color:inherit;opacity:.9;margin-top:.75rem;">Preisangabe inkl. MwSt. Digitale Inhalte: Hinweis zum Widerruf siehe Link oben.</p>
+  </section>
+
+  <section class="karte" aria-labelledby="stimmen">
+    <h2 id="stimmen">Was andere sagen</h2>
+    <blockquote class="stimme">
+      <span class="beispiel-tag">Beispiel</span>Platzhaltertext: Hier eine echte, freigegebene Rückmeldung einfügen.
+      <cite>Name mit Einwilligung, Berufsbezeichnung</cite>
+    </blockquote>
+    <p class="klein">Stimmen sind nur mit Einwilligung und echt zu verwenden. Solange hier ein Beispiel steht, bitte ersetzen oder die Box entfernen.</p>
+  </section>
+
+  <section class="karte" aria-labelledby="gemeinschaft">
+    <h2 id="gemeinschaft">Gemeinschaft</h2>
+    <p>Wer mag, tauscht sich in der Community aus. <a href="#community" data-cfg-href="communityLink">[Community-Link hier]</a></p>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

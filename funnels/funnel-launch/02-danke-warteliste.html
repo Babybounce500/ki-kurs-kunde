@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!--
+  02-danke-warteliste.html – Launch-Funnel, Schritt 2 von 5: Danke nach dem Eintragen auf die Warteliste.
+  Zweck: Double-Opt-in-Hinweis, was als Nächstes passiert, und der Starttermin (aus config.js, nur mit echtem Datum).
+  noindex: Danke-Seiten sollen nicht in Suchmaschinen erscheinen. Nur entfernen, wenn du das bewusst willst.
+  Weiter: 03-launch.html (Startseite, sobald der Start da ist, oder Link für Interessierte).
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Danke für deine Anmeldung</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="2" data-steps="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf-innen">
+      <div class="logo">KI-Kurs</div>
+      <p class="schritt">Schritt <span data-schritt>2</span> von <span data-schritte>5</span></p>
+      <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="2">
+        <span data-fortschritt></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">Du bist auf der Liste</p>
+      <h1>Danke, wir melden uns.</h1>
+      <p class="lead">Bitte bestätige zuerst deine E-Mail-Adresse. Danach bist du auf der Warteliste.</p>
+      <ul class="haken">
+        <li>Schau im Spam- oder Werbeordner nach, falls die Bestätigung nicht ankommt.</li>
+        <li>Der Starttermin: <strong data-start>[Startdatum in config.js eintragen]</strong></li>
+      </ul>
+      <p class="klein">Mehr erfahren? Die Launch-Seite zeigt dir alle Details:</p>
+      <p><a class="btn btn-leise btn-block" href="03-launch.html" data-next="03-launch.html">Zur Launch-Seite</a></p>
+      <p class="klein">Fragen? Schreib an <span data-cfg="kontaktMail">[kontakt@deine-domain.de]</span>.</p>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

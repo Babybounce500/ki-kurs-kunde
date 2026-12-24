@@ -1,0 +1,68 @@
+<!--
+  FUNNEL TRIPWIRE | Schritt 3 von 4 | 03-zusatzangebot.html
+  Zweck: EIN einmaliges Zusatzangebot (One-Time-Offer). Genau eine Entscheidung: annehmen oder ablehnen.
+  Ja: Zusatz-Zahlungslink (zusatzZahlungsLink in config.js). Nein: direkt zur Danke-Seite.
+  Weiter zu: 04-danke.html?zusatz=ja bzw. ?zusatz=nein.
+  Anpassen: Zusatzprodukt und Preis in config.js. Nur ehrliche Aussagen.
+  noindex: Angebotsseite, nicht öffentlich suchbar.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Einmaliges Zusatzangebot | Tripwire-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 3 von 4</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Nur auf dieser Seite</p>
+    <h1>Möchtest du den nächsten Schritt mitnehmen?</h1>
+    <p class="lead">Du hast das Startpaket. Mit dieser Ergänzung bekommst du zusätzlich <span data-cfg="zusatzProdukt">Begleitung: 4 Wochen Fragen und Feedback</span>.</p>
+
+    <section class="karte karte-hervor" aria-labelledby="zusatz">
+      <h2 id="zusatz" data-cfg="zusatzProdukt">Begleitung: 4 Wochen Fragen und Feedback</h2>
+      <p class="sticker"><span data-cfg="zusatzPreisText">XX €</span><small>inkl. MwSt., einmalig</small></p>
+      <ul class="liste">
+        <li>[Inhalt 1, z. B. wöchentliche Fragerunde]</li>
+        <li>[Inhalt 2, z. B. Feedback auf deine Ergebnisse]</li>
+      </ul>
+      <p class="hinweis">Eine Entscheidung auf dieser Seite. Du kannst auch ohne Ergänzung weitermachen.</p>
+
+      <div class="knopfzeile">
+        <!-- Ja führt zur Zahlung für das Zusatzangebot (zusatzZahlungsLink in config.js). -->
+        <a class="btn" href="#zusatz-zahlung" data-zahlung="zusatzZahlungsLink">Ja, ich nehme die Ergänzung</a>
+        <a class="btn btn-ghost" href="04-danke.html?zusatz=nein" data-weiter>Nein danke, weiter</a>
+      </div>
+      <p class="hinweis" data-zahlung-hinweis hidden>Noch kein Zahlungslink für das Zusatzangebot eingetragen (config.js, zusatzZahlungsLink).</p>
+    </section>
+
+    <p class="hinweis">Dieses Angebot hat keine erfundene Frist. Ein echtes Ende trägst du nur in config.js (fristEnde) ein.</p>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+  </footer>
+</body>
+</html>

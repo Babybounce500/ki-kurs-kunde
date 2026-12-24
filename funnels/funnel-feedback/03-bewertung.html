@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 3 von 3: Bewertungsaufruf (neutral).
+  Zweck: Einladung zur Bewertung auf einem Portal, gleich für ALLE Teilnehmenden.
+  Wichtig: KEIN Filter nach Antwort (kein "nur zufriedene Kunden werden gebeten"). Das kann irreführend sein (Bewertungs-Gating).
+  Anpassen: bewertungsLink in config.js. Portal selbst wählen; keine Anreize für positive Bewertungen (Rabatte nur für Teilnahme an der Umfrage, nicht für Sterne).
+  noindex: Seite nicht suchbar machen.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bewertung: Wenn du magst</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <p class="kicker">Optional</p>
+  <h1>Magst du uns bewerten?</h1>
+  <p class="lead">Eine Bewertung hilft anderen, eine Entscheidung zu treffen. Sie ist freiwillig und hat keinen Einfluss auf deine Antworten oder dein Angebot.</p>
+
+  <section class="karte" aria-labelledby="portal">
+    <h2 id="portal">Bewertungsportal</h2>
+    <p>Du findest uns auf diesem Portal. Dort kannst du deine ehrliche Meinung schreiben, egal, wie sie ausfällt.</p>
+    <div class="aktionen">
+      <a class="btn" href="#bewertungsportal" data-cfg-href="bewertungsLink">Zum Bewertungsportal</a>
+      <a class="btn btn-zweit" href="02-dank.html">Zurück</a>
+    </div>
+    <p class="klein">Der Link öffnet ein externes Portal. Dort gelten dessen Datenschutzhinweise.</p>
+  </section>
+
+  <p class="klein">Diese Einladung erhalten alle Teilnehmenden gleich. Eine Bewertung ist nicht Bedingung für irgendetwas.</p>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

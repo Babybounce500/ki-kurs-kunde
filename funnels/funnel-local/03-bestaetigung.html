@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 3 von 3: Bestätigung (Danke-Seite).
+  Zweck: Eingang bestätigen, Vorbereitung und Anfahrt. Vorname kommt aus der URL (?vorname=...).
+  Weiter: Keine (Endseite). Die Bestätigungs-Mail laut MAILS.md.
+  Anpassen: Hinweis zur Bestätigung (Telefon oder Mail), Anfahrtstext.
+  noindex: Danke-Seiten nicht suchbar machen. Entfernen erst beim Livegang, wenn gewünscht.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Danke: Terminanfrage eingegangen</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <div class="haken-gross" aria-hidden="true">✓</div>
+  <h1>Danke, <span data-vorname data-fallback="du">du</span>!</h1>
+  <p class="lead">Deine Terminanfrage ist bei uns eingegangen. Wir bestätigen den Termin persönlich, meist innerhalb von [Anzahl] Werktagen.</p>
+
+  <section class="karte" aria-labelledby="naechste">
+    <h2 id="naechste">Was jetzt passiert</h2>
+    <ol class="liste">
+      <li>Du bekommst eine Bestätigung per Telefon oder E-Mail, je nachdem, was du angegeben hast.</li>
+      <li>Falls der Wunschtermin nicht frei ist, schlagen wir dir einen passenden vor.</li>
+      <li>Am Termin brauchst du nichts vorzubereiten. Wenn du magst, notiere dir deine Fragen.</li>
+    </ol>
+  </section>
+
+  <section class="karte" aria-labelledby="anfahrt">
+    <h2 id="anfahrt">Anfahrt und Kontakt</h2>
+    <dl class="info-zeilen">
+      <div><dt>Adresse</dt><dd data-cfg="adresse">[Straße Hausnummer, PLZ Ort]</dd></div>
+      <div><dt>Telefon</dt><dd data-cfg="telefon">[Telefonnummer]</dd></div>
+    </dl>
+    <p class="klein">Anfahrt mit [Hinweis zu Parkplätzen oder ÖPNV, Platzhalter].</p>
+  </section>
+
+  <div class="aktionen">
+    <a class="btn btn-zweit" href="01-landing.html">Zurück zur Startseite</a>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#gutschein">Gutschein-Bedingungen</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Betrieb]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

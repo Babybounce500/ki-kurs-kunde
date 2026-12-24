@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 3 von 6: Tag 1 (Tagesseite).
+  Zweck: Lektion lesen, Werkzeug einrichten, Aufgabe abhaken (Fortschritt nur im Browser, ohne Personendaten).
+  Weiter: 04-tag2.html.
+  Anpassen: Überschrift, Lektion, Aufgabe; Bild-Platzhalter durch ein eigenes Bild oder Video ersetzen (ohne Fremdbilder).
+  noindex: Tagesseiten nicht suchbar machen. Entfernen, wenn die Seiten öffentlich sein sollen.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tag 1: Werkzeug einrichten</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <section class="hero">
+    <span class="chip">Tag 1 von 3</span>
+    <h1>Werkzeug einrichten und erste Frage stellen</h1>
+    <p class="lead">Heute geht es nur darum, ein Werkzeug startklar zu machen. Mehr nicht.</p>
+  </section>
+
+  <section class="karte" aria-labelledby="lektion">
+    <h2 id="lektion">Lektion (ca. 3 Minuten)</h2>
+    <p>Ein KI-Werkzeug ist wie ein sehr schneller Assistent: Es versteht Ausgangssituationen gut, braucht aber klare Anweisungen. Je genauer du beschreibst, wofür du Hilfe brauchst, desto brauchbarer ist die Antwort.</p>
+    <p>Heute richtest du ein Konto ein, wenn du noch keins hast, und stellst eine Frage aus deinem Alltag.</p>
+    <div class="platz" role="img" aria-label="Platzhalter für ein Lehrbild oder Kurzvideo">[Platzhalter: Lehrbild oder Kurzvideo ohne Fremdbild einfügen]</div>
+  </section>
+
+  <section class="karte" aria-labelledby="aufgaben">
+    <h2 id="aufgaben">Deine Aufgabe (ca. 10 Minuten)</h2>
+    <div class="aufgabe">
+      <input id="aufgabe-tag1" type="checkbox" data-aufgabe="tag1">
+      <label for="aufgabe-tag1">Ich habe ein KI-Werkzeug geöffnet und eine Frage gestellt, die mit meiner Arbeit zu tun hat.</label>
+    </div>
+    <p class="klein">Tipp: Schreibe die Frage so, als würdest du sie einer Kollegin stellen. Mit Kontext, Ziel und gewünschtem Format.</p>
+    <p class="zaehler" data-zaehler>0 von 3 Aufgaben erledigt</p>
+  </section>
+
+  <div class="aktionen">
+    <a class="btn" href="04-tag2.html">Weiter zu Tag 2</a>
+    <a class="btn btn-zweit" href="02-willkommen.html">Zurück zur Übersicht</a>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!--
+  FUNNEL WEBINAR | Schritt 4 von 5 | 04-live.html
+  Zweck: Live-Raum mit Video-Platzhalter. Hier kommt die Einbettung deines Videodienstes hin.
+  Weiter zu: 05-angebot.html (Angebot nach dem Webinar).
+  Anpassen: Video-Einbettung an der Stelle HIER einsetzen. Replay-Link eintragen. Keine Frist erfinden.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Live-Webinar | Webinar-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-anmeldung.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 4 von 5</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Jetzt live</p>
+    <h1 data-cfg="webinarTitel">KI im Alltag: 3 Abläufe, die du heute ersetzen kannst</h1>
+
+    <!-- HIER die Einbettung deines Videodienstes einfügen (iframe oder Code aus deinem Anbieter). Bis dahin zeigt der Platzhalter nur Text. -->
+    <div class="video" role="img" aria-label="Videoplatzhalter. Hier läuft später das Webinar.">
+      <div>
+        <div class="play" aria-hidden="true">&#9654;</div>
+        <span>[Videoeinbettung hier einfügen]</span>
+      </div>
+    </div>
+
+    <h2>Drei Fragen, die wir klären</h2>
+    <ul class="liste">
+      <li>Welcher Ablauf in deinem Alltag ist der richtige Startpunkt?</li>
+      <li>Wie formulierst du einen Auftrag, der beim ersten Versuch passt?</li>
+      <li>Woran erkennst du, dass ein Ergebnis gut genug ist?</li>
+    </ul>
+
+    <p class="hinweis">Verpasst? Das Replay bekommst du per Mail: [Replay-Link hier eintragen].</p>
+
+    <div class="knopfzeile">
+      <a class="btn" href="05-angebot.html" data-weiter>Weiter zum Angebot</a>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

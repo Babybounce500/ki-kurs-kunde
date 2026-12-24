@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 1 von 3: Landing mit lokalem Angebot und Gutschein.
+  Zweck: Besuch auf einen Termin lenken. Gutschein mit vollständigen Bedingungen.
+  Weiter: 02-termin.html (Vorname und UTM-Parameter in der URL, nichts wird gespeichert).
+  Anpassen: Ortsbezug, Leistung, Gutscheintext in config.js; Kundenstimmen nur mit Einwilligung.
+  Branchenregeln: Bei Praxen und Gesundheitsberufen gelten strenge Werberegeln (z. B. Heilmittelwerbegesetz). Hinweisbox unten prüfen.
+  DEMO/VORLAGE: Keine echten Daten, keine echten Adressen.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erstberatung vor Ort: Termin buchen</title>
+<meta name="description" content="Ein kostenloses 30-Minuten-Gespräch vor Ort. Mit Gutschein für die erste Behandlung.">
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <span class="ort" data-cfg="adresse">[Straße Hausnummer, PLZ Ort]</span>
+  <h1><span data-cfg="produktname">Erstberatung vor Ort</span></h1>
+  <p class="lead" data-cfg="versprechen">Ein kostenloses 30-Minuten-Gespräch in unserem Studio. Du erfährst, welche Leistung zu dir passt, und gehst ohne Verpflichtung.</p>
+
+  <section class="ticket" aria-labelledby="gutschein">
+    <p class="ort" style="margin-bottom:.25rem;">Gutschein</p>
+    <p class="wert" id="gutschein" data-cfg="gutscheinText">10 € Rabatt auf die erste Behandlung</p>
+    <p class="bedingungen" data-cfg="gutscheinBedingungen">Gültig bis zum Datum unten, einmal pro Person, nur gegen Vorlage des Gutscheins, nicht mit anderen Aktionen kombinierbar, keine Barauszahlung.</p>
+    <p class="bedingungen">Gültig bis: <span data-cfg="gutscheinGueltigBis">[Datum JJJJ-MM-TT]</span></p>
+  </section>
+
+  <section class="karte" aria-labelledby="ablauf">
+    <h2 id="ablauf">So läuft der Besuch ab</h2>
+    <ol class="liste">
+      <li>Du wählst einen Wunschtermin im Formular.</li>
+      <li>Wir bestätigen dir den Termin per E-Mail oder Telefon.</li>
+      <li>Im Gespräch klären wir, was dir wichtig ist. Entscheiden musst du nichts.</li>
+    </ol>
+  </section>
+
+  <section class="karte" aria-labelledby="infos">
+    <h2 id="infos">Kontakt und Öffnungszeiten</h2>
+    <dl class="info-zeilen">
+      <div><dt>Adresse</dt><dd data-cfg="adresse">[Straße Hausnummer, PLZ Ort]</dd></div>
+      <div><dt>Telefon</dt><dd data-cfg="telefon">[Telefonnummer]</dd></div>
+      <div><dt>Öffnungszeiten</dt><dd data-cfg="oeffnungszeiten">[Mo bis Fr 9 bis 18 Uhr]</dd></div>
+    </dl>
+  </section>
+
+  <aside class="hinweis" aria-labelledby="recht-hinweis">
+    <!-- Branchenregeln: Bei Praxen und Heilberufen keine Heilversprechen, keine Vorher-Nachher-Aussagen ohne Prüfung. Hinweis vor Livegang mit Fachperson klären. -->
+    <p id="recht-hinweis"><strong>Hinweis:</strong> Platzhalter für branchenspezifische Pflichtangaben (z. B. Berufsbezeichnung, Kammer, Heilmittelwerbung). Vor dem Livegang prüfen lassen.</p>
+  </aside>
+
+  <div class="aktionen">
+    <a class="btn" href="02-termin.html">Wunschtermin wählen</a>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#gutschein">Gutschein-Bedingungen</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Betrieb]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 1 von 3: Umfrage (4 Fragen, davon eine Skala 0 bis 10).
+  Zweck: Rückmeldung einsammeln. Anonym, keine Namensabfrage.
+  Weiter: 02-dank.html (keine Antworten in der URL, nichts wird gespeichert).
+  Anpassen: Fragen und Antwortoptionen. Bitte Fragen nicht suggestiv formulieren.
+  Formular: sendet noch NICHTS (Demo). Echten Dienst eintragen: siehe README, Abschnitt "Formular".
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kundenumfrage: Dein Feedback</title>
+<meta name="description" content="Vier kurze Fragen, etwa eine Minute. Deine Antworten helfen uns, besser zu werden.">
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <p class="kicker">Umfrage · etwa 1 Minute</p>
+  <h1 data-cfg="produktname">Kundenumfrage: Dein Feedback</h1>
+  <p class="lead" data-cfg="versprechen">Vier kurze Fragen, etwa eine Minute. Deine Antworten helfen uns, besser zu werden.</p>
+
+  <section class="karte" aria-label="Umfrage">
+    <p class="demo"><strong>Demo:</strong> Dieses Formular sendet noch nichts. Es leitet nur zur Dankseite weiter. Antworten sind anonym.</p>
+    <form data-form data-next="02-dank.html" novalidate>
+      <!-- HIER Formular-Dienst/Endpunkt eintragen: action="..." method="post" (siehe README, Abschnitt "Formular") -->
+
+      <!-- Frage 1: Skala 0 bis 10 (Weiterempfehlung). Pflicht. -->
+      <fieldset class="frage" aria-describedby="nps-hilfe nps-fehler">
+        <legend><span class="frage-nummer">Frage 1 von 4</span><br>Wie wahrscheinlich ist es, dass du uns weiterempfiehlst?</legend>
+        <p class="hilfe" id="nps-hilfe">0 bedeutet: gar nicht wahrscheinlich. 10 bedeutet: sehr wahrscheinlich.</p>
+        <div class="skala" role="radiogroup">
+          <label><input type="radio" name="nps" value="0" required data-msg="Bitte wähle eine Zahl von 0 bis 10."><span>0</span></label>
+          <label><input type="radio" name="nps" value="1"><span>1</span></label>
+          <label><input type="radio" name="nps" value="2"><span>2</span></label>
+          <label><input type="radio" name="nps" value="3"><span>3</span></label>
+          <label><input type="radio" name="nps" value="4"><span>4</span></label>
+          <label><input type="radio" name="nps" value="5"><span>5</span></label>
+          <label><input type="radio" name="nps" value="6"><span>6</span></label>
+          <label><input type="radio" name="nps" value="7"><span>7</span></label>
+          <label><input type="radio" name="nps" value="8"><span>8</span></label>
+          <label><input type="radio" name="nps" value="9"><span>9</span></label>
+          <label><input type="radio" name="nps" value="10"><span>10</span></label>
+        </div>
+        <div class="skala-enden" aria-hidden="true"><span>gar nicht</span><span>sehr wahrscheinlich</span></div>
+        <p class="fehler" id="nps-fehler" aria-live="polite"></p>
+      </fieldset>
+
+      <!-- Frage 2: Gesamtzufriedenheit. Pflicht. -->
+      <fieldset class="frage" aria-describedby="zufriedenheit-fehler">
+        <legend><span class="frage-nummer">Frage 2 von 4</span><br>Wie zufrieden bist du insgesamt?</legend>
+        <div class="optionen">
+          <label class="option"><input type="radio" name="zufriedenheit" value="sehr" required data-msg="Bitte wähle eine Antwort."><span>Sehr zufrieden</span></label>
+          <label class="option"><input type="radio" name="zufriedenheit" value="eher"><span>Eher zufrieden</span></label>
+          <label class="option"><input type="radio" name="zufriedenheit" value="neutral"><span>Teils, teils</span></label>
+          <label class="option"><input type="radio" name="zufriedenheit" value="eher-nicht"><span>Eher unzufrieden</span></label>
+          <label class="option"><input type="radio" name="zufriedenheit" value="gar-nicht"><span>Sehr unzufrieden</span></label>
+        </div>
+        <p class="fehler" id="zufriedenheit-fehler" aria-live="polite"></p>
+      </fieldset>
+
+      <!-- Frage 3: Was gefällt dir? Freiwillig. -->
+      <div class="frage">
+        <label class="lbl" for="gefaellt"><span class="frage-nummer">Frage 3 von 4</span><br>Was gefällt dir besonders? <span class="klein">(optional)</span></label>
+        <textarea id="gefaellt" name="gefaellt" aria-describedby="gefaellt-fehler"></textarea>
+        <p class="fehler" id="gefaellt-fehler" aria-live="polite"></p>
+      </div>
+
+      <!-- Frage 4: Was können wir verbessern? Freiwillig. -->
+      <div class="frage">
+        <label class="lbl" for="verbessern"><span class="frage-nummer">Frage 4 von 4</span><br>Was können wir besser machen? <span class="klein">(optional)</span></label>
+        <textarea id="verbessern" name="verbessern" aria-describedby="verbessern-fehler"></textarea>
+        <p class="fehler" id="verbessern-fehler" aria-live="polite"></p>
+      </div>
+
+      <button class="btn" type="submit">Antworten absenden</button>
+      <p class="status" data-status aria-live="polite"></p>
+    </form>
+  </section>
+
+  <p class="klein">Keine Namensangabe nötig. Die Antworten werden ausgewertet, nicht einzelnen Personen zugeordnet. Datenschutz: <a href="rechtliches.html#datenschutz">siehe Hinweise</a>.</p>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

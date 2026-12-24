@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  03-launch.html – Launch-Funnel, Schritt 3 von 5: Launch-Seite mit Startdatum und Angebot.
+  Zweck: Inhalte zeigen, Starttermin nennen, EINE Hauptaktion: zur Bestellseite.
+  Countdown und Frühbucher-Frist erscheinen NUR, wenn in config.js ein echtes Datum steht
+  (startDatum, fristEnde). Ohne Datum: kein Countdown, keine Frist. Kein erfundenes Datum.
+  Weiter: 04-bestellung.html.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launch: [Produktname] startet</title>
+  <meta name="description" content="Alle Details zum Start, zum Inhalt und zum Preis.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="3" data-steps="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf-innen">
+      <div class="logo">KI-Kurs</div>
+      <p class="schritt">Schritt <span data-schritt>3</span> von <span data-schritte>5</span></p>
+      <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3">
+        <span data-fortschritt></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">Launch</p>
+      <h1 data-cfg="produktname">[Produktname]</h1>
+      <p class="lead" data-cfg="versprechen">[Ein Satz: Was bekommt die Person, in welcher Zeit?]</p>
+
+      <p class="countdown" id="countdown" aria-live="polite" hidden></p>
+      <p class="frist" id="frist" hidden>Frühbucher-Preis gilt bis <span data-frist></span>.</p>
+
+      <p class="lead">Start: <strong data-start>[Startdatum in config.js eintragen]</strong></p>
+
+      <h2 data-cfg="angebotsTitel">[Angebotstitel]</h2>
+      <p data-cfg="angebotsText">[Angebotstext: Was ist drin, für wen ist es, was ist das Ergebnis?]</p>
+
+      <ul class="haken" data-cfg-liste="vorteile">
+        <li>[Stichpunkt 1]</li>
+        <li>[Stichpunkt 2]</li>
+        <li>[Stichpunkt 3]</li>
+      </ul>
+
+      <p><a class="btn btn-block" href="04-bestellung.html" data-next="04-bestellung.html">Zur Bestellseite</a></p>
+      <p class="klein">Preis und Zahlungsart stehen auf der nächsten Seite.</p>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

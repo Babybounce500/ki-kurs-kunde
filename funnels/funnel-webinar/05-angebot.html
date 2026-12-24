@@ -1,0 +1,74 @@
+<!--
+  FUNNEL WEBINAR | Schritt 5 von 5 | 05-angebot.html
+  Zweck: Angebot nach dem Webinar. Bestellung über den Zahlungslink aus config.js (zahlungsLink).
+  noindex: Angebots- und Bestellseite, nicht öffentlich suchbar. Entfernen, wenn gewollt.
+  Anpassen: Angebotsinhalt im HTML, Preis und Frist in config.js. Countdown nur mit echtem fristEnde.
+  Keine erfundene Knappheit. Preis inkl. MwSt. angeben. Widerrufsbelehrung in rechtliches.html.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Angebot | Webinar-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-anmeldung.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 5 von 5</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Das Angebot</p>
+    <h1>Der nächste Schritt: [Name deines Angebots]</h1>
+    <p class="lead">Du hast die Stunde gesehen. Wenn du das Gelernte mit einer Anleitung und Begleitung umsetzen willst, ist hier der Weg.</p>
+
+    <div class="ticket">
+      <p class="preis"><span data-cfg="preisText">XX €</span> <small>inkl. MwSt.</small></p>
+      <p class="countdown" data-countdown data-countdown-key="fristEnde" data-abgelaufen="Dieses Angebot ist nicht mehr verfügbar."></p>
+      <h2>Das bekommst du</h2>
+      <ul class="liste">
+        <li>[Inhalt 1, z. B. Schritt-für-Schritt-Anleitung]</li>
+        <li>[Inhalt 2, z. B. Vorlagen zum Kopieren]</li>
+        <li>[Inhalt 3, z. B. Fragen per Mail oder Gruppe]</li>
+      </ul>
+      <p class="hinweis">Beispielinhalte. Nur beschreiben, was du wirklich lieferst.</p>
+
+      <div class="knopfzeile">
+        <!-- Zahlungslink kommt aus config.js (zahlungsLink). Ohne https-Link zeigt der Button einen Hinweis. -->
+        <a class="btn" href="#zahlung" data-zahlung="zahlungsLink">Zahlungspflichtig bestellen</a>
+      </div>
+      <p class="hinweis" data-zahlung-hinweis hidden>Noch kein Zahlungslink eingetragen. Trage ihn in config.js (zahlungsLink) ein.</p>
+    </div>
+
+    <h2>Fragen vorab</h2>
+    <div class="karte">
+      <p><strong>Wann bekomme ich Zugang?</strong><br>[Hier deine echte Angabe, z. B. direkt nach der Zahlung per Mail]</p>
+      <p><strong>Kann ich widerrufen?</strong><br>Bei digitalen Inhalten gelten besondere Regeln. Details in den Widerrufs-Hinweisen von <a href="rechtliches.html#widerruf">rechtliches.html</a>.</p>
+    </div>
+
+    <p class="hinweis">Preis inkl. MwSt. Zahlungsart und Abrechnung über deinen Zahlungsdienst. [Platzhalter, bitte ergänzen]</p>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!--
+  FUNNEL WEBINAR | Schritt 1 von 5 | 01-anmeldung.html
+  Zweck: Anmeldung zum Live-Webinar mit Termin, 3 Lerninhalten und Einwilligung (nicht vorangekreuzt).
+  Weiter zu: 02-danke.html (Formular sendet nichts, nur Weiterleitung).
+  Anpassen: Titel, Termin, Versprechen in config.js. Lerninhalte im HTML.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webinar-Anmeldung | Webinar-Vorlage</title>
+  <meta name="description" content="Kostenloses Live-Webinar anmelden. Vorlage für einen Webinar-Funnel.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-anmeldung.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 1 von 5</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Kostenloses Live-Webinar</p>
+    <h1 data-cfg="webinarTitel">KI im Alltag: 3 Abläufe, die du heute ersetzen kannst</h1>
+    <p class="lead" data-cfg="versprechen">Eine Stunde, drei konkrete Abläufe und eine Liste, mit der du sofort loslegst.</p>
+
+    <div class="ticket">
+      <p class="termin">
+        <span>
+          <span class="label">Wann</span>
+          <strong data-cfg="terminAnzeige">[Wochentag, Datum, Uhrzeit eintragen]</strong>
+        </span>
+        <span>
+          <span class="label">Wo</span>
+          <strong>Online, live</strong>
+        </span>
+      </p>
+    </div>
+
+    <h2>Das lernst du</h2>
+    <ul class="liste">
+      <li>Einen Ablauf finden, der jede Woche Zeit spart</li>
+      <li>Einen Arbeitsauftrag schreiben, den die KI wirklich versteht</li>
+      <li>Ergebnisse prüfen, bevor du sie benutzt</li>
+    </ul>
+
+    <h2>Jetzt anmelden</h2>
+    <form data-next="02-danke.html" novalidate aria-describedby="demo-hinweis">
+      <!-- HIER Formular-Dienst/Endpunkt eintragen (siehe README, Abschnitt Formular). Bis dahin sendet das Formular nichts. -->
+      <div class="feld">
+        <label for="vorname">Vorname</label>
+        <input type="text" id="vorname" name="vorname" autocomplete="given-name" maxlength="40">
+        <p class="feld-fehler" id="vorname-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label for="email">E-Mail-Adresse</label>
+        <input type="email" id="email" name="email" autocomplete="email" required data-fehler="Bitte trage deine E-Mail-Adresse ein." aria-describedby="email-fehler">
+        <p class="feld-fehler" id="email-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label class="check" for="einwilligung">
+          <input type="checkbox" id="einwilligung" name="einwilligung" required data-fehler="Bitte stimme zu, damit wir dir den Zugang schicken dürfen.">
+          <span>Ich möchte den Zugangslink per E-Mail erhalten und stimme der Verarbeitung meiner Daten laut <a href="rechtliches.html#datenschutz">Datenschutz</a> zu. <small>Danach kommt eine Bestätigungs-Mail (Double-Opt-in).</small></span>
+        </label>
+        <p class="feld-fehler" id="einwilligung-fehler" aria-live="polite"></p>
+      </div>
+      <p class="demo" id="demo-hinweis">Demo-Vorlage: Dieses Formular sendet noch nichts. Nach dem Absenden geht es nur zur nächsten Seite.</p>
+      <div class="knopfzeile">
+        <button class="btn" type="submit">Platz sichern</button>
+      </div>
+    </form>
+
+    <p class="hinweis">Beispieltext, bitte an dein Thema anpassen. Abmelden ist jederzeit möglich.</p>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

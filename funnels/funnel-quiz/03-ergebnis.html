@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  03-ergebnis.html – Quiz-Funnel, Schritt 3 von 4: Ergebnis, Angebot, E-Mail-Formular.
+  Zweck: Den Ergebnistyp zeigen (Text kommt aus config.js, Block ergebnisse, Schlüssel per ?typ=),
+  danach EINE Hauptaktion: ausführliche Auswertung per E-Mail. Das Angebot ist die zweite, leisere Option.
+  Formular: sendet in der Vorlage NICHTS (Demo). Echtbetrieb: README, Abschnitt "Formular einrichten".
+  Weiter: 04-danke.html.
+  Anpassen: nur config.js (ergebnisse, angebotLink).
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dein Ergebnis im Quiz</title>
+  <meta name="description" content="Dein Ergebnis mit einem passenden nächsten Schritt.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="3" data-steps="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="logo">KI-Kurs</div>
+    <p class="schritt">Schritt <span data-schritt>3</span> von <span data-schritte>4</span></p>
+    <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="3">
+      <span data-fortschritt></span>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte" id="ergebnis">
+      <p class="kicker">Dein Ergebnis</p>
+      <h1 data-e="titel">[Ergebnis-Titel]</h1>
+      <p class="lead" data-e="text">[Ergebnistext aus config.js]</p>
+
+      <div class="angebot">
+        <h2>Passend für dich</h2>
+        <p><strong data-e="angebotName">[Dein Angebot]</strong></p>
+        <p data-e="angebotText">[Angebotstext aus config.js]</p>
+        <p><a class="btn btn-leise" href="#" data-angebot-link>Zum Angebot</a></p>
+      </div>
+    </article>
+
+    <section class="karte bericht" aria-labelledby="bericht-titel">
+      <h2 id="bericht-titel">Ausführliche Auswertung per E-Mail</h2>
+      <p>Du bekommst eine ausführlichere Auswertung mit drei konkreten nächsten Schritten. Wir schreiben nur, wenn du das möchtest.</p>
+
+      <form data-next="04-danke.html" novalidate>
+        <!-- HIER Formular-Dienst/Endpunkt eintragen (siehe README, "Formular einrichten") -->
+        <p class="hinweis-demo"><strong>Demo:</strong> Dieses Formular sendet nichts. Nach dem Klick kommst du nur zur nächsten Seite.</p>
+
+        <div class="feld">
+          <label for="vorname">Vorname <span class="klein">(optional)</span></label>
+          <input id="vorname" name="vorname" type="text" autocomplete="given-name">
+          <p class="fehler" id="fehler-vorname" aria-live="polite"></p>
+        </div>
+
+        <div class="feld">
+          <label for="email">E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" required autocomplete="email"
+                 data-fehler-leer="Bitte gib deine E-Mail-Adresse ein.">
+          <p class="fehler" id="fehler-email" aria-live="polite"></p>
+        </div>
+
+        <div class="einwilligung">
+          <input id="einwilligung" name="einwilligung" type="checkbox" required
+                 data-fehler-leer="Bitte stimme zu, damit wir dir die Auswertung schicken dürfen.">
+          <label for="einwilligung">Ich möchte die Auswertung per E-Mail erhalten. Hinweise zur Verarbeitung stehen in der <a href="rechtliches.html#datenschutz">Datenschutzerklärung</a>. Danach bekommst du eine Bestätigungs-E-Mail (Double-Opt-in).</label>
+          <p class="fehler" id="fehler-einwilligung" aria-live="polite"></p>
+        </div>
+
+        <button class="btn btn-block" type="submit">Auswertung anfordern</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

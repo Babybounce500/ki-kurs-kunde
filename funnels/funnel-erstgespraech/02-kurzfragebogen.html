@@ -1,0 +1,104 @@
+<!--
+  FUNNEL ERSTGESPRÄCH | Schritt 2 von 4 | 02-kurzfragebogen.html
+  Zweck: 4 Fragen mit Fortschrittsbalken. Ausschluss-Antwort bei Frage 4 (data-ausschluss) markiert "nicht passend".
+  Weiter zu: 03-termin.html?qualifiziert=ja oder ?qualifiziert=nein. NUR dieses Ergebnis wird übergeben, keine Antworten.
+  Anpassen: Fragen und Antworten im HTML. Richtwert Budget in config.js (mindestbudgetText).
+  Formular sendet nichts. Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kurzfragebogen | Erstgespräch-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 2 von 4</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Kurzfragebogen</p>
+    <h1>Vier kurze Fragen</h1>
+    <p class="lead">So sehen wir vorab, ob das Gespräch zu deinem Vorhaben passt. Dauer: ca. 2 Minuten.</p>
+
+    <div class="fragen-fortschritt" aria-live="polite">
+      <p data-fragen-text>0 von 4 Fragen beantwortet</p>
+      <div class="balken" data-fragen-balken><span></span></div>
+    </div>
+
+    <form data-next="03-termin.html" data-quali novalidate aria-describedby="demo-hinweis">
+      <!-- HIER Formular-Dienst/Endpunkt eintragen (siehe README). Antworten werden hier nicht gespeichert oder gesendet. -->
+
+      <fieldset>
+        <legend>1. Was ist dein Vorhaben?</legend>
+        <div class="optionen">
+          <label class="option"><input type="radio" name="vorhaben" value="angebot" required data-fehler="Bitte wähle eine Antwort."> Mein Angebot schärfen</label>
+          <label class="option"><input type="radio" name="vorhaben" value="kunden" required data-fehler="Bitte wähle eine Antwort."> Mehr passende Kunden gewinnen</label>
+          <label class="option"><input type="radio" name="vorhaben" value="prozesse" required data-fehler="Bitte wähle eine Antwort."> Abläufe automatisieren</label>
+          <label class="option"><input type="radio" name="vorhaben" value="anderes" required data-fehler="Bitte wähle eine Antwort."> Etwas anderes</label>
+        </div>
+        <p class="feld-fehler" id="vorhaben-fehler" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Wie viel Zeit pro Woche kannst du einplanen?</legend>
+        <div class="optionen">
+          <label class="option"><input type="radio" name="zeit" value="wenig" required data-fehler="Bitte wähle eine Antwort."> Weniger als 2 Stunden</label>
+          <label class="option"><input type="radio" name="zeit" value="mittel" required data-fehler="Bitte wähle eine Antwort."> 2 bis 5 Stunden</label>
+          <label class="option"><input type="radio" name="zeit" value="viel" required data-fehler="Bitte wähle eine Antwort."> Mehr als 5 Stunden</label>
+        </div>
+        <p class="feld-fehler" id="zeit-fehler" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. Wo stehst du gerade?</legend>
+        <div class="optionen">
+          <label class="option"><input type="radio" name="stand" value="idee" required data-fehler="Bitte wähle eine Antwort."> Ich habe eine Idee</label>
+          <label class="option"><input type="radio" name="stand" value="erste" required data-fehler="Bitte wähle eine Antwort."> Ich habe erste Kunden</label>
+          <label class="option"><input type="radio" name="stand" value="etabliert" required data-fehler="Bitte wähle eine Antwort."> Ich bin etabliert und will skalieren</label>
+        </div>
+        <p class="feld-fehler" id="stand-fehler" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Welches Budget ist für die Umsetzung vorgesehen?</legend>
+        <div class="optionen">
+          <!-- data-ausschluss: nur ein Hinweis, die Person wird höflich weitergeleitet. Keine Bewertung der Person. -->
+          <label class="option"><input type="radio" name="budget" value="unter" required data-ausschluss data-fehler="Bitte wähle eine Antwort."> <span>Unter <span data-cfg="mindestbudgetText">XX €</span></span></label>
+          <label class="option"><input type="radio" name="budget" value="passt" required data-fehler="Bitte wähle eine Antwort."> Im Rahmen, das passt</label>
+          <label class="option"><input type="radio" name="budget" value="offen" required data-fehler="Bitte wähle eine Antwort."> Noch offen, ich möchte es besprechen</label>
+        </div>
+        <p class="feld-fehler" id="budget-fehler" aria-live="polite"></p>
+      </fieldset>
+
+      <p class="demo" id="demo-hinweis">Demo-Vorlage: Dieses Formular sendet nichts. Es leitet nur zur nächsten Seite weiter, mit dem Ergebnis ja oder nein, ohne deine Antworten.</p>
+
+      <div class="knopfzeile">
+        <button class="btn" type="submit">Weiter zur Terminauswahl</button>
+      </div>
+    </form>
+
+    <p class="hinweis">Mit dem Absenden stimmst du nichts zu, was über die Datenschutzerklärung hinausgeht. <a href="rechtliches.html#datenschutz">Datenschutz</a></p>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

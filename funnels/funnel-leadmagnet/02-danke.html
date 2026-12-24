@@ -1,0 +1,64 @@
+<!--
+  FUNNEL LEAD-MAGNET | Schritt 2 von 3 | 02-danke.html
+  Zweck: Danke-Seite mit Download-Link und nächstem Schritt (Bestätigung).
+  Weiter zu: 03-bestaetigung.html (Link "Weiter" unten).
+  Anpassen: downloadLink in config.js. Option: Download erst nach Bestätigung freigeben (siehe README).
+  noindex: Danke-Seite, nicht öffentlich suchbar. Entfernen, wenn die Seite gefunden werden soll.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Danke | Gratis-Checkliste</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="3">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 2 von 3</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Danke</p>
+    <h1>Schön, dass du dabei bist.</h1>
+    <p class="lead">Hallo <span data-vorname="">du</span>, hier ist deine Checkliste. Speichere sie gleich ab.</p>
+
+    <div class="karte">
+      <h2>Dein Download</h2>
+      <p>Die Datei ist als PDF gepackt. Dauer: ca. 15 Minuten zum Durcharbeiten.</p>
+      <div class="knopfzeile">
+        <!-- Download-Link kommt aus config.js (downloadLink). Option: Link nur in der Bestätigungs-Mail, siehe README. -->
+        <a class="btn" href="#download-platzhalter" data-cfg-href="downloadLink">Checkliste herunterladen</a>
+      </div>
+    </div>
+
+    <h2>Nächster Schritt</h2>
+    <div class="karte">
+      <p>Wir haben dir eine Bestätigungs-Mail geschickt. Erst mit dem Klick auf den Link in dieser Mail ist deine Anmeldung gültig. Schau auch im Spam-Ordner nach.</p>
+      <div class="knopfzeile">
+        <a class="btn btn-ghost" href="03-bestaetigung.html" data-weiter>Wie geht die Bestätigung?</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

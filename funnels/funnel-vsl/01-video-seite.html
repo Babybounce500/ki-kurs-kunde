@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  01-video-seite.html – VSL-Funnel, Schritt 1 von 3: Video mit Angebotstext und Button.
+  Zweck: Ein Video erklärt Problem, Lösung und Angebot. Darunter EIN Button zur Bestellseite.
+  Video-Platzhalter: Ersetze das Feld ".video-platz" durch
+    <video controls preload="metadata" src="video/angebot.mp4" aria-label="Video: ..."></video>
+  Lege die Datei in einen Ordner "video" neben dieser Seite. Untertitel und Textfassung unten beibehalten.
+  Hinweis: Keine Countdown-Zähler und keine künstliche Verknappung einbauen.
+  Weiter: 02-bestellung.html.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video: Deine Angebotsseite in einer Woche</title>
+  <meta name="description" content="Ein kurzes Video zeigt, wie du mit KI-Hilfe eine klare Angebotsseite schreibst.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="1" data-steps="3">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="logo">KI-Kurs</div>
+    <p class="schritt">Schritt <span data-schritt>1</span> von <span data-schritte>3</span></p>
+    <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
+      <span data-fortschritt></span>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article>
+      <p class="kicker">Video · ca. 12 Minuten</p>
+      <h1 data-cfg="angebotsTitel">[Deine Schlagzeile: Was passiert im Video?]</h1>
+      <p class="lead" data-cfg="versprechen">[Ein Satz: Was bekommt die Person, für wen, in welcher Zeit?]</p>
+
+      <!-- VIDEO-PLATZHALTER: durch das <video>-Element ersetzen (siehe Kopfkommentar) -->
+      <div class="video-platz" role="img" aria-label="Platzhalter für das Erklärvideo">
+        <span class="play" aria-hidden="true"></span>
+        <p><strong>[Erklärvideo hier einbinden]</strong><br>Ein kurzes Video mit deinem Problem, deiner Lösung und deinem Angebot.</p>
+      </div>
+
+      <section class="karte" aria-labelledby="ueber-titel">
+        <h2 id="ueber-titel">Was dich erwartet</h2>
+        <p data-cfg="angebotsText">[Angebotstext: Was ist drin, für wen ist es, was ist das Ergebnis?]</p>
+        <p class="klein" data-cfg="produktname">[Dein Produkt]</p>
+      </section>
+
+      <p>
+        <a class="btn btn-block" href="02-bestellung.html" data-next="02-bestellung.html">Zur Bestellseite</a>
+      </p>
+
+      <details class="karte">
+        <summary><strong>Textfassung des Videos</strong></summary>
+        <p class="klein">[Hier das Transkript des Videos einfügen. Das hilft Menschen, die nicht hören oder das Video lieber lesen.]</p>
+      </details>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

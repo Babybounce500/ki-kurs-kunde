@@ -1,0 +1,79 @@
+<!--
+  FUNNEL ERSTGESPRÄCH | Schritt 3 von 4 | 03-termin.html
+  Zweck: Terminbuchung. Hier kommt die Einbettung deines Buchungsdienstes hin.
+  Verhalten: Mit ?qualifiziert=ja zeigt die Seite den Termin, mit ?qualifiziert=nein einen kostenlosen Leitfaden.
+  Weiter zu: 04-bestaetigung.html (nur Demo-Button; bei echter Einbettung entfällt er).
+  Anpassen: Einbettung an der Stelle HIER. Leitfaden-Link in config.js (leitfadenLink).
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termin wählen | Erstgespräch-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 3 von 4</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <h1>Dein nächster Schritt</h1>
+
+    <!-- Ja-Zweig: Termin buchen -->
+    <div data-zeige-wenn="qualifiziert=ja">
+      <p class="eyebrow">Passt zu deinen Antworten</p>
+      <h2>Wähle deinen Termin</h2>
+      <p class="lead">Das Gespräch dauert <span data-cfg="dauerText">30 Minuten</span>. Du bekommst direkt eine Bestätigung.</p>
+
+      <!-- HIER die Einbettung deines Terminbuchungs-Dienstes einfügen (Code aus deinem Anbieter). Bis dahin nur die Demo-Schaltfläche unten. -->
+      <div class="platz">
+        [Terminbuchung hier einbetten]
+      </div>
+
+      <div class="knopfzeile">
+        <a class="btn" href="04-bestaetigung.html" data-weiter>Demo: Termin buchen</a>
+      </div>
+    </div>
+
+    <!-- Nein-Zweig: höflich umleiten -->
+    <div data-zeige-wenn="qualifiziert=nein">
+      <p class="eyebrow">Danke für deine Antworten</p>
+      <h2>Ein Einzelgespräch passt gerade wohl nicht</h2>
+      <p class="lead">Nach deinen Antworten ist ein Einzelgespräch vermutlich nicht der richtige Schritt. Das ist keine Bewertung von dir.</p>
+      <div class="karte">
+        <h2>Was dir jetzt helfen kann</h2>
+        <p>Ein kostenloser Leitfaden zum Einstieg. Ohne Verpflichtung.</p>
+        <div class="knopfzeile">
+          <a class="btn btn-ghost" href="#leitfaden-platzhalter" data-cfg-href="leitfadenLink">Zum Leitfaden</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ohne Parameter (direkter Aufruf): allgemeiner Hinweis -->
+    <div data-zeige-ohne="qualifiziert">
+      <p class="hinweis">Diese Seite ist Teil des Fragebogens. Wenn du direkt hier gelandet bist, starte beim <a href="02-kurzfragebogen.html">Kurzfragebogen</a>.</p>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

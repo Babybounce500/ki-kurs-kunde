@@ -1,0 +1,74 @@
+<!--
+  FUNNEL LEAD-MAGNET | Schritt 3 von 3 | 03-bestaetigung.html
+  Zweck: Erklärt die Double-Opt-in-Bestätigung. Zeigt eine Beispiel-Mail (Text in MAILS.md).
+  Weiter zu: Startseite (01-landing.html) oder Angebot nach deinem Plan.
+  Anpassen: Mail-Vorschau an MAILS.md anlehnen. Keine Frist erfinden.
+  noindex: Bestätigungsseite, nicht öffentlich suchbar.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bestätigung | Gratis-Checkliste</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="3">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 3 von 3</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Letzter Schritt</p>
+    <h1>Bitte bestätige deine E-Mail-Adresse</h1>
+    <p class="lead">So stellen wir sicher, dass nur du dich angemeldet hast und niemand fremde Adressen einträgt.</p>
+
+    <ol class="schritte" style="margin: 1.5rem 0;">
+      <li><strong>Postfach öffnen.</strong> Suche nach der Mail mit dem Betreff aus MAILS.md (Nr. 1).</li>
+      <li><strong>Auf den Link klicken.</strong> Der Link ist nur kurze Zeit gültig, je nach Versanddienst.</li>
+      <li><strong>Checkliste erhalten.</strong> Die zweite Mail (Lieferung) enthält den Download.</li>
+    </ol>
+
+    <h2>So sieht die Mail aus</h2>
+    <div class="mail" role="img" aria-label="Beispiel einer Bestätigungs-Mail">
+      <div class="mail-kopf">
+        <strong>Betreff: Bitte bestätige deine Anmeldung</strong>
+        Von: [Dein Name] · An: [deine E-Mail]
+      </div>
+      <div class="mail-body">
+        <p>Hallo, bitte bestätige deine Anmeldung zur Checkliste mit einem Klick.</p>
+        <p><span class="platz" style="display:inline-block;margin:0;padding:.5rem 1rem;">[Bestätigungslink]</span></p>
+        <p class="hinweis">Falls du dich nicht angemeldet hast, ignoriere diese Mail.</p>
+      </div>
+    </div>
+
+    <div class="platz">
+      <p>Keine Mail angekommen? Schau im Spam-Ordner nach. Oder schreib uns an <a data-cfg-mail="kontaktMail" href="mailto:deine-adresse@beispiel.de">[deine-adresse@beispiel.de]</a>.</p>
+    </div>
+
+    <div class="knopfzeile">
+      <a class="btn btn-ghost" href="01-landing.html">Zurück zur Startseite</a>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

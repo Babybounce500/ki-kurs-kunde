@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  01-warteliste.html – Launch-Funnel, Schritt 1 von 5: Warteliste vor dem Start.
+  Zweck: Interessenten vor dem Start eintragen. Ein ehrlicher Vorteil der Warteliste (config.js: wartelistenVorteil).
+  Formular: sendet in der Vorlage NICHTS (Demo). Echtbetrieb: README, Abschnitt "Formular einrichten".
+  Einwilligung: nicht vorangekreuzt, Double-Opt-in-Hinweis, Verweis auf Datenschutz.
+  Weiter: 02-danke-warteliste.html.
+  Anpassen: config.js (produktname, wartelistenVorteil, startDatum) und die Texte unten.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Warteliste: Start von [Produktname]</title>
+  <meta name="description" content="Trage dich auf die Warteliste ein und erfahre als Erste/r vom Start.">
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="1" data-steps="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf-innen">
+      <div class="logo">KI-Kurs</div>
+      <p class="schritt">Schritt <span data-schritt>1</span> von <span data-schritte>5</span></p>
+      <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1">
+        <span data-fortschritt></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">Warteliste</p>
+      <h1 data-cfg="produktname">[Produktname]</h1>
+      <p class="lead" data-cfg="versprechen">[Ein Satz: Was bekommt die Person, in welcher Zeit?]</p>
+
+      <ul class="haken">
+        <li data-cfg="wartelistenVorteil">[Ehrlichen Vorteil der Warteliste nennen, oder diesen Punkt streichen]</li>
+        <li>Du erfährst als Erste/r den Starttermin.</li>
+        <li>Keine Verpflichtung: Du kannst dich jederzeit abmelden.</li>
+      </ul>
+
+      <h2>Auf die Warteliste</h2>
+
+      <form data-next="02-danke-warteliste.html" novalidate>
+        <!-- HIER Formular-Dienst/Endpunkt eintragen (siehe README, "Formular einrichten") -->
+        <p class="hinweis-demo"><strong>Demo:</strong> Dieses Formular sendet nichts. Nach dem Klick kommst du nur zur nächsten Seite.</p>
+
+        <div class="feld">
+          <label for="vorname">Vorname <span class="klein">(optional)</span></label>
+          <input id="vorname" name="vorname" type="text" autocomplete="given-name">
+          <p class="fehler" id="fehler-vorname" aria-live="polite"></p>
+        </div>
+
+        <div class="feld">
+          <label for="email">E-Mail-Adresse</label>
+          <input id="email" name="email" type="email" required autocomplete="email"
+                 data-fehler-leer="Bitte gib deine E-Mail-Adresse ein.">
+          <p class="fehler" id="fehler-email" aria-live="polite"></p>
+        </div>
+
+        <div class="einwilligung">
+          <input id="einwilligung" name="einwilligung" type="checkbox" required
+                 data-fehler-leer="Bitte stimme zu, damit wir dich informieren dürfen.">
+          <label for="einwilligung">Ich möchte vor dem Start per E-Mail informiert werden. Hinweise zur Verarbeitung stehen in der <a href="rechtliches.html#datenschutz">Datenschutzerklärung</a>. Danach bekommst du eine Bestätigungs-E-Mail (Double-Opt-in).</label>
+          <p class="fehler" id="fehler-einwilligung" aria-live="polite"></p>
+        </div>
+
+        <button class="btn btn-block" type="submit">Ich will auf die Warteliste</button>
+      </form>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

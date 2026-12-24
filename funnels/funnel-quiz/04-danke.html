@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<!--
+  04-danke.html – Quiz-Funnel, Schritt 4 von 4: Danke-Seite nach dem Eintragen.
+  Zweck: Bestätigung, was als Nächstes passiert (Double-Opt-in-Mail), und ein ruhiger Link zum Angebot.
+  noindex: Danke-Seiten sollen nicht in Suchmaschinen erscheinen. Nur entfernen, wenn du das bewusst willst.
+  Anpassen: nur config.js (kontaktMail, angebotLink) und die Texte unten.
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Danke für dein Quiz</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="4" data-steps="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="logo">KI-Kurs</div>
+    <p class="schritt">Schritt <span data-schritt>4</span> von <span data-schritte>4</span></p>
+    <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="4" aria-valuenow="4">
+      <span data-fortschritt></span>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">Fast geschafft</p>
+      <h1>Danke, du bist dabei.</h1>
+      <p class="lead">Bitte bestätige zuerst deine E-Mail-Adresse. Erst danach bekommst du deine Auswertung. Die Bestätigung kommt in den nächsten Minuten.</p>
+      <ul class="haken">
+        <li>Schau auch im Spam- oder Werbeordner nach.</li>
+        <li>Die Auswertung kommt nur, wenn du bestätigt hast.</li>
+      </ul>
+      <p><a class="btn btn-leise btn-block" href="#" data-angebot-link>Mehr zum Angebot ansehen</a></p>
+      <p class="klein">Probleme? Schreib an <span data-cfg="kontaktMail">[kontakt@deine-domain.de]</span>.</p>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

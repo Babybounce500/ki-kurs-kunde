@@ -1,0 +1,61 @@
+<!--
+  FUNNEL ERSTGESPRÄCH | Schritt 4 von 4 | 04-bestaetigung.html
+  Zweck: Bestätigung nach der Terminbuchung, mit Vorbereitungs-Checkliste (Text in MAILS.md, Mail 1 und 2).
+  noindex: Bestätigungsseite, nicht öffentlich suchbar.
+  Anpassen: Vorbereitungsfragen im HTML. Keine Versprechen über Ergebnisse.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Termin bestätigt | Erstgespräch-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="4">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-landing.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 4 von 4</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Bestätigt</p>
+    <h1>Dein Termin ist eingetragen</h1>
+    <p class="lead">Du bekommst eine Bestätigung per Mail. Dort steht auch der Link für das Gespräch.</p>
+
+    <section class="karte" aria-labelledby="vorbereitung">
+      <h2 id="vorbereitung">Bereite dich in 10 Minuten vor</h2>
+      <ol class="schritte">
+        <li data-nr="1">Schreib auf, was dich gerade am meisten bremst. Ein Satz reicht.</li>
+        <li data-nr="2">Notiere ein Ziel für die nächsten drei Monate, auch wenn es noch vage ist.</li>
+        <li data-nr="3">Überlege, was du bisher schon versucht hast und was nicht funktioniert hat.</li>
+      </ol>
+    </section>
+
+    <p class="hinweis">Nicht erreichbar oder Termin ändern? Schreib uns an <a data-cfg-mail="kontaktMail" href="mailto:deine-adresse@beispiel.de">[deine-adresse@beispiel.de]</a>.</p>
+
+    <div class="knopfzeile">
+      <a class="btn btn-ghost" href="01-landing.html">Zur Startseite</a>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 1 von 6: Anmeldung (Landingpage mit Formular).
+  Zweck: Vorname, E-Mail und Einwilligung einsammeln.
+  Weiter: 02-willkommen.html (nur Vorname und UTM-Parameter in der URL, nichts wird gespeichert).
+  Anpassen: Texte dieser Seite und Werte in config.js (Name, Versprechen, Farbe, Frist).
+  DEMO/VORLAGE: Das Formular sendet noch NICHTS. Echten Dienst eintragen: siehe README, Abschnitt "Formular".
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kostenlos anmelden: KI-Start in 3 Tagen</title>
+<meta name="description" content="Drei kurze Tage, je 15 Minuten: Probiere ein KI-Werkzeug für deinen Alltag aus.">
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <section class="hero">
+    <p class="kicker">3-Tage-Challenge · kostenlos</p>
+    <h1><span data-cfg="produktname">KI-Start in 3 Tagen</span>: starte heute mit einem kleinen Schritt</h1>
+    <p class="lead" data-cfg="versprechen">Drei Tage, je 15 Minuten: Du probierst ein KI-Werkzeug für deinen Alltag aus und nimmst am Ende einen konkreten nächsten Schritt mit.</p>
+  </section>
+
+  <section class="karte">
+    <h2>So läuft die Challenge</h2>
+    <ul class="haken">
+      <li><strong>Tag 1:</strong> Du richtest ein KI-Werkzeug ein und stellst deine erste Frage.</li>
+      <li><strong>Tag 2:</strong> Du löst eine echte Aufgabe aus deinem Arbeitsalltag.</li>
+      <li><strong>Tag 3:</strong> Du baust eine kleine Routine, die bleibt.</li>
+    </ul>
+  </section>
+
+  <section class="karte" aria-labelledby="anmelden">
+    <h2 id="anmelden">Jetzt anmelden</h2>
+    <p class="demo"><strong>Demo:</strong> Dieses Formular sendet noch nichts. Es leitet nur zur nächsten Seite weiter.</p>
+    <form data-form data-next="02-willkommen.html" novalidate>
+      <!-- HIER Formular-Dienst/Endpunkt eintragen: action="..." method="post" (siehe README, Abschnitt "Formular") -->
+      <div class="feld">
+        <label for="vorname">Vorname</label>
+        <input id="vorname" name="vorname" type="text" autocomplete="given-name" required data-msg="Bitte gib deinen Vornamen ein." aria-describedby="vorname-fehler">
+        <p class="fehler" id="vorname-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label for="email">E-Mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" required data-msg="Bitte gib deine E-Mail-Adresse ein." aria-describedby="email-fehler">
+        <p class="fehler" id="email-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld check">
+        <input id="einwilligung" name="einwilligung" type="checkbox" required data-msg="Bitte bestätige die Einwilligung, damit wir dir die Challenge schicken dürfen." aria-describedby="einwilligung-fehler">
+        <label for="einwilligung">Ich möchte die 3-Tage-Challenge per E-Mail erhalten und habe die <a href="rechtliches.html#datenschutz">Datenschutzerklärung</a> gelesen. Nach der Anmeldung bekommst du eine Bestätigungs-E-Mail (Double-Opt-in). Erst danach geht es los.</label>
+        <p class="fehler" id="einwilligung-fehler" aria-live="polite"></p>
+      </div>
+      <button class="btn" type="submit">Kostenlos anmelden</button>
+      <p class="status" data-status aria-live="polite"></p>
+    </form>
+  </section>
+
+  <p class="klein">Abmelden kannst du dich jederzeit über den Link in jeder E-Mail.</p>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

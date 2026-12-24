@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 2 von 6: Willkommen.
+  Zweck: Bestätigen, was passiert, und in Tag 1 leiten. Vorname kommt aus der URL (?vorname=...).
+  Weiter: 03-tag1.html. Keine Daten werden gespeichert.
+  Anpassen: Begrüßungstext und die drei Tages-Karten.
+  noindex: Bleibt drin, weil die Seite nur nach der Anmeldung erreicht werden soll. Entfernen, falls öffentlich gewünscht.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Willkommen zur Challenge</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <section class="hero">
+    <p class="kicker">Willkommen</p>
+    <h1>Hallo <span data-vorname data-fallback="du">du</span>, schön dass du dabei bist.</h1>
+    <p class="lead">Jeden Tag gibt es eine kleine Lektion und eine Aufgabe. Du brauchst pro Tag etwa 15 Minuten.</p>
+  </section>
+
+  <section class="karte">
+    <h2>Dein Fahrplan</h2>
+    <div class="tage">
+      <a class="tag" href="03-tag1.html"><strong>1</strong><span>Werkzeug einrichten</span></a>
+      <a class="tag" href="04-tag2.html"><strong>2</strong><span>Echte Aufgabe</span></a>
+      <a class="tag" href="05-tag3.html"><strong>3</strong><span>Routine bauen</span></a>
+    </div>
+    <p class="klein">Dein Fortschritt wird nur in diesem Browser gemerkt, ohne Name und E-Mail.</p>
+    <div class="aktionen">
+      <a class="btn" href="03-tag1.html">Mit Tag 1 starten</a>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

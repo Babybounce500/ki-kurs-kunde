@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 4 von 6: Tag 2 (Tagesseite).
+  Zweck: Eine echte Aufgabe aus dem Arbeitsalltag lösen.
+  Weiter: 05-tag3.html.
+  Anpassen: Lektion und Aufgabe; Bild-Platzhalter ersetzen.
+  noindex: Tagesseiten nicht suchbar machen. Entfernen, wenn die Seiten öffentlich sein sollen.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tag 2: Echte Aufgabe</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <section class="hero">
+    <span class="chip">Tag 2 von 3</span>
+    <h1>Eine echte Aufgabe aus deinem Alltag</h1>
+    <p class="lead">Heute nimmst du dir eine wiederkehrende Aufgabe vor, die dich sowieso Zeit kostet.</p>
+  </section>
+
+  <section class="karte" aria-labelledby="lektion">
+    <h2 id="lektion">Lektion (ca. 3 Minuten)</h2>
+    <p>Gute Kandidaten sind Aufgaben, die regelmäßig kommen und klar beschrieben werden können: Texte umformulieren, Notizen ordnen, eine Liste aus Stichpunkten machen.</p>
+    <p>Prüfe das Ergebnis immer selbst. Die KI liefert einen Entwurf, die Entscheidung bleibt bei dir.</p>
+    <div class="platz" role="img" aria-label="Platzhalter für ein Beispiel">[Platzhalter: Beispiel aus einem Berufsalltag]</div>
+  </section>
+
+  <section class="karte" aria-labelledby="aufgaben">
+    <h2 id="aufgaben">Deine Aufgabe (ca. 10 Minuten)</h2>
+    <div class="aufgabe">
+      <input id="aufgabe-tag2" type="checkbox" data-aufgabe="tag2">
+      <label for="aufgabe-tag2">Ich habe eine wiederkehrende Aufgabe mit dem Werkzeug gelöst und das Ergebnis geprüft.</label>
+    </div>
+    <p class="zaehler" data-zaehler>0 von 3 Aufgaben erledigt</p>
+  </section>
+
+  <div class="aktionen">
+    <a class="btn" href="05-tag3.html">Weiter zu Tag 3</a>
+    <a class="btn btn-zweit" href="03-tag1.html">Zurück zu Tag 1</a>
+  </div>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#widerruf">Widerruf</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Name oder Firmenname]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

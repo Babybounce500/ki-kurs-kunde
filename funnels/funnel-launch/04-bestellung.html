@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!--
+  04-bestellung.html – Launch-Funnel, Schritt 4 von 5: Bestellseite mit Preisblock und Pflichthinweisen.
+  Zweck: Preis (inkl. MwSt.), Zahlungsart, Pflichtangaben und der Button "Zahlungspflichtig bestellen".
+  Zahlungslink nur in config.js (zahlungslink). Solange [Platzhalter] steht, zeigt der Button einen Hinweis.
+  Keinen Zahlungsanbieter hier nennen.
+  noindex: Bestellseiten nicht in Suchmaschinen. Nur entfernen, wenn du das bewusst willst.
+  Weiter: 05-danke.html (nach der Zahlung leitet der Zahlungsdienst dorthin weiter).
+-->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Bestellung: [Produktname]</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+</head>
+<body data-step="4" data-steps="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <div class="kopf-innen">
+      <div class="logo">KI-Kurs</div>
+      <p class="schritt">Schritt <span data-schritt>4</span> von <span data-schritte>5</span></p>
+      <div class="fortschritt" role="progressbar" aria-label="Fortschritt im Funnel" aria-valuemin="1" aria-valuemax="5" aria-valuenow="4">
+        <span data-fortschritt></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <article class="karte">
+      <p class="kicker">Bestellung</p>
+      <h1 data-cfg="produktname">[Produktname]</h1>
+      <p data-cfg="angebotsText">[Angebotstext]</p>
+
+      <ul class="haken" data-cfg-liste="vorteile">
+        <li>[Stichpunkt 1]</li>
+        <li>[Stichpunkt 2]</li>
+        <li>[Stichpunkt 3]</li>
+      </ul>
+
+      <div class="preisblock" aria-labelledby="preis-titel">
+        <h2 id="preis-titel">Dein Preis</h2>
+        <p class="preis">
+          <strong data-cfg="preisText">XX € inkl. MwSt.</strong>
+          <span data-cfg="zahlungsart">[Einmalzahlung oder Ratenzahlung: bitte angeben]</span>
+        </p>
+        <p><a class="btn btn-block" href="#zahlung-hinweis" data-zahlung>Zahlungspflichtig bestellen</a></p>
+        <p id="zahlung-hinweis" class="hinweis-leer" tabindex="-1" aria-live="polite"></p>
+      </div>
+
+      <div class="pflicht">
+        <p><strong>Pflichtangaben zum Kauf</strong></p>
+        <p>Alle Preise verstehen sich inklusive Mehrwertsteuer. Die Zahlung läuft über den Zahlungsdienst auf der nächsten Seite. [Zahlungsdienst und Zahlungsarten hier nennen.]</p>
+        <p><strong>Hinweis zum Widerruf:</strong> Bei digitalen Inhalten erlischt dein Widerrufsrecht vorzeitig, wenn die Bereitstellung mit deiner ausdrücklichen Zustimmung sofort beginnt. Den vollständigen Text findest du in den <a href="rechtliches.html#widerruf">rechtlichen Angaben</a>. [Wortlaut vor Livegang prüfen lassen.]</p>
+        <p>Fragen zur Bestellung? Schreib an <span data-cfg="kontaktMail">[kontakt@deine-domain.de]</span>.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="fuss">
+    <p><span data-cfg="anbieter">[Dein Name oder Firmenname]</span> ·
+      <a href="rechtliches.html#impressum">Impressum</a> ·
+      <a href="rechtliches.html#datenschutz">Datenschutz</a> ·
+      <a href="rechtliches.html#agb">AGB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/funnel.js"></script>
+</body>
+</html>

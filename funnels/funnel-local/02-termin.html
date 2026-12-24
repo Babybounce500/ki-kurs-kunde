@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<!--
+  Schritt 2 von 3: Terminformular.
+  Zweck: Wunschtermin, Leistung und Kontakt sammeln. Telefon ODER E-Mail reicht nicht: Telefon ist Pflicht, E-Mail optional.
+  Weiter: 03-bestaetigung.html (nur Vorname in der URL).
+  Anpassen: Auswahl der Leistungen (select), Uhrzeiten, Pflichtfelder.
+  Formular: sendet noch NICHTS (Demo). Echten Dienst eintragen: siehe README, Abschnitt "Formular".
+  Datenminimierung: Nur fragen, was für den Termin nötig ist.
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Termin wählen: Erstberatung</title>
+<link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+<script src="config.js" defer></script>
+<script src="assets/funnel.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header class="kopf">
+  <div class="wrap kopf-zeile">
+    <span class="logo">KI-Kurs</span>
+    <div data-fortschritt></div>
+  </div>
+</header>
+
+<main id="inhalt" class="wrap">
+  <h1>Dein Wunschtermin</h1>
+  <p class="lead">Wir melden uns, um den Termin zu bestätigen. Die Angaben brauchen wir nur dafür.</p>
+
+  <section class="karte" aria-labelledby="formular">
+    <h2 id="formular">Termin anfragen</h2>
+    <p class="demo"><strong>Demo:</strong> Dieses Formular sendet noch nichts. Es leitet nur zur Bestätigung weiter.</p>
+    <form data-form data-next="03-bestaetigung.html" novalidate>
+      <!-- HIER Formular-Dienst/Endpunkt eintragen: action="..." method="post" (siehe README, Abschnitt "Formular") -->
+      <div class="feld">
+        <label for="vorname">Vorname</label>
+        <input id="vorname" name="vorname" type="text" autocomplete="given-name" required data-msg="Bitte gib deinen Vornamen ein." aria-describedby="vorname-fehler">
+        <p class="fehler" id="vorname-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label for="telefon">Telefon (für die Terminbestätigung)</label>
+        <input id="telefon" name="telefon" type="tel" autocomplete="tel" required data-msg="Bitte gib eine Telefonnummer an, unter der wir dich erreichen." aria-describedby="telefon-fehler">
+        <p class="fehler" id="telefon-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label for="email">E-Mail (optional)</label>
+        <input id="email" name="email" type="email" autocomplete="email" aria-describedby="email-fehler">
+        <p class="fehler" id="email-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld">
+        <label for="leistung">Anliegen</label>
+        <select id="leistung" name="leistung" required data-msg="Bitte wähle ein Anliegen aus." aria-describedby="leistung-fehler">
+          <option value="">Bitte wählen</option>
+          <option>Beratung zu Leistung A</option>
+          <option>Beratung zu Leistung B</option>
+          <option>Etwas anderes</option>
+        </select>
+        <p class="fehler" id="leistung-fehler" aria-live="polite"></p>
+      </div>
+      <div class="zeile">
+        <div class="feld">
+          <label for="datum">Wunschdatum</label>
+          <input id="datum" name="datum" type="date" required data-msg="Bitte wähle ein Wunschdatum." aria-describedby="datum-fehler">
+          <p class="fehler" id="datum-fehler" aria-live="polite"></p>
+        </div>
+        <div class="feld">
+          <label for="uhrzeit">Wunschzeit</label>
+          <select id="uhrzeit" name="uhrzeit" required data-msg="Bitte wähle eine Uhrzeit." aria-describedby="uhrzeit-fehler">
+            <option value="">Bitte wählen</option>
+            <option>Vormittag (9 bis 12 Uhr)</option>
+            <option>Nachmittag (13 bis 16 Uhr)</option>
+            <option>Spät (16 bis 18 Uhr)</option>
+          </select>
+          <p class="fehler" id="uhrzeit-fehler" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="feld">
+        <label for="gutscheincode">Gutscheincode (optional)</label>
+        <input id="gutscheincode" name="gutscheincode" type="text" autocomplete="off" aria-describedby="gutscheincode-fehler">
+        <p class="fehler" id="gutscheincode-fehler" aria-live="polite"></p>
+      </div>
+      <div class="feld check">
+        <input id="einwilligung" name="einwilligung" type="checkbox" required data-msg="Bitte stimme zu, damit wir deinen Termin bearbeiten dürfen." aria-describedby="einwilligung-fehler">
+        <label for="einwilligung">Ich bin einverstanden, dass ihr mich zur Terminbestätigung kontaktiert. Hinweise stehen in der <a href="rechtliches.html#datenschutz">Datenschutzerklärung</a>.</label>
+        <p class="fehler" id="einwilligung-fehler" aria-live="polite"></p>
+      </div>
+      <button class="btn" type="submit">Termin anfragen</button>
+      <p class="status" data-status aria-live="polite"></p>
+    </form>
+  </section>
+
+  <p class="klein"><a href="01-landing.html">Zurück zum Angebot</a></p>
+</main>
+
+<footer class="fuss">
+  <div class="wrap">
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+      <a href="rechtliches.html#gutschein">Gutschein-Bedingungen</a>
+    </nav>
+    <p>&copy; <span data-jahr>2026</span> <span data-cfg="anbieter">[Dein Betrieb]</span> · Kontakt: <span data-cfg="kontaktMail">[deine-Mail@beispiel.de]</span></p>
+  </div>
+</footer>
+</body>
+</html>

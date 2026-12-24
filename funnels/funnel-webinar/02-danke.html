@@ -1,0 +1,72 @@
+<!--
+  FUNNEL WEBINAR | Schritt 2 von 5 | 02-danke.html
+  Zweck: Danke-Seite mit Kalenderdatei (.ics), erzeugt im Browser aus config.js (terminStart).
+  Weiter zu: 03-erinnerung.html (Vorschau der Erinnerungs-Mail).
+  Anpassen: terminStart und terminAnzeige in config.js. Ohne Startzeit ist der .ics-Button aus.
+  noindex: Danke-Seite, nicht öffentlich suchbar. Entfernen, wenn die Seite gefunden werden soll.
+  Vorlage/Demo. Keine Rechtsberatung.
+-->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Du bist dabei | Webinar-Vorlage</title>
+  <link rel="stylesheet" href="assets/funnel.css">
+  <link rel="stylesheet" href="assets/brand.css">
+  <script src="config.js" defer></script>
+  <script src="assets/funnel.js" defer></script>
+</head>
+<body data-total="5">
+  <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="kopf">
+    <a class="logo" href="01-anmeldung.html">KI-Kurs</a>
+    <div class="fortschritt">
+      <p data-step-label>Schritt 2 von 5</p>
+      <div class="balken" aria-hidden="true"><span data-step-bar></span></div>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <p class="eyebrow">Angemeldet</p>
+    <h1>Du bist dabei.</h1>
+    <p class="lead">Hallo <span data-vorname="">du</span>. Trag den Termin jetzt in deinen Kalender ein. Dann vergisst du ihn nicht.</p>
+
+    <div class="ticket">
+      <p class="termin">
+        <span>
+          <span class="label">Wann</span>
+          <strong data-cfg="terminAnzeige">[Wochentag, Datum, Uhrzeit eintragen]</strong>
+        </span>
+      </p>
+      <div class="knopfzeile">
+        <!-- Die .ics-Datei entsteht im Browser. Ohne terminStart in config.js bleibt der Button aus. -->
+        <button class="btn" type="button" data-ics>Termin in den Kalender speichern (.ics)</button>
+      </div>
+      <p class="hinweis" data-ics-hinweis hidden>Noch kein Termin in config.js eingetragen (terminStart). Die Kalenderdatei entsteht erst dann.</p>
+    </div>
+
+    <h2>Was jetzt passiert</h2>
+    <ul class="liste">
+      <li>Du bekommst eine Bestätigung per E-Mail. Bitte bestätige sie, sonst kommen keine Erinnerungen.</li>
+      <li>Vor dem Termin kommen Erinnerungen, zum Beispiel einen Tag und eine Stunde vorher.</li>
+      <li>Den Zugangslink findest du in der Erinnerungs-Mail.</li>
+    </ul>
+
+    <div class="knopfzeile">
+      <a class="btn btn-ghost" href="03-erinnerung.html" data-weiter>So sieht die Erinnerung aus</a>
+    </div>
+  </main>
+
+  <footer class="fuss">
+    <p data-cfg="anbieter">[Dein Name / Firma]</p>
+    <nav aria-label="Rechtliches">
+      <a href="rechtliches.html#impressum">Impressum</a>
+      <a href="rechtliches.html#datenschutz">Datenschutz</a>
+      <a href="rechtliches.html#agb">AGB</a>
+    </nav>
+  </footer>
+</body>
+</html>
