@@ -64,6 +64,7 @@ Ein Countdown erscheint nur, wenn in config.js bei `frist` ein echtes Datum im F
 
 ## Go-live-Checkliste
 
+- [ ] Widerrufsbutton (§ 356a BGB): Auf der Bestellseite steht ein Platzhalter "Vertrag hier widerrufen". Ersetze ihn durch eine echte Widerrufsfunktion (während der gesamten Widerrufsfrist gut sichtbar erreichbar, verschickt eine Eingangsbestätigung) und lass sie juristisch prüfen. Der Platzhalter ist kein Rechtstext.
 - [ ] Impressum, Datenschutzerklärung, AGB, Widerrufsbelehrung in `rechtliches.html` (juristisch geprüft)
 - [ ] Datenschutz nennt jeden Dienst (Mail, Formular, Hosting, Zahlung)
 - [ ] Double-Opt-in für den Newsletter aktiv

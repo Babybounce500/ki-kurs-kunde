@@ -57,6 +57,7 @@ Auf 02 gibt es keine Formularfelder außer den zwei Zustimmungen. Sie sind nicht
 
 ## Go-live-Checkliste
 
+- [ ] Widerrufsbutton (§ 356a BGB): Auf der Bestellseite steht ein Platzhalter "Vertrag hier widerrufen". Ersetze ihn durch eine echte Widerrufsfunktion (während der gesamten Widerrufsfrist gut sichtbar erreichbar, verschickt eine Eingangsbestätigung) und lass sie juristisch prüfen. Der Platzhalter ist kein Rechtstext.
 - [ ] Impressum, Datenschutz, AGB, Widerruf auf rechtliches.html durch echte Texte ersetzt und geprüft
 - [ ] Widerrufs-Zustimmung auf 02 ist nicht vorangekreuzt und wirkt rechtlich wie gewünscht (Fachperson prüfen)
 - [ ] Zahlungslinks beider Stufen getestet, Rückkehr-Adressen gesetzt

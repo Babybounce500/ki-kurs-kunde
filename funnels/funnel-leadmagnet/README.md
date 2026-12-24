@@ -43,9 +43,9 @@ Richtwerte sind keine Zusage. Miss deine eigenen Zahlen über drei bis vier Woch
 
 ## Formular einbinden
 
-Die Formulare senden in dieser Vorlage nichts. Sie leiten nur weiter.
+Ohne `action` senden die Formulare in dieser Vorlage nichts (Demo). Sie prüfen die Pflichtfelder und leiten nur weiter. Mit `action` wird nach bestandener Prüfung (Pflichtfelder, Einwilligung) wirklich abgesendet.
 
-- An der Stelle `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` in 01-landing.html ein `action` mit dem Endpunkt deines Formular-Dienstes setzen. Dann das `data-next`-Attribut entfernen oder anpassen.
+- An der Stelle `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` in 01-landing.html ein `action` mit dem Endpunkt deines Formular-Dienstes und `method="post"` setzen. Das `data-next`-Attribut stehen lassen: Die Prüfung der Pflichtfelder und der Einwilligung hängt daran.
 - Oder ein `mailto:`-Link als einfache Variante (weniger komfortabel, Adresse ist dann öffentlich lesbar).
 - Wenn Daten gespeichert werden: Datenschutzerklärung um den Dienst ergänzen (Empfänger, Speicherdauer, Drittland, falls zutreffend).
 

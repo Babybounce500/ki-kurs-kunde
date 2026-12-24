@@ -30,8 +30,8 @@
 
 <main id="inhalt" class="wrap">
   <section class="hero">
-    <p class="kicker">Geschafft</p>
-    <h1>Du hast die drei Tage durchgezogen, <span data-vorname data-fallback="">&nbsp;</span></h1>
+    <p class="kicker">Abschluss</p>
+    <h1>Die drei Tage sind vorbei. So weit bist du gekommen:</h1>
     <p class="lead" data-zaehler>0 von 3 Aufgaben erledigt</p>
   </section>
 
@@ -46,8 +46,8 @@
 
   <section class="angebot" aria-labelledby="angebot">
     <p class="kicker" style="background:rgba(255,255,255,.18);color:#fff;">Vollprogramm</p>
-    <h2 id="angebot"><span data-cfg="produktname">KI-Start in 3 Tagen</span>: weiterlernen mit Begleitung</h2>
-    <p data-cfg="versprechen">Drei Tage, je 15 Minuten: Du probierst ein KI-Werkzeug für deinen Alltag aus und nimmst am Ende einen konkreten nächsten Schritt mit.</p>
+    <h2 id="angebot"><span data-cfg="vollprogrammName">[Name deines Vollprogramms]</span>: weiterlernen mit Begleitung</h2>
+    <p data-cfg="vollprogrammText">[Was ist drin, wie lange, für wen?]</p>
     <p class="countdown" data-countdown></p>
     <p class="preis" data-cfg="preisText">XX € inkl. MwSt.</p>
     <div class="aktionen">
@@ -55,6 +55,9 @@
       <a class="btn" href="#zahlung" data-cfg-href="zahlungsLink">Zahlungspflichtig bestellen</a>
       <a class="btn btn-zweit" href="rechtliches.html#widerruf">Widerrufsbelehrung lesen</a>
     </div>
+    <!-- PLATZHALTER Widerrufsbutton (§ 356a BGB): Pflicht bei online geschlossenen Verbraucherverträgen mit Widerrufsrecht. Funktion einbinden und juristisch prüfen lassen (siehe README). -->
+    <p class="klein" data-widerruf-platzhalter><a href="rechtliches.html#widerruf">Vertrag hier widerrufen</a> [Platzhalter: Widerrufsfunktion nach § 356a BGB einbinden, juristisch prüfen lassen]</p>
+    <p class="klein" id="zahlung" style="display:none;color:inherit;margin-top:.75rem;">Noch kein Zahlungslink eingetragen. Trage ihn in config.js (zahlungsLink) ein.</p>
     <p class="klein" style="color:inherit;opacity:.9;margin-top:.75rem;">Preisangabe inkl. MwSt. Digitale Inhalte: Hinweis zum Widerruf siehe Link oben.</p>
   </section>
 

@@ -37,6 +37,7 @@
   skip.className = 'zum-inhalt'; skip.href = '#inhalt'; skip.textContent = 'Zum Inhalt springen';
   document.body.insertBefore(skip, document.body.firstChild);
   const haupt = document.querySelector('main'); if (haupt && !haupt.id) haupt.id = 'inhalt';
+  if (haupt) skip.addEventListener('click', e => { e.preventDefault(); haupt.tabIndex = -1; haupt.focus(); haupt.scrollIntoView(); });
 
   const fuss = document.createElement('footer');
   fuss.className = 'fuss';

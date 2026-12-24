@@ -17,6 +17,7 @@
   // Werte aus config.js in die Seite schreiben. Leere Werte lassen den Platzhalter stehen.
   function fuelleConfig() {
     if (cfg.farbe) document.documentElement.style.setProperty("--akzent", cfg.farbe);
+    if (cfg.farbe) (function (h) { var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(h).trim()); if (!m) return; var x = m[1]; if (x.length === 3) x = x.replace(/./g, "$&$&"); var l = [0, 2, 4].map(function (i) { var c = parseInt(x.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); var L = 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; document.documentElement.style.setProperty("--akzent-text", (1.05 / (L + 0.05)) >= ((L + 0.05) / 0.0585) ? "#ffffff" : "#111111"); })(cfg.farbe);
 
     document.querySelectorAll("[data-cfg]").forEach(function (el) {
       var v = cfg[el.getAttribute("data-cfg")];
@@ -28,7 +29,7 @@
     });
     document.querySelectorAll("[data-cfg-mail]").forEach(function (el) {
       var v = cfg[el.getAttribute("data-cfg-mail")];
-      if (v && v.indexOf("@") > -1) el.setAttribute("href", "mailto:" + v);
+      if (v && v.charAt(0) !== "[" && v.indexOf("@") > -1) { el.setAttribute("href", "mailto:" + v); el.textContent = v; }
     });
     document.querySelectorAll("[data-hide-empty]").forEach(function (el) {
       if (!cfg[el.getAttribute("data-hide-empty")]) el.hidden = true;
@@ -127,7 +128,7 @@
     stand();
   }
 
-  // Formulare: Live-Prüfung, Fokus auf das erste Problem, dann Weiterleitung. Es wird nichts gesendet.
+  // Formulare: Live-Prüfung, Fokus auf das erste Problem, dann Weiterleitung. Ohne action-Attribut (Demo) wird nichts gesendet.
   function formulare() {
     document.querySelectorAll("form[data-next]").forEach(function (form) {
       var felder = form.querySelectorAll("input[required]");
@@ -147,6 +148,9 @@
           if (!pruefe(f) && !erster) erster = f;
         });
         if (erster) { erster.focus(); return; }
+        // Echter Formular-Dienst (action gesetzt): Prüfung bestanden, jetzt normal absenden (siehe README). Ohne action bleibt es die Demo.
+        var action = form.getAttribute("action");
+        if (action && action !== "#") { HTMLFormElement.prototype.submit.call(form); return; }
 
         var extra = {};
         var v = form.querySelector('input[name="vorname"]');

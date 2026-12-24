@@ -28,6 +28,7 @@
       if (wert && wert.charAt(0) !== '[') el.setAttribute('href', wert);
     });
     if (CFG.farbe) document.documentElement.style.setProperty('--akzent', CFG.farbe);
+    if (CFG.farbe) (function (h) { var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(h).trim()); if (!m) return; var x = m[1]; if (x.length === 3) x = x.replace(/./g, "$&$&"); var l = [0, 2, 4].map(function (i) { var c = parseInt(x.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); var L = 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; document.documentElement.style.setProperty("--akzent-text", (1.05 / (L + 0.05)) >= ((L + 0.05) / 0.0585) ? "#ffffff" : "#111111"); })(CFG.farbe);
     document.querySelectorAll('[data-jahr]').forEach(function (el) {
       el.textContent = new Date().getFullYear();
     });

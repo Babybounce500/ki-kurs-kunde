@@ -48,9 +48,9 @@ Richtwerte sind keine Zusage. Miss drei bis vier Termine, bevor du etwas umstell
 
 ## Formular einbinden
 
-Die Formulare senden nichts. Sie leiten nur weiter.
+Ohne `action` senden die Formulare nichts (Demo). Sie prüfen die Pflichtfelder und leiten nur weiter. Mit `action` wird nach bestandener Prüfung (Pflichtfelder, Einwilligung) wirklich abgesendet.
 
-- In 01-anmeldung.html an der Stelle `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` das `action` mit dem Endpunkt deines Formular-Dienstes setzen.
+- In 01-anmeldung.html an der Stelle `<!-- HIER Formular-Dienst/Endpunkt eintragen -->` das `action` mit dem Endpunkt deines Formular-Dienstes und `method="post"` setzen. Das Attribut `data-next` stehen lassen: Die Prüfung der Pflichtfelder und der Einwilligung hängt daran.
 - Datenschutzerklärung um den Dienst ergänzen (Empfänger, Speicherdauer, Drittland falls zutreffend).
 
 ## Zahlung und Angebot
@@ -63,6 +63,7 @@ Die Formulare senden nichts. Sie leiten nur weiter.
 
 ## Go-live-Checkliste
 
+- [ ] Widerrufsbutton (§ 356a BGB): Auf der Bestellseite steht ein Platzhalter "Vertrag hier widerrufen". Ersetze ihn durch eine echte Widerrufsfunktion (während der gesamten Widerrufsfrist gut sichtbar erreichbar, verschickt eine Eingangsbestätigung) und lass sie juristisch prüfen. Der Platzhalter ist kein Rechtstext.
 - [ ] Impressum, Datenschutz, AGB, Widerruf auf rechtliches.html durch echte Texte ersetzt und geprüft
 - [ ] Datenschutz nennt Versanddienst, Videodienst, Hosting, Zahlungsdienst
 - [ ] Double-Opt-in aktiv, Anmeldung getestet

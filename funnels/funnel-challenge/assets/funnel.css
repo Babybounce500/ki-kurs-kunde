@@ -145,7 +145,8 @@ input[aria-invalid=true] { border-color: var(--fehler); }
 }
 .angebot h2 { color: var(--akzent-text); }
 .angebot .preis { font-size: 1.5rem; font-weight: 800; margin: .25rem 0 .5rem; }
-.angebot .btn { background: #ffffff; color: var(--akzent); }
+.angebot .btn { background: #ffffff; color: #04151a; }
+#zahlung:target { display: block !important; }
 .angebot .btn-zweit { background: transparent; color: var(--akzent-text); border-color: var(--akzent-text); }
 .stimme { border-left: 4px solid var(--akzent); padding: .25rem 0 .25rem 1rem; margin: 1rem 0; color: var(--muted); }
 .stimme cite { display: block; font-style: normal; font-size: .85rem; margin-top: .3rem; }

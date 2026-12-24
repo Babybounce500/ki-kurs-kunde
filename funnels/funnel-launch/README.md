@@ -56,6 +56,7 @@ Double-Opt-in: Die Bestätigung kommt aus dem Formular-Dienst oder deinem Mailpr
 
 ## Go-live-Checkliste
 
+- [ ] Widerrufsbutton (§ 356a BGB): Auf der Bestellseite steht ein Platzhalter "Vertrag hier widerrufen". Ersetze ihn durch eine echte Widerrufsfunktion (während der gesamten Widerrufsfrist gut sichtbar erreichbar, verschickt eine Eingangsbestätigung) und lass sie juristisch prüfen. Der Platzhalter ist kein Rechtstext.
 - [ ] Impressum, Datenschutz, AGB und Widerrufsbelehrung für digitale Inhalte geprüft und eingetragen.
 - [ ] `startDatum` ist ein echtes Datum, und der Starttermin stimmt mit dem Angebot überein.
 - [ ] Keine Frist ohne echten Grund. Ist `fristEnde` gesetzt, gilt sie tatsächlich.

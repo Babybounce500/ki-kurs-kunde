@@ -72,7 +72,7 @@ Du passt eine statische HTML-Vorlage für einen Erstgespräch-Funnel an. Regeln:
 - Werte in config.js (window.FUNNEL) ändern, nicht im HTML hart codieren, wo ein data-cfg-Attribut steht.
 - Der Fragebogen hat höchstens vier Fragen. Die Ausschluss-Antwort (data-ausschluss) bleibt eine höfliche Weiterleitung.
 - Keine Antworten in der Adresszeile übergeben, außer dem Ergebnis ja oder nein.
-- Die Formulare senden nichts. Behalte den Kommentar "HIER Formular-Dienst/Endpunkt eintragen".
+- Ohne `action` senden die Formulare nichts (Demo). Mit `action` und `method="post"` wird nach bestandener Prüfung abgesendet; `data-next` bleibt stehen. Behalte den Kommentar "HIER Formular-Dienst/Endpunkt eintragen".
 - Keine Heilversprechen, keine Einkommensversprechen, keine erfundenen Testimonials. Zitate als Beispiel kennzeichnen.
 - Keine Buchungs- oder Zahlungsanbieter nennen, nur Platzhalter.
 - Schreibe auf Deutsch, du-Form, kurze Sätze.

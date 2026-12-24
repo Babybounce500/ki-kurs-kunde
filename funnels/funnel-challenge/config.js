@@ -11,6 +11,10 @@ window.FUNNEL = {
   // Name des Angebots (Überschriften, Mails).
   produktname: 'KI-Start in 3 Tagen',
 
+  // Name und Beschreibung des kostenpflichtigen Vollprogramms (nur 06-abschluss.html). Leer = Platzhalter bleibt sichtbar.
+  vollprogrammName: '',
+  vollprogrammText: '',
+
   // Ein Satz: Was bekommt die Person konkret?
   versprechen: 'Drei Tage, je 15 Minuten: Du probierst ein KI-Werkzeug für deinen Alltag aus und nimmst am Ende einen konkreten nächsten Schritt mit.',
 

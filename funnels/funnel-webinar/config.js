@@ -20,8 +20,8 @@ window.FUNNEL = {
   // Anzeige-Text für Datum und Uhrzeit (so, wie du es lesen willst)
   terminAnzeige: "[Wochentag, Datum, Uhrzeit eintragen]",
 
-  // Echte Startzeit im Format JJJJ-MM-TTThh:mm (lokale Zeit). Leer = keine .ics-Datei, kein Countdown.
-  // Beispiel: "2027-01-20T19:00"
+  // Echte Startzeit MIT Zeitzone, z. B. "2027-01-20T19:00:00+01:00" (Winterzeit Deutschland; im Sommer +02:00). Ohne Zeitzone wird die Zeit des Besuchers genommen. Leer = keine .ics-Datei, kein Countdown.
+  // Beispiel: "2027-01-20T19:00:00+01:00"
   terminStart: "",
 
   // Dauer in Minuten, für die Kalenderdatei

@@ -156,3 +156,7 @@ a.karte:hover{border-color:var(--akzent);transform:translateY(-2px);box-shadow:v
 /* Im Desktop-Fenster (iframe): Kopfzeile, Menü und Fuß weglassen */
 .eingebettet .kopf,.eingebettet .menue,.eingebettet .fuss,.eingebettet .zum-inhalt{display:none!important}
 .eingebettet .hm-leiste{top:0!important}
+
+/* Review-Fix: Kopfzeile bei 320 px */
+.thema,.burger{flex:none}
+@media(max-width:400px){.kopf-innen{gap:8px}.ksb-btn span{display:none}}

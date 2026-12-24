@@ -28,6 +28,7 @@
   });
   if (istGefuellt(cfg.farbe)) {
     document.documentElement.style.setProperty("--akzent", cfg.farbe);
+    (function (h) { var m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(h).trim()); if (!m) return; var x = m[1]; if (x.length === 3) x = x.replace(/./g, "$&$&"); var l = [0, 2, 4].map(function (i) { var c = parseInt(x.substr(i, 2), 16) / 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }); var L = 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2]; document.documentElement.style.setProperty("--akzent-text", (1.05 / (L + 0.05)) >= ((L + 0.05) / 0.0585) ? "#ffffff" : "#111111"); })(cfg.farbe);
   }
 
   // 2. Schritt-Anzeige und Fortschritt
@@ -105,7 +106,10 @@
         if (!pruefe(f)) { ok = false; if (!erster) erster = f; }
       });
       if (!ok) { erster.focus(); return; }
-      // DEMO: Hier wird nichts gesendet. Echtbetrieb: siehe README, Abschnitt "Formular einrichten".
+      // Echter Formular-Dienst (action gesetzt): Prüfung bestanden, jetzt normal absenden (siehe README). Ohne action bleibt es die Demo.
+      var action = form.getAttribute("action");
+      if (action && action !== "#") { HTMLFormElement.prototype.submit.call(form); return; }
+      // DEMO (ohne action): Hier wird nichts gesendet. Echtbetrieb: siehe README, Abschnitt "Formular einrichten".
       window.location.href = mit(form.getAttribute("data-next"));
     });
   });

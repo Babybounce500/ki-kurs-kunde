@@ -56,6 +56,7 @@ Die Vorlage hat kein Formular. Wenn du eine Mail-Anmeldung vor der Bestellseite 
 
 ## Go-live-Checkliste
 
+- [ ] Widerrufsbutton (§ 356a BGB): Auf der Bestellseite steht ein Platzhalter "Vertrag hier widerrufen". Ersetze ihn durch eine echte Widerrufsfunktion (während der gesamten Widerrufsfrist gut sichtbar erreichbar, verschickt eine Eingangsbestätigung) und lass sie juristisch prüfen. Der Platzhalter ist kein Rechtstext.
 - [ ] Impressum, Datenschutz, AGB und Widerrufsbelehrung für digitale Inhalte geprüft und eingetragen.
 - [ ] Preis steht als „inkl. MwSt.“ auf der Bestellseite, Zahlungsart ist genannt.
 - [ ] Der Button „Zahlungspflichtig bestellen“ führt zum echten Zahlungslink (Test mit einem Testkauf, falls der Zahlungsdienst das anbietet).
