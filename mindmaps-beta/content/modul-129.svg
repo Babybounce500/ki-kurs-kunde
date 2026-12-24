@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-77 7 2045 1065" width="2045" height="1065">
+<rect x="-77" y="7" width="2045" height="1065" fill="#111418"/>
+<line x1="1160.0" y1="323.5" x2="1253.0" y2="75.9" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1440.5" y2="146.4" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1541.8" y2="271.3" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1734.5" y2="468.9" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1734.9" y2="610.3" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1619.9" y2="730.1" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1441.5" y2="933.0" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1254.3" y2="1003.9" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1038.2" y2="998.7" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="798.1" y2="1010.3" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="544.2" y2="968.9" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="300.1" y2="730.1" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="185.1" y2="610.3" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="185.5" y2="468.9" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="378.2" y2="271.3" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="479.5" y2="146.4" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="667.0" y2="75.9" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1160.0" y2="323.5" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1360.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1160.0" y2="756.5" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="756.5" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="560.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="323.5" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">129</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Betriebsführung</tspan><tspan x="960" dy="40">und Gedächtnis</tspan></text>
+<circle cx="1160.0" cy="323.5" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1160.0" y="334.5" font-size="30" text-anchor="middle">💡</text>
+<text x="1200.0" y="371.5" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Drei Gedächtnisse</tspan></text>
+<circle cx="1360.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1360.0" y="551.0" font-size="30" text-anchor="middle">🧩</text>
+<text x="1400.0" y="478.0" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1400.0" dy="0">Handoff</tspan></text>
+<circle cx="1160.0" cy="756.5" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1160.0" y="767.5" font-size="30" text-anchor="middle">📝</text>
+<text x="1206.0" y="764.5" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1206.0" dy="0">Schutzregeln</tspan></text>
+<circle cx="760.0" cy="756.5" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="760.0" y="767.5" font-size="30" text-anchor="middle">🛡️</text>
+<text x="714.0" y="764.5" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="714.0" dy="0">Etappen und Freigabe</tspan></text>
+<circle cx="560.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="560.0" y="551.0" font-size="30" text-anchor="middle">🧪</text>
+<text x="560.0" y="494.0" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="560.0" dy="0">Wächter und Wecker</tspan></text>
+<circle cx="760.0" cy="323.5" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="760.0" y="334.5" font-size="30" text-anchor="middle">🧭</text>
+<text x="720.0" y="371.5" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Hänger und Heartbeat</tspan></text>
+<circle cx="1253.0" cy="75.9" r="8" fill="#00e0ff"/>
+<text x="1269.0" y="60.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1269.0" dy="0">Arbeitsgedächtnis:</tspan><tspan x="1269.0" dy="21">laufende Sitzung,</tspan><tspan x="1269.0" dy="21">schnell, flüchtig</tspan></text>
+<circle cx="1440.5" cy="146.4" r="8" fill="#00e0ff"/>
+<text x="1456.5" y="131.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1456.5" dy="0">Projektgedächtnis:</tspan><tspan x="1456.5" dy="21">Regeldatei, Status,</tspan><tspan x="1456.5" dy="21">Übergabe</tspan></text>
+<circle cx="1541.8" cy="271.3" r="8" fill="#00e0ff"/>
+<text x="1557.8" y="256.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1557.8" dy="0">Langzeitgedächtnis:</tspan><tspan x="1557.8" dy="21">Memory-Dateien und</tspan><tspan x="1557.8" dy="21">Runbooks</tspan></text>
+<circle cx="1734.5" cy="468.9" r="8" fill="#b388ff"/>
+<text x="1750.5" y="464.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1750.5" dy="0">Stand: wo die Linie</tspan><tspan x="1750.5" dy="21">gerade steht</tspan></text>
+<circle cx="1734.9" cy="610.3" r="8" fill="#b388ff"/>
+<text x="1750.9" y="605.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1750.9" dy="0">Ziel und nächster</tspan><tspan x="1750.9" dy="21">Schritt</tspan></text>
+<circle cx="1619.9" cy="730.1" r="8" fill="#b388ff"/>
+<text x="1635.9" y="736.1" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1635.9" dy="0">Offene Fragen</tspan></text>
+<circle cx="1441.5" cy="933.0" r="8" fill="#ffb74d"/>
+<text x="1457.5" y="928.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1457.5" dy="0">Geschützte Dateien</tspan><tspan x="1457.5" dy="21">stehen auf einer Liste</tspan></text>
+<circle cx="1254.3" cy="1003.9" r="8" fill="#ffb74d"/>
+<text x="1270.3" y="999.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1270.3" dy="0">Technisch gesperrt,</tspan><tspan x="1270.3" dy="21">etwa schreibgeschützt</tspan></text>
+<circle cx="1038.2" cy="998.7" r="8" fill="#ffb74d"/>
+<text x="1054.2" y="1004.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1054.2" dy="0">Poka-Yoke im Betrieb</tspan></text>
+<circle cx="798.1" cy="1010.3" r="8" fill="#69f0ae"/>
+<text x="782.1" y="1005.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="782.1" dy="0">Auftrag in Etappen mit</tspan><tspan x="782.1" dy="21">prüfbarem Ergebnis</tspan></text>
+<circle cx="544.2" cy="968.9" r="8" fill="#69f0ae"/>
+<text x="528.2" y="953.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="528.2" dy="0">Mensch prüft jede</tspan><tspan x="528.2" dy="21">Etappe vor der</tspan><tspan x="528.2" dy="21">nächsten Freigabe</tspan></text>
+<circle cx="300.1" cy="730.1" r="8" fill="#ff80ab"/>
+<text x="284.1" y="725.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="284.1" dy="0">Wächter prüft in</tspan><tspan x="284.1" dy="21">festen Abständen</tspan></text>
+<circle cx="185.1" cy="610.3" r="8" fill="#ff80ab"/>
+<text x="169.1" y="595.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="169.1" dy="0">Autopilot-Wecker führt</tspan><tspan x="169.1" dy="21">nur freigegebene</tspan><tspan x="169.1" dy="21">Schritte aus</tspan></text>
+<circle cx="185.5" cy="468.9" r="8" fill="#ff80ab"/>
+<text x="169.5" y="453.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="169.5" dy="0">Alles Unfreigegebene</tspan><tspan x="169.5" dy="21">wartet auf einen</tspan><tspan x="169.5" dy="21">Menschen</tspan></text>
+<circle cx="378.2" cy="271.3" r="8" fill="#ffd740"/>
+<text x="362.2" y="256.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="362.2" dy="0">Hänger: Lauf ohne</tspan><tspan x="362.2" dy="21">Fehlermeldung kommt</tspan><tspan x="362.2" dy="21">nicht voran</tspan></text>
+<circle cx="479.5" cy="146.4" r="8" fill="#ffd740"/>
+<text x="463.5" y="131.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="463.5" dy="0">Hänger-Regel stoppt</tspan><tspan x="463.5" dy="21">nach festgelegter Zeit</tspan><tspan x="463.5" dy="21">(Andon)</tspan></text>
+<circle cx="667.0" cy="75.9" r="8" fill="#ffd740"/>
+<text x="651.0" y="60.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="651.0" dy="0">Heartbeat: Ausbleiben</tspan><tspan x="651.0" dy="21">löst Dead-Man-Switch</tspan><tspan x="651.0" dy="21">aus</tspan></text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-135 -15 2217 1113" width="2217" height="1113">
+<rect x="-135" y="-15" width="2217" height="1113" fill="#111418"/>
+<line x1="1160.0" y1="323.5" x2="1142.3" y2="43.7" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1390.0" y2="81.0" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1566.9" y2="192.9" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1749.2" y2="390.8" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1820.0" y2="540.0" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1749.2" y2="689.2" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1600.8" y2="836.5" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1482.2" y2="956.3" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1283.2" y2="1026.3" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1053.4" y2="1028.9" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="777.7" y2="1036.3" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="530.0" y2="999.0" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="353.1" y2="887.1" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="126.7" y2="633.9" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="126.7" y2="446.1" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="353.1" y2="192.9" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="530.0" y2="81.0" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="777.7" y2="43.7" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1160.0" y2="323.5" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1360.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1160.0" y2="756.5" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="756.5" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="560.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="323.5" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">141</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Lernen als</tspan><tspan x="960" dy="40">Datenpipeline</tspan></text>
+<circle cx="1160.0" cy="323.5" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1160.0" y="334.5" font-size="30" text-anchor="middle">🧪</text>
+<text x="1200.0" y="357.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Fehlerbild: Partien</tspan><tspan x="1200.0" dy="29">ohne Auswertung</tspan></text>
+<circle cx="1360.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1360.0" y="551.0" font-size="30" text-anchor="middle">🧭</text>
+<text x="1360.0" y="602.0" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="1360.0" dy="0">These: belegte</tspan><tspan x="1360.0" dy="29">Quellen statt</tspan><tspan x="1360.0" dy="29">Generierung</tspan></text>
+<circle cx="1160.0" cy="756.5" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1160.0" y="767.5" font-size="30" text-anchor="middle">📌</text>
+<text x="1200.0" y="710.0" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Denkmodell in fünf</tspan><tspan x="1200.0" dy="29">Schritten</tspan></text>
+<circle cx="760.0" cy="756.5" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="760.0" y="767.5" font-size="30" text-anchor="middle">🔍</text>
+<text x="720.0" y="710.0" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Beispiel: Schach-</tspan><tspan x="720.0" dy="29">Coach</tspan></text>
+<circle cx="560.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="560.0" y="551.0" font-size="30" text-anchor="middle">🎯</text>
+<text x="560.0" y="602.0" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="560.0" dy="0">Kennzahl Gate-Quote</tspan></text>
+<circle cx="760.0" cy="323.5" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="760.0" y="334.5" font-size="30" text-anchor="middle">🗂️</text>
+<text x="720.0" y="357.0" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Checkliste und</tspan><tspan x="720.0" dy="29">Abnahme</tspan></text>
+<circle cx="1142.3" cy="43.7" r="8" fill="#00e0ff"/>
+<text x="1158.3" y="39.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1158.3" dy="0">Ohne Quellenbeleg</tspan><tspan x="1158.3" dy="21">bleibt Aussage unklar</tspan></text>
+<circle cx="1390.0" cy="81.0" r="8" fill="#00e0ff"/>
+<text x="1406.0" y="76.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1406.0" dy="0">Ohne Gate-Ergebnis</tspan><tspan x="1406.0" dy="21">kein Nachweis</tspan></text>
+<circle cx="1566.9" cy="192.9" r="8" fill="#00e0ff"/>
+<text x="1582.9" y="188.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1582.9" dy="0">Persönliche Partien</tspan><tspan x="1582.9" dy="21">nicht verwenden</tspan></text>
+<circle cx="1749.2" cy="390.8" r="8" fill="#b388ff"/>
+<text x="1765.2" y="386.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1765.2" dy="0">Belegte Daten als</tspan><tspan x="1765.2" dy="21">Grundlage</tspan></text>
+<circle cx="1820.0" cy="540.0" r="8" fill="#b388ff"/>
+<text x="1836.0" y="535.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1836.0" dy="0">Klare Analyse im</tspan><tspan x="1836.0" dy="21">dokumentierten Schritt</tspan></text>
+<circle cx="1749.2" cy="689.2" r="8" fill="#b388ff"/>
+<text x="1765.2" y="674.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1765.2" dy="0">Prüfendes Gate</tspan><tspan x="1765.2" dy="21">entscheidet über den</tspan><tspan x="1765.2" dy="21">Einsatz</tspan></text>
+<circle cx="1600.8" cy="836.5" r="8" fill="#ffb74d"/>
+<text x="1616.8" y="832.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1616.8" dy="0">Quelle festlegen:</tspan><tspan x="1616.8" dy="21">synthetische Partie</tspan></text>
+<circle cx="1482.2" cy="956.3" r="8" fill="#ffb74d"/>
+<text x="1498.2" y="951.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1498.2" dy="0">Analyse, dann</tspan><tspan x="1498.2" dy="21">Lernobjekt</tspan></text>
+<circle cx="1283.2" cy="1026.3" r="8" fill="#ffb74d"/>
+<text x="1299.2" y="1021.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1299.2" dy="0">Gate prüft Quelle und</tspan><tspan x="1299.2" dy="21">Analyse</tspan></text>
+<circle cx="1053.4" cy="1028.9" r="8" fill="#ffb74d"/>
+<text x="1069.4" y="1024.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1069.4" dy="0">Fehleranalyse</tspan><tspan x="1069.4" dy="21">dokumentieren</tspan></text>
+<circle cx="777.7" cy="1036.3" r="8" fill="#69f0ae"/>
+<text x="761.7" y="1031.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="761.7" dy="0">Nur synthetische</tspan><tspan x="761.7" dy="21">Partien</tspan></text>
+<circle cx="530.0" cy="999.0" r="8" fill="#69f0ae"/>
+<text x="514.0" y="994.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="514.0" dy="0">Zwei Prüfungen: Regeln</tspan><tspan x="514.0" dy="21">und Bewertung</tspan></text>
+<circle cx="353.1" cy="887.1" r="8" fill="#69f0ae"/>
+<text x="337.1" y="882.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="337.1" dy="0">Sprachmodell allein</tspan><tspan x="337.1" dy="21">liegt leicht falsch</tspan></text>
+<circle cx="126.7" cy="633.9" r="8" fill="#ff80ab"/>
+<text x="110.7" y="629.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="110.7" dy="0">Anteil bestandener</tspan><tspan x="110.7" dy="21">Lernobjekte mit Beleg</tspan></text>
+<circle cx="126.7" cy="446.1" r="8" fill="#ff80ab"/>
+<text x="110.7" y="441.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="110.7" dy="0">Nur nach eigenem Gate-</tspan><tspan x="110.7" dy="21">Lauf erheben</tspan></text>
+<circle cx="353.1" cy="192.9" r="8" fill="#ffd740"/>
+<text x="337.1" y="188.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="337.1" dy="0">Quelle, Analyse, Gate-</tspan><tspan x="337.1" dy="21">Protokoll</tspan></text>
+<circle cx="530.0" cy="81.0" r="8" fill="#ffd740"/>
+<text x="514.0" y="76.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="514.0" dy="0">Fehleranalyse und</tspan><tspan x="514.0" dy="21">Löschregel</tspan></text>
+<circle cx="777.7" cy="43.7" r="8" fill="#ffd740"/>
+<text x="761.7" y="39.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="761.7" dy="0">PASS nur mit allen</tspan><tspan x="761.7" dy="21">Nachweisen</tspan></text>
+</svg>

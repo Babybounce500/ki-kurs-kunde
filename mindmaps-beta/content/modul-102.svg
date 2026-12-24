@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-72 17 2060 1070" width="2060" height="1070">
+<rect x="-72" y="17" width="2060" height="1070" fill="#111418"/>
+<line x1="1160.0" y1="323.5" x2="1253.0" y2="75.9" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1440.5" y2="146.4" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1541.8" y2="271.3" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1734.5" y2="468.9" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1734.9" y2="610.3" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1619.9" y2="730.1" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1441.5" y2="933.0" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1254.3" y2="1003.9" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1038.2" y2="998.7" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="881.8" y2="998.7" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="665.7" y2="1003.9" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="478.5" y2="933.0" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="242.9" y2="688.4" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="170.8" y2="524.0" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="404.8" y2="218.2" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="586.6" y2="95.1" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1160.0" y2="323.5" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1360.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1160.0" y2="756.5" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="756.5" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="560.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="323.5" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">102</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Gemini-App und AI</tspan><tspan x="960" dy="40">Studio</tspan></text>
+<circle cx="1160.0" cy="323.5" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1160.0" y="334.5" font-size="30" text-anchor="middle">🔍</text>
+<text x="1200.0" y="371.5" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Gemini-App starten</tspan></text>
+<circle cx="1360.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1360.0" y="551.0" font-size="30" text-anchor="middle">🎯</text>
+<text x="1360.0" y="465.0" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="1360.0" dy="0">AI Studio als</tspan><tspan x="1360.0" dy="29">Entwicklerwerkzeug</tspan></text>
+<circle cx="1160.0" cy="756.5" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1160.0" y="767.5" font-size="30" text-anchor="middle">🗂️</text>
+<text x="1206.0" y="764.5" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1206.0" dy="0">App oder AI Studio</tspan></text>
+<circle cx="760.0" cy="756.5" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="760.0" y="767.5" font-size="30" text-anchor="middle">🧠</text>
+<text x="720.0" y="710.0" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Datenschutz und</tspan><tspan x="720.0" dy="29">Regionen</tspan></text>
+<circle cx="560.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="560.0" y="551.0" font-size="30" text-anchor="middle">🔧</text>
+<text x="520.0" y="463.5" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="520.0" dy="0">Workspace und</tspan><tspan x="520.0" dy="29">Sicherheit</tspan></text>
+<circle cx="760.0" cy="323.5" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="760.0" y="334.5" font-size="30" text-anchor="middle">🚀</text>
+<text x="720.0" y="357.0" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Handbuch und Prompt-</tspan><tspan x="720.0" dy="29">Bibliothek</tspan></text>
+<circle cx="1253.0" cy="75.9" r="8" fill="#00e0ff"/>
+<text x="1269.0" y="71.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1269.0" dy="0">Gemini-App öffnen und</tspan><tspan x="1269.0" dy="21">anmelden</tspan></text>
+<circle cx="1440.5" cy="146.4" r="8" fill="#00e0ff"/>
+<text x="1456.5" y="131.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1456.5" dy="0">Einstellung</tspan><tspan x="1456.5" dy="21">Chatinhalte im Verlauf</tspan><tspan x="1456.5" dy="21">prüfen</tspan></text>
+<circle cx="1541.8" cy="271.3" r="8" fill="#00e0ff"/>
+<text x="1557.8" y="266.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1557.8" dy="0">Neuer Chat mit kleinem</tspan><tspan x="1557.8" dy="21">erfundenen Auftrag</tspan></text>
+<circle cx="1734.5" cy="468.9" r="8" fill="#b388ff"/>
+<text x="1750.5" y="464.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1750.5" dy="0">Für Prompts, API und</tspan><tspan x="1750.5" dy="21">Dateien</tspan></text>
+<circle cx="1734.9" cy="610.3" r="8" fill="#b388ff"/>
+<text x="1750.9" y="595.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1750.9" dy="0">Volljährig sein,</tspan><tspan x="1750.9" dy="21">Anmeldung mit Google-</tspan><tspan x="1750.9" dy="21">Konto</tspan></text>
+<circle cx="1619.9" cy="730.1" r="8" fill="#b388ff"/>
+<text x="1635.9" y="725.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1635.9" dy="0">PDFs, Text oder</tspan><tspan x="1635.9" dy="21">Tabellen als Eingabe</tspan></text>
+<circle cx="1441.5" cy="933.0" r="8" fill="#ffb74d"/>
+<text x="1457.5" y="918.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1457.5" dy="0">Gemini-App für</tspan><tspan x="1457.5" dy="21">Gespräche und erste</tspan><tspan x="1457.5" dy="21">Entwürfe</tspan></text>
+<circle cx="1254.3" cy="1003.9" r="8" fill="#ffb74d"/>
+<text x="1270.3" y="988.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1270.3" dy="0">AI Studio für</tspan><tspan x="1270.3" dy="21">Entwickler und eigene</tspan><tspan x="1270.3" dy="21">Programme</tspan></text>
+<circle cx="1038.2" cy="998.7" r="8" fill="#ffb74d"/>
+<text x="1054.2" y="983.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1054.2" dy="0">Gemini API bindet</tspan><tspan x="1054.2" dy="21">Gemini in eigene</tspan><tspan x="1054.2" dy="21">Programme ein</tspan></text>
+<circle cx="881.8" cy="998.7" r="8" fill="#69f0ae"/>
+<text x="865.8" y="994.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="865.8" dy="0">Chatinhalte steuern</tspan><tspan x="865.8" dy="21">das Training</tspan></text>
+<circle cx="665.7" cy="1003.9" r="8" fill="#69f0ae"/>
+<text x="649.7" y="978.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="649.7" dy="0">Im Europäischen</tspan><tspan x="649.7" dy="21">Wirtschaftsraum gelten</tspan><tspan x="649.7" dy="21">Datenregeln der</tspan><tspan x="649.7" dy="21">bezahlten Dienste</tspan></text>
+<circle cx="478.5" cy="933.0" r="8" fill="#69f0ae"/>
+<text x="462.5" y="928.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="462.5" dy="0">Nur erfundene Dateien</tspan><tspan x="462.5" dy="21">verwenden</tspan></text>
+<circle cx="242.9" cy="688.4" r="8" fill="#ff80ab"/>
+<text x="226.9" y="673.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="226.9" dy="0">Mit Arbeitskonto</tspan><tspan x="226.9" dy="21">entscheidet der Admin</tspan><tspan x="226.9" dy="21">über AI Studio</tspan></text>
+<circle cx="170.8" cy="524.0" r="8" fill="#ff80ab"/>
+<text x="154.8" y="519.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="154.8" dy="0">API-Schlüssel nie in</tspan><tspan x="154.8" dy="21">Code, Chats oder Git</tspan></text>
+<circle cx="404.8" cy="218.2" r="8" fill="#ffd740"/>
+<text x="388.8" y="203.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="388.8" dy="0">Gemini-Handbuch</tspan><tspan x="388.8" dy="21">erklärt AI Studio,</tspan><tspan x="388.8" dy="21">API, Dateien</tspan></text>
+<circle cx="586.6" cy="95.1" r="8" fill="#ffd740"/>
+<text x="570.6" y="80.1" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="570.6" dy="0">Universal-Prompt</tspan><tspan x="570.6" dy="21">nutzen, Platzhalter</tspan><tspan x="570.6" dy="21">ersetzen</tspan></text>
+</svg>

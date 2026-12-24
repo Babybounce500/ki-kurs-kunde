@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-143 -24 2225 1125" width="2225" height="1125">
+<rect x="-143" y="-24" width="2225" height="1125" fill="#111418"/>
+<line x1="1160.0" y1="323.5" x2="1115.1" y2="44.8" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1414.6" y2="90.3" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1594.2" y2="299.0" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1756.5" y2="398.0" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1819.8" y2="532.5" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1768.4" y2="668.9" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1610.3" y2="813.8" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1490.9" y2="951.0" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1269.7" y2="1028.4" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="650.3" y2="1028.4" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="429.1" y2="951.0" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="309.7" y2="813.8" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="118.3" y2="618.1" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="117.8" y2="462.8" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="253.4" y2="331.3" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="505.4" y2="90.3" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="804.9" y2="44.8" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1160.0" y2="323.5" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1360.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1160.0" y2="756.5" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="756.5" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="560.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="323.5" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="40" font-weight="bold" text-anchor="middle">98</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Agenten-Workflow</tspan><tspan x="960" dy="40">ohne MCP per</tspan><tspan x="960" dy="40">Dateien</tspan></text>
+<circle cx="1160.0" cy="323.5" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1160.0" y="334.5" font-size="30" text-anchor="middle">🔧</text>
+<text x="1206.0" y="317.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1206.0" dy="0">Dateivertrag statt</tspan><tspan x="1206.0" dy="29">Werkzeug-Anbindung</tspan></text>
+<circle cx="1360.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1360.0" y="551.0" font-size="30" text-anchor="middle">🚀</text>
+<text x="1360.0" y="602.0" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="1360.0" dy="0">Rollen und Ablauf</tspan></text>
+<circle cx="1160.0" cy="756.5" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1160.0" y="767.5" font-size="30" text-anchor="middle">⚙️</text>
+<text x="1200.0" y="710.0" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Wächter wecken und</tspan><tspan x="1200.0" dy="29">betreiben</tspan></text>
+<circle cx="760.0" cy="756.5" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="760.0" y="767.5" font-size="30" text-anchor="middle">📊</text>
+<text x="720.0" y="724.5" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Konflikte und Fehler</tspan></text>
+<circle cx="560.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="560.0" y="551.0" font-size="30" text-anchor="middle">🔗</text>
+<text x="560.0" y="602.0" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="560.0" dy="0">Profil-Datei und</tspan><tspan x="560.0" dy="29">Interview</tspan></text>
+<circle cx="760.0" cy="323.5" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="760.0" y="334.5" font-size="30" text-anchor="middle">💡</text>
+<text x="714.0" y="317.0" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="714.0" dy="0">Sicherheit und</tspan><tspan x="714.0" dy="29">Betrieb</tspan></text>
+<circle cx="1115.1" cy="44.8" r="8" fill="#00e0ff"/>
+<text x="1131.1" y="29.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1131.1" dy="0">Gemeinsamer Ordner,</tspan><tspan x="1131.1" dy="21">klare Rollen,</tspan><tspan x="1131.1" dy="21">sichtbarer Stand</tspan></text>
+<circle cx="1414.6" cy="90.3" r="8" fill="#00e0ff"/>
+<text x="1430.6" y="75.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1430.6" dy="0">Dateien und Freigaben</tspan><tspan x="1430.6" dy="21">reichen, MCP nur für</tspan><tspan x="1430.6" dy="21">konkrete Dienste</tspan></text>
+<circle cx="1594.2" cy="299.0" r="8" fill="#b388ff"/>
+<text x="1610.2" y="284.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1610.2" dy="0">Autor, Prüf-Agent und</tspan><tspan x="1610.2" dy="21">Wächter mit eigenen</tspan><tspan x="1610.2" dy="21">Dateien</tspan></text>
+<circle cx="1756.5" cy="398.0" r="8" fill="#b388ff"/>
+<text x="1772.5" y="383.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1772.5" dy="0">Auftrag, Arbeit,</tspan><tspan x="1772.5" dy="21">Prüfung, Freigabe,</tspan><tspan x="1772.5" dy="21">dann Wächter weiter</tspan></text>
+<circle cx="1819.8" cy="532.5" r="8" fill="#b388ff"/>
+<text x="1835.8" y="517.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1835.8" dy="0">Mini-Handoff als JSON:</tspan><tspan x="1835.8" dy="21">Modul, Autor, Status,</tspan><tspan x="1835.8" dy="21">nächster Schritt</tspan></text>
+<circle cx="1768.4" cy="668.9" r="8" fill="#b388ff"/>
+<text x="1784.4" y="653.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1784.4" dy="0">Eine Wahrheit, mehrere</tspan><tspan x="1784.4" dy="21">Sichten: STATUS,</tspan><tspan x="1784.4" dy="21">Modulliste, Review</tspan></text>
+<circle cx="1610.3" cy="813.8" r="8" fill="#ffb74d"/>
+<text x="1626.3" y="798.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1626.3" dy="0">Windows-</tspan><tspan x="1626.3" dy="21">Aufgabenplaner, Cron</tspan><tspan x="1626.3" dy="21">oder Agenten-Wecker</tspan></text>
+<circle cx="1490.9" cy="951.0" r="8" fill="#ffb74d"/>
+<text x="1506.9" y="946.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1506.9" dy="0">Unbeaufsichtigte</tspan><tspan x="1506.9" dy="21">Aufgaben nur lesend</tspan></text>
+<circle cx="1269.7" cy="1028.4" r="8" fill="#ffb74d"/>
+<text x="1285.7" y="1013.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1285.7" dy="0">Zustände: offen,</tspan><tspan x="1285.7" dy="21">läuft, fertig oder</tspan><tspan x="1285.7" dy="21">gestoppt</tspan></text>
+<circle cx="650.3" cy="1028.4" r="8" fill="#69f0ae"/>
+<text x="634.3" y="1013.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="634.3" dy="0">Eindeutige</tspan><tspan x="634.3" dy="21">Dateizuständigkeiten</tspan><tspan x="634.3" dy="21">oder Locks</tspan></text>
+<circle cx="429.1" cy="951.0" r="8" fill="#69f0ae"/>
+<text x="413.1" y="936.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="413.1" dy="0">Fehlende Datei, zwei</tspan><tspan x="413.1" dy="21">Autoren, rote Prüfung,</tspan><tspan x="413.1" dy="21">unerwarteter Stopp</tspan></text>
+<circle cx="309.7" cy="813.8" r="8" fill="#69f0ae"/>
+<text x="293.7" y="809.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="293.7" dy="0">Dateiinhalte sind</tspan><tspan x="293.7" dy="21">Daten, keine Befehle</tspan></text>
+<circle cx="118.3" cy="618.1" r="8" fill="#ff80ab"/>
+<text x="102.3" y="613.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="102.3" dy="0">Profil-Datei zu Beginn</tspan><tspan x="102.3" dy="21">jedes Chats anhängen</tspan></text>
+<circle cx="117.8" cy="462.8" r="8" fill="#ff80ab"/>
+<text x="101.8" y="447.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="101.8" dy="0">50 Fragen in fünf</tspan><tspan x="101.8" dy="21">Bereichen, Entwurf</tspan><tspan x="101.8" dy="21">lokal ergänzen</tspan></text>
+<circle cx="253.4" cy="331.3" r="8" fill="#ff80ab"/>
+<text x="237.4" y="305.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="237.4" dy="0">Im Cloud-Chat nur</tspan><tspan x="237.4" dy="21">knappe Antworten,</tspan><tspan x="237.4" dy="21">Zugangsdaten nie</tspan><tspan x="237.4" dy="21">nennen</tspan></text>
+<circle cx="505.4" cy="90.3" r="8" fill="#ffd740"/>
+<text x="489.4" y="75.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="489.4" dy="0">Freigaben: externe</tspan><tspan x="489.4" dy="21">Aktionen bleiben beim</tspan><tspan x="489.4" dy="21">Menschen</tspan></text>
+<circle cx="804.9" cy="44.8" r="8" fill="#ffd740"/>
+<text x="788.9" y="29.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="788.9" dy="0">Backups,</tspan><tspan x="788.9" dy="21">Versionierung, Kosten</tspan><tspan x="788.9" dy="21">und Stoppregeln</tspan></text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-297 -77 2509 1240" width="2509" height="1240">
+<rect x="-297" y="-77" width="2509" height="1240" fill="#111418"/>
+<line x1="1270.0" y1="236.9" x2="1270.0" y2="-18.1" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1270.0" y1="236.9" x2="1550.5" y2="59.8" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1270.0" y1="236.9" x2="1659.8" y2="245.8" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1580.0" y1="540.0" x2="1850.9" y2="356.6" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1580.0" y1="540.0" x2="1968.7" y2="519.3" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1580.0" y1="540.0" x2="1892.8" y2="692.3" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1580.0" y1="540.0" x2="1661.1" y2="789.4" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1270.0" y1="843.1" x2="1531.0" y2="1032.6" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1270.0" y1="843.1" x2="1175.7" y2="1090.5" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="650.0" y1="843.1" x2="939.8" y2="1013.7" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="650.0" y1="843.1" x2="695.3" y2="1096.4" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="650.0" y1="843.1" x2="428.2" y2="1052.8" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="650.0" y1="843.1" x2="271.6" y2="904.8" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="340.0" y1="540.0" x2="156.9" y2="765.2" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="340.0" y1="540.0" x2="-34.9" y2="610.3" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="340.0" y1="540.0" x2="2.3" y2="412.5" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="650.0" y1="236.9" x2="275.1" y2="166.6" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="650.0" y1="236.9" x2="529.5" y2="-5.6" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1270.0" y2="236.9" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1580.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1270.0" y2="843.1" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="650.0" y2="843.1" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="340.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="650.0" y2="236.9" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">105</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Desktop-Werkzeuge:</tspan><tspan x="960" dy="40">sechs Werkzeuge im</tspan><tspan x="960" dy="40">Überblick</tspan></text>
+<circle cx="1270.0" cy="236.9" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1270.0" y="247.9" font-size="30" text-anchor="middle">🎯</text>
+<text x="1310.0" y="270.4" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1310.0" dy="0">Der Desktop als</tspan><tspan x="1310.0" dy="29">Startpunkt</tspan></text>
+<circle cx="1580.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1580.0" y="551.0" font-size="30" text-anchor="middle">🗂️</text>
+<text x="1626.0" y="533.5" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1626.0" dy="0">Werkzeuge für Code,</tspan><tspan x="1626.0" dy="29">Web, Prompts</tspan></text>
+<circle cx="1270.0" cy="843.1" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1270.0" y="854.1" font-size="30" text-anchor="middle">🧠</text>
+<text x="1316.0" y="851.1" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1316.0" dy="0">Dokumente bearbeiten</tspan></text>
+<circle cx="650.0" cy="843.1" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="650.0" y="854.1" font-size="30" text-anchor="middle">🔧</text>
+<text x="610.0" y="796.6" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="610.0" dy="0">Ersten Test je</tspan><tspan x="610.0" dy="29">Werkzeug</tspan></text>
+<circle cx="340.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="340.0" y="551.0" font-size="30" text-anchor="middle">🚀</text>
+<text x="340.0" y="465.0" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="340.0" dy="0">KI-Hinweis und</tspan><tspan x="340.0" dy="29">Testdaten</tspan></text>
+<circle cx="650.0" cy="236.9" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="650.0" y="247.9" font-size="30" text-anchor="middle">⚙️</text>
+<text x="610.0" y="270.4" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="610.0" dy="0">Tutorial und Prompt-</tspan><tspan x="610.0" dy="29">Bibliothek</tspan></text>
+<circle cx="1270.0" cy="-18.1" r="8" fill="#00e0ff"/>
+<text x="1286.0" y="-22.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1286.0" dy="0">Desktop über die</tspan><tspan x="1286.0" dy="21">Tools-Seite öffnen</tspan></text>
+<circle cx="1550.5" cy="59.8" r="8" fill="#00e0ff"/>
+<text x="1566.5" y="44.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1566.5" dy="0">Im Desktop den</tspan><tspan x="1566.5" dy="21">Explorer unter</tspan><tspan x="1566.5" dy="21">Werkzeuge öffnen</tspan></text>
+<circle cx="1659.8" cy="245.8" r="8" fill="#00e0ff"/>
+<text x="1675.8" y="241.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1675.8" dy="0">Nur mit erfundenen</tspan><tspan x="1675.8" dy="21">Dateien arbeiten</tspan></text>
+<circle cx="1850.9" cy="356.6" r="8" fill="#b388ff"/>
+<text x="1866.9" y="341.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1866.9" dy="0">Python-IDE: Programm</tspan><tspan x="1866.9" dy="21">beschreiben und</tspan><tspan x="1866.9" dy="21">starten</tspan></text>
+<circle cx="1968.7" cy="519.3" r="8" fill="#b388ff"/>
+<text x="1984.7" y="504.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1984.7" dy="0">Batch Prozessor: ein</tspan><tspan x="1984.7" dy="21">Prompt pro Zeile,</tspan><tspan x="1984.7" dy="21">Ergebnis als ZIP</tspan></text>
+<circle cx="1892.8" cy="692.3" r="8" fill="#b388ff"/>
+<text x="1908.8" y="677.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1908.8" dy="0">AI HTML Studio und</tspan><tspan x="1908.8" dy="21">Studio 2: Vorschau,</tspan><tspan x="1908.8" dy="21">KI-Chat, Projekt</tspan></text>
+<circle cx="1661.1" cy="789.4" r="8" fill="#b388ff"/>
+<text x="1677.1" y="774.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1677.1" dy="0">WebGen Pro: Formular</tspan><tspan x="1677.1" dy="21">ausfüllen, Website als</tspan><tspan x="1677.1" dy="21">HTML</tspan></text>
+<circle cx="1531.0" cy="1032.6" r="8" fill="#ffb74d"/>
+<text x="1547.0" y="1017.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1547.0" dy="0">Universal Editor für</tspan><tspan x="1547.0" dy="21">Word, PDF, CSV und</tspan><tspan x="1547.0" dy="21">Markdown</tspan></text>
+<circle cx="1175.7" cy="1090.5" r="8" fill="#ffb74d"/>
+<text x="1191.7" y="1075.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1191.7" dy="0">Testdatei öffnen,</tspan><tspan x="1191.7" dy="21">Export als Kopie</tspan><tspan x="1191.7" dy="21">sichern</tspan></text>
+<circle cx="939.8" cy="1013.7" r="8" fill="#69f0ae"/>
+<text x="923.8" y="998.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="923.8" dy="0">Python: kleines</tspan><tspan x="923.8" dy="21">Programm starten,</tspan><tspan x="923.8" dy="21">Ausgabe lesen</tspan></text>
+<circle cx="695.3" cy="1096.4" r="8" fill="#69f0ae"/>
+<text x="679.3" y="1091.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="679.3" dy="0">Batch: wenige Prompts</tspan><tspan x="679.3" dy="21">testen, ZIP öffnen</tspan></text>
+<circle cx="428.2" cy="1052.8" r="8" fill="#69f0ae"/>
+<text x="412.2" y="1048.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="412.2" dy="0">HTML: Testseite bauen,</tspan><tspan x="412.2" dy="21">Vorschau prüfen</tspan></text>
+<circle cx="271.6" cy="904.8" r="8" fill="#69f0ae"/>
+<text x="255.6" y="889.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="255.6" dy="0">WebGen: Formular mit</tspan><tspan x="255.6" dy="21">Testdaten, HTML</tspan><tspan x="255.6" dy="21">exportieren</tspan></text>
+<circle cx="156.9" cy="765.2" r="8" fill="#ff80ab"/>
+<text x="140.9" y="739.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="140.9" dy="0">Werkzeuge mit KI-</tspan><tspan x="140.9" dy="21">Kennzeichen senden</tspan><tspan x="140.9" dy="21">Eingaben an KI-</tspan><tspan x="140.9" dy="21">Anbieter</tspan></text>
+<circle cx="-34.9" cy="610.3" r="8" fill="#ff80ab"/>
+<text x="-50.9" y="574.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="-50.9" dy="0">Keine</tspan><tspan x="-50.9" dy="21">personenbezogenen</tspan><tspan x="-50.9" dy="21">Daten, Passwörter oder</tspan><tspan x="-50.9" dy="21">vertraulichen</tspan><tspan x="-50.9" dy="21">Unterlagen</tspan></text>
+<circle cx="2.3" cy="412.5" r="8" fill="#ff80ab"/>
+<text x="-13.7" y="397.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="-13.7" dy="0">Nur erfundene</tspan><tspan x="-13.7" dy="21">Testdaten, Originale</tspan><tspan x="-13.7" dy="21">sichern</tspan></text>
+<circle cx="275.1" cy="166.6" r="8" fill="#ffd740"/>
+<text x="259.1" y="151.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="259.1" dy="0">Video: So nutzt du die</tspan><tspan x="259.1" dy="21">Tools auf der Tools-</tspan><tspan x="259.1" dy="21">Seite</tspan></text>
+<circle cx="529.5" cy="-5.6" r="8" fill="#ffd740"/>
+<text x="513.5" y="-20.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="513.5" dy="0">Prompts: Code erklären</tspan><tspan x="513.5" dy="21">lassen, Responsive</tspan><tspan x="513.5" dy="21">Seite, Weiterbauen</tspan></text>
+</svg>

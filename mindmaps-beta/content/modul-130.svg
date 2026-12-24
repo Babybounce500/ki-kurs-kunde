@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-204 -43 2300 1178" width="2300" height="1178">
+<rect x="-204" y="-43" width="2300" height="1178" fill="#111418"/>
+<line x1="1190.0" y1="297.5" x2="1299.7" y2="25.6" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1190.0" y1="297.5" x2="1520.9" y2="103.0" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1190.0" y1="297.5" x2="1640.3" y2="240.3" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1420.0" y1="540.0" x2="1861.7" y2="461.9" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1420.0" y1="540.0" x2="1862.2" y2="617.2" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1420.0" y1="540.0" x2="1726.6" y2="748.7" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1190.0" y1="782.5" x2="1522.0" y2="976.3" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1190.0" y1="782.5" x2="1301.3" y2="1054.2" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1190.0" y1="782.5" x2="1046.3" y2="1048.5" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="782.5" x2="955.8" y2="1026.4" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="782.5" x2="733.7" y2="1062.5" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="782.5" x2="510.7" y2="1028.6" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="782.5" x2="342.5" y2="933.3" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="500.0" y1="540.0" x2="193.4" y2="748.7" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="500.0" y1="540.0" x2="57.8" y2="617.2" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="500.0" y1="540.0" x2="58.3" y2="461.9" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="297.5" x2="270.0" y2="294.6" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="297.5" x2="329.8" y2="159.5" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="297.5" x2="489.4" y2="58.9" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="730.0" y1="297.5" x2="709.1" y2="17.8" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1190.0" y2="297.5" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1420.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1190.0" y2="782.5" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="730.0" y2="782.5" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="500.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="730.0" y2="297.5" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">130</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Reproduzierbarkeit:</tspan><tspan x="960" dy="40">Manifeste, Runs,</tspan><tspan x="960" dy="40">Messprotokolle</tspan></text>
+<circle cx="1190.0" cy="297.5" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1190.0" y="308.5" font-size="30" text-anchor="middle">🔧</text>
+<text x="1230.0" y="331.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1230.0" dy="0">Reproduzierbar heißt</tspan><tspan x="1230.0" dy="29">wiederholbar</tspan></text>
+<circle cx="1420.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1420.0" y="551.0" font-size="30" text-anchor="middle">🚀</text>
+<text x="1420.0" y="465.0" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="1420.0" dy="0">Drei Teile jedes</tspan><tspan x="1420.0" dy="29">Laufs</tspan></text>
+<circle cx="1190.0" cy="782.5" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1190.0" y="793.5" font-size="30" text-anchor="middle">⚙️</text>
+<text x="1230.0" y="736.0" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1230.0" dy="0">Run-Ordner als</tspan><tspan x="1230.0" dy="29">Charge</tspan></text>
+<circle cx="730.0" cy="782.5" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="730.0" y="793.5" font-size="30" text-anchor="middle">📊</text>
+<text x="684.0" y="790.5" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="684.0" dy="0">Messprotokoll</tspan></text>
+<circle cx="500.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="500.0" y="551.0" font-size="30" text-anchor="middle">🔗</text>
+<text x="500.0" y="465.0" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="500.0" dy="0">Prüfsumme als</tspan><tspan x="500.0" dy="29">Fingerabdruck</tspan></text>
+<circle cx="730.0" cy="297.5" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="730.0" y="308.5" font-size="30" text-anchor="middle">💡</text>
+<text x="690.0" y="345.5" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="690.0" dy="0">Vier Stellschrauben</tspan></text>
+<circle cx="1299.7" cy="25.6" r="8" fill="#00e0ff"/>
+<text x="1315.7" y="10.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1315.7" dy="0">Kein Zufallserfolg,</tspan><tspan x="1315.7" dy="21">sondern ein</tspan><tspan x="1315.7" dy="21">nachprüfbarer Prozess</tspan></text>
+<circle cx="1520.9" cy="103.0" r="8" fill="#00e0ff"/>
+<text x="1536.9" y="98.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1536.9" dy="0">Ein Fremder wiederholt</tspan><tspan x="1536.9" dy="21">mit denselben Eingaben</tspan></text>
+<circle cx="1640.3" cy="240.3" r="8" fill="#00e0ff"/>
+<text x="1656.3" y="225.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1656.3" dy="0">Hat gestern</tspan><tspan x="1656.3" dy="21">funktioniert: nur eine</tspan><tspan x="1656.3" dy="21">Erinnerung</tspan></text>
+<circle cx="1861.7" cy="461.9" r="8" fill="#b388ff"/>
+<text x="1877.7" y="457.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1877.7" dy="0">Spec: Eingabe mit</tspan><tspan x="1877.7" dy="21">Regeln und Quellen</tspan></text>
+<circle cx="1862.2" cy="617.2" r="8" fill="#b388ff"/>
+<text x="1878.2" y="612.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1878.2" dy="0">Result: tatsächlich</tspan><tspan x="1878.2" dy="21">entstandene Ausgabe</tspan></text>
+<circle cx="1726.6" cy="748.7" r="8" fill="#b388ff"/>
+<text x="1742.6" y="744.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1742.6" dy="0">Manifest: Beleg mit</tspan><tspan x="1742.6" dy="21">Prüfsummen und Modell</tspan></text>
+<circle cx="1522.0" cy="976.3" r="8" fill="#ffb74d"/>
+<text x="1538.0" y="971.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1538.0" dy="0">Alles zu einem Lauf an</tspan><tspan x="1538.0" dy="21">einer Stelle</tspan></text>
+<circle cx="1301.3" cy="1054.2" r="8" fill="#ffb74d"/>
+<text x="1317.3" y="1049.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1317.3" dy="0">Eindeutiger Name mit</tspan><tspan x="1317.3" dy="21">Datum</tspan></text>
+<circle cx="1046.3" cy="1048.5" r="8" fill="#ffb74d"/>
+<text x="1062.3" y="1033.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1062.3" dy="0">Protokoll: was gemacht</tspan><tspan x="1062.3" dy="21">wurde, wann und unter</tspan><tspan x="1062.3" dy="21">welchen Bedingungen</tspan></text>
+<circle cx="955.8" cy="1026.4" r="8" fill="#69f0ae"/>
+<text x="939.8" y="1011.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="939.8" dy="0">Methode festlegen,</tspan><tspan x="939.8" dy="21">bevor das Ergebnis</tspan><tspan x="939.8" dy="21">gesehen wird</tspan></text>
+<circle cx="733.7" cy="1062.5" r="8" fill="#69f0ae"/>
+<text x="717.7" y="1047.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="717.7" dy="0">Bedingungen: Modell,</tspan><tspan x="717.7" dy="21">Version, Eingaben,</tspan><tspan x="717.7" dy="21">Umgebung</tspan></text>
+<circle cx="510.7" cy="1028.6" r="8" fill="#69f0ae"/>
+<text x="494.7" y="1013.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="494.7" dy="0">Wiederholungen planen,</tspan><tspan x="494.7" dy="21">dann Ergebnis</tspan><tspan x="494.7" dy="21">eintragen</tspan></text>
+<circle cx="342.5" cy="933.3" r="8" fill="#69f0ae"/>
+<text x="326.5" y="928.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="326.5" dy="0">Ohne Protokoll nur</tspan><tspan x="326.5" dy="21">eine Behauptung</tspan></text>
+<circle cx="193.4" cy="748.7" r="8" fill="#ff80ab"/>
+<text x="177.4" y="733.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="177.4" dy="0">SHA-256 berechnet</tspan><tspan x="177.4" dy="21">einen festen Wert aus</tspan><tspan x="177.4" dy="21">dem Inhalt</tspan></text>
+<circle cx="57.8" cy="617.2" r="8" fill="#ff80ab"/>
+<text x="41.8" y="602.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="41.8" dy="0">Ein geänderter</tspan><tspan x="41.8" dy="21">Buchstabe ergibt einen</tspan><tspan x="41.8" dy="21">anderen Wert</tspan></text>
+<circle cx="58.3" cy="461.9" r="8" fill="#ff80ab"/>
+<text x="42.3" y="446.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="42.3" dy="0">Kopie vergleichen,</tspan><tspan x="42.3" dy="21">ohne die Datei zu</tspan><tspan x="42.3" dy="21">öffnen</tspan></text>
+<circle cx="270.0" cy="294.6" r="8" fill="#ffd740"/>
+<text x="254.0" y="290.1" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="254.0" dy="0">Pipeline-Skripte statt</tspan><tspan x="254.0" dy="21">Handarbeit</tspan></text>
+<circle cx="329.8" cy="159.5" r="8" fill="#ffd740"/>
+<text x="313.8" y="155.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="313.8" dy="0">Versionsstände von</tspan><tspan x="313.8" dy="21">Vorlage und Werkzeug</tspan></text>
+<circle cx="489.4" cy="58.9" r="8" fill="#ffd740"/>
+<text x="473.4" y="43.9" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="473.4" dy="0">Seeds, bei</tspan><tspan x="473.4" dy="21">Sprachmodellen nur</tspan><tspan x="473.4" dy="21">eingeschränkt</tspan></text>
+<circle cx="709.1" cy="17.8" r="8" fill="#ffd740"/>
+<text x="693.1" y="13.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="693.1" dy="0">Modellangabe mit</tspan><tspan x="693.1" dy="21">Konfiguration</tspan></text>
+</svg>

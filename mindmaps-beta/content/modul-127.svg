@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="-144 -17 2217 1118" width="2217" height="1118">
+<rect x="-144" y="-17" width="2217" height="1118" fill="#111418"/>
+<line x1="1160.0" y1="323.5" x2="1269.7" y2="51.6" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1490.9" y2="129.0" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="323.5" x2="1610.3" y2="266.2" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1768.4" y2="411.1" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1819.8" y2="547.5" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1756.5" y2="682.0" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1360.0" y1="540.0" x2="1594.2" y2="781.0" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1492.0" y2="950.3" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1271.3" y2="1028.2" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1160.0" y1="756.5" x2="1016.3" y2="1022.5" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="903.7" y2="1022.5" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="648.7" y2="1028.2" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="756.5" x2="428.0" y2="950.3" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="253.4" y2="748.7" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="117.8" y2="617.2" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="560.0" y1="540.0" x2="118.3" y2="461.9" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="309.7" y2="266.2" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="429.1" y2="129.0" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="760.0" y1="323.5" x2="650.3" y2="51.6" stroke="#ffd740" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="1160.0" y2="323.5" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1360.0" y2="540.0" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1160.0" y2="756.5" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="756.5" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="560.0" y2="540.0" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="760.0" y2="323.5" stroke="#ffd740" stroke-width="4" stroke-opacity="0.8"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">127</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle" stroke="#111418" stroke-width="8" paint-order="stroke" stroke-linejoin="round"><tspan x="960" dy="0">Skalieren: Batch,</tspan><tspan x="960" dy="40">Dedup, Gateway</tspan></text>
+<circle cx="1160.0" cy="323.5" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="1160.0" y="334.5" font-size="30" text-anchor="middle">🧠</text>
+<text x="1200.0" y="357.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Fünf Schritte der</tspan><tspan x="1200.0" dy="29">Linie</tspan></text>
+<circle cx="1360.0" cy="540.0" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1360.0" y="551.0" font-size="30" text-anchor="middle">🔧</text>
+<text x="1360.0" y="494.0" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle"><tspan x="1360.0" dy="0">Fachbegriffe</tspan></text>
+<circle cx="1160.0" cy="756.5" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1160.0" y="767.5" font-size="30" text-anchor="middle">🚀</text>
+<text x="1200.0" y="710.0" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start"><tspan x="1200.0" dy="0">Gateway statt</tspan><tspan x="1200.0" dy="29">Einzeladressen</tspan></text>
+<circle cx="760.0" cy="756.5" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="760.0" y="767.5" font-size="30" text-anchor="middle">⚙️</text>
+<text x="714.0" y="764.5" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="714.0" dy="0">Dubletten finden</tspan></text>
+<circle cx="560.0" cy="540.0" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="560.0" y="551.0" font-size="30" text-anchor="middle">📊</text>
+<text x="520.0" y="508.0" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="520.0" dy="0">Stufen</tspan></text>
+<circle cx="760.0" cy="323.5" r="32" fill="#1a1d23" stroke="#ffd740" stroke-width="4"/>
+<text x="760.0" y="334.5" font-size="30" text-anchor="middle">🔗</text>
+<text x="720.0" y="371.5" fill="#ffd740" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end"><tspan x="720.0" dy="0">Kennzahlen</tspan></text>
+<circle cx="1269.7" cy="51.6" r="8" fill="#00e0ff"/>
+<text x="1285.7" y="36.6" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1285.7" dy="0">Inventur aller</tspan><tspan x="1285.7" dy="21">Projekte, Ordner und</tspan><tspan x="1285.7" dy="21">Versionen</tspan></text>
+<circle cx="1490.9" cy="129.0" r="8" fill="#00e0ff"/>
+<text x="1506.9" y="124.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1506.9" dy="0">Tiering: Einstufung in</tspan><tspan x="1506.9" dy="21">eine Stufe</tspan></text>
+<circle cx="1610.3" cy="266.2" r="8" fill="#00e0ff"/>
+<text x="1626.3" y="261.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1626.3" dy="0">Dedup, Priorisierung,</tspan><tspan x="1626.3" dy="21">Bündelung</tspan></text>
+<circle cx="1768.4" cy="411.1" r="8" fill="#b388ff"/>
+<text x="1784.4" y="396.1" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1784.4" dy="0">Takt: Rhythmus, in dem</tspan><tspan x="1784.4" dy="21">fertige Stücke die</tspan><tspan x="1784.4" dy="21">Linie verlassen</tspan></text>
+<circle cx="1819.8" cy="547.5" r="8" fill="#b388ff"/>
+<text x="1835.8" y="532.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1835.8" dy="0">Charge oder Batch:</tspan><tspan x="1835.8" dy="21">Gruppe von Aufträgen,</tspan><tspan x="1835.8" dy="21">die gemeinsam läuft</tspan></text>
+<circle cx="1756.5" cy="682.0" r="8" fill="#b388ff"/>
+<text x="1772.5" y="677.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1772.5" dy="0">Dedup: Entfernen</tspan><tspan x="1772.5" dy="21">doppelter Stände</tspan></text>
+<circle cx="1594.2" cy="781.0" r="8" fill="#b388ff"/>
+<text x="1610.2" y="766.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1610.2" dy="0">Wächter beobachtet</tspan><tspan x="1610.2" dy="21">Läufe und meldet</tspan><tspan x="1610.2" dy="21">Hänger</tspan></text>
+<circle cx="1492.0" cy="950.3" r="8" fill="#ffb74d"/>
+<text x="1508.0" y="935.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1508.0" dy="0">Deployment: eigene</tspan><tspan x="1508.0" dy="21">Adresse und eigenes</tspan><tspan x="1508.0" dy="21">Hosting</tspan></text>
+<circle cx="1271.3" cy="1028.2" r="8" fill="#ffb74d"/>
+<text x="1287.3" y="1013.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1287.3" dy="0">Gateway: gemeinsame</tspan><tspan x="1287.3" dy="21">Eingangstür für</tspan><tspan x="1287.3" dy="21">Anfragen</tspan></text>
+<circle cx="1016.3" cy="1022.5" r="8" fill="#ffb74d"/>
+<text x="1032.3" y="1007.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1032.3" dy="0">Fällt das Gateway aus,</tspan><tspan x="1032.3" dy="21">sind alle Apps</tspan><tspan x="1032.3" dy="21">betroffen</tspan></text>
+<circle cx="903.7" cy="1022.5" r="8" fill="#69f0ae"/>
+<text x="887.7" y="1018.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="887.7" dy="0">Name ist der</tspan><tspan x="887.7" dy="21">schwächste Hinweis</tspan></text>
+<circle cx="648.7" cy="1028.2" r="8" fill="#69f0ae"/>
+<text x="632.7" y="1023.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="632.7" dy="0">Prüfsumme als exakter</tspan><tspan x="632.7" dy="21">Fingerabdruck</tspan></text>
+<circle cx="428.0" cy="950.3" r="8" fill="#69f0ae"/>
+<text x="412.0" y="935.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="412.0" dy="0">Unscharfer Vergleich</tspan><tspan x="412.0" dy="21">mit menschlicher</tspan><tspan x="412.0" dy="21">Prüfung</tspan></text>
+<circle cx="253.4" cy="748.7" r="8" fill="#ff80ab"/>
+<text x="237.4" y="744.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="237.4" dy="0">Fertig: darf ins</tspan><tspan x="237.4" dy="21">Gateway</tspan></text>
+<circle cx="117.8" cy="617.2" r="8" fill="#ff80ab"/>
+<text x="101.8" y="612.7" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="101.8" dy="0">Rohbau: Nacharbeit vor</tspan><tspan x="101.8" dy="21">Live</tspan></text>
+<circle cx="118.3" cy="461.9" r="8" fill="#ff80ab"/>
+<text x="102.3" y="457.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="102.3" dy="0">Ablage archivieren,</tspan><tspan x="102.3" dy="21">unklar erst prüfen</tspan></text>
+<circle cx="309.7" cy="266.2" r="8" fill="#ffd740"/>
+<text x="293.7" y="272.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="293.7" dy="0">Anteil der Dubletten</tspan></text>
+<circle cx="429.1" cy="129.0" r="8" fill="#ffd740"/>
+<text x="413.1" y="124.5" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="413.1" dy="0">Anteil eingestufter</tspan><tspan x="413.1" dy="21">Projekte</tspan></text>
+<circle cx="650.3" cy="51.6" r="8" fill="#ffd740"/>
+<text x="634.3" y="47.1" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="634.3" dy="0">Eigene Auslieferungen</tspan><tspan x="634.3" dy="21">pro App</tspan></text>
+</svg>
