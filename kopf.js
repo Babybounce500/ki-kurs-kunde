@@ -9,7 +9,7 @@
     { gruppe: '', punkte: [
       ['kurs', 'Kurs', 'kurs.html'], ['tutorial', 'Tutorial', 'tutorial.html'], ['uebungen', 'Übungen', 'uebungen.html'], ['handbuecher', 'Handbücher', 'handbuecher.html'],
       ['selbsttest', 'Selbsttest', 'selbsttest.html'], ['prompts', 'Prompts', 'prompts.html'], ['templates', 'Templates', 'templates.html'],
-      ['ebooks', 'E-Books', 'ebooks.html'], ['tools', 'Tools', 'tools.html']
+      ['ebooks', 'E-Books', 'ebooks.html'], ['tools', 'Tools', 'tools.html'], ['glossar', 'Glossar', 'glossar.html']
     ] }
   ];
   const KURZ = MENUE[0].punkte.map(p => [p[0], p[1]]);
