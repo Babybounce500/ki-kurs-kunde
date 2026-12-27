@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>KI-Tool-Landschaft – KI-Kurs</title>
+<meta name="description" content="Überblick über Klassen und Anbieter generativer KI-Tools mit Nutzen, ungefähren Kosten, Gratis-Optionen und Risiken (Stand Dez 2026).">
+<meta name="theme-color" content="#0a121c">
+<link rel="alternate" hreflang="en" href="https://babybounce500.github.io/ai-course-en-preview/tools/ai-tools-landscape.html">
+<link rel="stylesheet" href="kunde.css">
+<script src="theme.js"></script>
+<style>
+  :root {
+    --panel: var(--karte); --panel-solid: var(--bg-tief); --panel-soft: var(--karte-hoch);
+    --border: var(--linie); --border-strong: var(--akzent);
+    --accent: var(--akzent); --accent-2: var(--akzent-hell);
+    --muted: var(--gedaempft); --danger: var(--fehler); --hdr-h: 58px; --kopf-h: 64px;
+  }
+  * { box-sizing: border-box; }
+  main { max-width: 1180px; margin: 0 auto; padding: 14px var(--rand) 90px; }
+  h1, h2, h3 { letter-spacing: 0.04em; margin: 0; }
+  h2 { font-size: 1.05rem; color: var(--accent); margin: 0 0 10px; text-transform: uppercase; }
+  h3 { font-size: 0.95rem; }
+  .sec { padding-top: 26px; scroll-margin-top: calc(var(--kopf-h) + var(--hdr-h) + 8px); min-width: 0; }
+  p { overflow-wrap: anywhere; }
+  [hidden] { display: none !important; }
+  .tag-x { font: inherit; background: none; border: 1px solid var(--border); color: var(--text); cursor: pointer; min-width: 32px; min-height: 32px; border-radius: 6px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+
+  /* header */
+  .hdr, .scrollchips { font-family: var(--sans); }
+  kbd { font: inherit; font-size: .85em; border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; background: var(--bg-tief); }
+  .eingebettet .hdr { top: 0; }
+  .eingebettet main { padding-top: 6px; }
+  .seitenkopf { padding: 18px 0 4px; }
+  .seitenkopf h1 { margin-bottom: 8px; }
+  .langsw { text-decoration: none; font-weight: 700; }
+  .hdr { position: sticky; top: var(--kopf-h); z-index: 30; height: var(--hdr-h); display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: var(--kopf-bg); border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+  .hdr .ttl { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .hdr .ttl span { color: var(--accent); }
+  .hdr .stand { font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+  .hdr .sp { flex: 1; }
+  .ib { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; min-height: 44px; min-width: 44px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; }
+  .ib:hover { border-color: var(--border-strong); }
+  .ib[aria-pressed="true"], .ib.on { border-color: var(--accent); background: color-mix(in srgb, var(--akzent) 18%, transparent); }
+  .ib .cnt { font-size: 0.75rem; color: var(--auf-akzent); background: var(--accent-2); border-radius: 999px; padding: 0 6px; min-width: 18px; text-align: center; font-weight: 700; }
+  .ib .cnt:empty, .ib .cnt[data-n="0"] { display: none; }
+  .burger-ic { display: inline-block; width: 20px; height: 14px; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); position: relative; }
+  .burger-ic::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid var(--text); }
+  .lbl { display: none; }
+  @media (min-width: 760px) { .lbl { display: inline; } .hdr .ttl { font-size: 1.05rem; } }
+  @media (max-width: 430px) { .hdr .stand { display: none; } .hdr .ttl { font-size: 0.8rem; letter-spacing: 0.02em; } .ib { min-width: 42px; padding: 6px 8px; } .hdr { gap: 6px; padding: 6px 8px; } }
+
+  /* drawers / overlays */
+  .scrim { position: fixed; inset: 0; background: var(--schleier); z-index: 55; display: none; }
+  .scrim.show { display: block; }
+  .drawer, .panel { position: fixed; top: 0; bottom: 0; background: var(--panel-solid); border-color: var(--border-strong); overflow-y: auto; visibility: hidden; z-index: 60; transition: transform .2s ease, visibility 0s linear .2s; overscroll-behavior: contain; }
+  .drawer { left: 0; width: min(330px, 88vw); border-right: 1px solid var(--border-strong); transform: translateX(-102%); }
+  .panel { right: 0; width: min(560px, 100vw); border-left: 1px solid var(--border-strong); transform: translateX(102%); z-index: 65; }
+  .drawer.open, .panel.open { transform: none; visibility: visible; transition: transform .2s ease, visibility 0s; }
+  .dh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: var(--panel-solid); z-index: 1; }
+  .dh h2 { margin: 0; font-size: 0.9rem; }
+  .nav { list-style: none; margin: 0; padding: 8px 8px 16px; font-size: 0.95rem; }
+  .nav a, .nav button.navb { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 8px; color: var(--text); text-decoration: none; background: none; border: 1px solid transparent; font: inherit; text-align: left; cursor: pointer; }
+  .nav a:hover, .nav button.navb:hover { background: color-mix(in srgb, var(--akzent) 10%, transparent); }
+  .nav [aria-current="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--akzent) 18%, transparent); color: var(--text); }
+  .nav .sub { list-style: none; margin: 2px 0 8px 14px; padding: 0 0 0 8px; border-left: 1px solid var(--border); }
+  .nav .sub a, .nav .sub button.navb { min-height: 40px; font-size: 0.88rem; }
+  .nav .n { color: var(--muted); font-size: 0.8rem; }
+  .nav .grp { font-family: var(--display); font-size: 0.68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); padding: 12px 12px 4px; }
+
+  /* notice */
+  .notice { margin: 14px 0; padding: 12px 14px; background: var(--panel-soft); border: 1px solid var(--border); border-left: 3px solid var(--warn); border-radius: 8px; font-size: 0.92rem; }
+  .notice strong { color: var(--warn); }
+  .flead { font-size: 0.93rem; color: var(--muted); margin: 0 0 10px; }
+
+  /* tiles */
+  .tiles { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 560px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+  .tile { font: inherit; color: var(--text); text-align: left; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 44px; }
+  .tile:hover { border-color: var(--accent); background: color-mix(in srgb, var(--akzent) 7%, transparent); }
+  .tile .top { display: flex; align-items: center; gap: 10px; }
+  .ico { flex: none; width: 42px; height: 42px; border-radius: 10px; border: 1px solid var(--border-strong); background: color-mix(in srgb, var(--akzent) 10%, transparent); color: var(--accent-2); font-family: var(--display); font-size: 0.68rem; display: flex; align-items: center; justify-content: center; }
+  .tile .nm { font-family: var(--display); font-size: 0.85rem; line-height: 1.25; overflow-wrap: anywhere; }
+  .tile .ct { margin-left: auto; font-weight: 700; font-size: 1.15rem; color: var(--accent-2); }
+  .tile .bl { font-size: 0.84rem; color: var(--muted); margin: 0; }
+  .tile .ft { font-size: 0.78rem; color: var(--accent-2); }
+
+  /* toolbar */
+  .toolbar { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; margin: 6px 0 8px; }
+  .toolbar > div:first-child { grid-column: 1 / -1; }
+  @media (min-width: 760px) { .toolbar { grid-template-columns: 2fr 1fr 1fr; } .toolbar > div:first-child { grid-column: auto; } }
+  input[type=search], select, .btn { font: inherit; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-height: 44px; min-width: 0; width: 100%; }
+  .btn { cursor: pointer; width: auto; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  .btn:hover { border-color: var(--border-strong); }
+  .btn[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--akzent) 16%, transparent); }
+  .row2 { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+  @media (max-width: 520px) { .row2 .btn { padding: 8px 10px; font-size: 0.88rem; } .fchip { font-size: 0.8rem; padding: 4px 10px; } }
+  .fchip { font: inherit; font-size: 0.84rem; color: var(--text); background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; cursor: pointer; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; }
+  .fchip:hover { border-color: var(--border-strong); }
+  .fchip[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--akzent) 20%, transparent); color: var(--text); }
+  .fchip .n { color: var(--muted); }
+  .scrollchips { scrollbar-color: var(--accent) transparent; display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 8px; margin: 4px 0; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .scrollchips .fchip { flex: none; white-space: nowrap; }
+  .active { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; font-size: 0.85rem; }
+  .active .lab { color: var(--muted); }
+  .ftag { display: inline-flex; align-items: center; gap: 4px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--akzent) 14%, transparent); border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 0.8rem; }
+  .ftag button { font: inherit; background: none; border: 0; color: var(--text); cursor: pointer; min-width: 28px; min-height: 28px; border-radius: 50%; }
+  .ftag button:hover { background: rgba(255,255,255,0.12); }
+  .crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; font-size: 0.9rem; }
+  .crumb button { font: inherit; color: var(--accent-2); background: none; border: 0; text-decoration: underline; cursor: pointer; padding: 6px 4px; min-height: 36px; }
+  .summary { font-size: 0.9rem; color: var(--muted); margin: 6px 0; }
+  .classbox { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 8px 0 12px; }
+  .classbox summary { cursor: pointer; font-family: var(--display); font-size: 0.9rem; min-height: 36px; display: flex; align-items: center; }
+  .classbox p { margin: 6px 0; font-size: 0.92rem; }
+  .classbox b { color: var(--accent-2); }
+
+  /* list rows */
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .row { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+  .row.sel { border-color: var(--accent); }
+  .rh { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 10px; align-items: center; padding: 8px 10px; }
+  .rmain { min-width: 0; }
+  .rname { font: inherit; font-family: var(--display); font-size: 0.9rem; color: var(--text); background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; min-height: 36px; overflow-wrap: anywhere; letter-spacing: .03em; }
+  .rname:hover { color: var(--accent-2); text-decoration: underline; }
+  .rsub { font-size: 0.8rem; color: var(--muted); overflow-wrap: anywhere; }
+  .rwhat { font-size: 0.86rem; margin: 2px 0 0; color: var(--text); opacity: .92; }
+  .rbadges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .racts { display: flex; gap: 4px; align-items: center; }
+  .cmpl { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; min-height: 44px; min-width: 44px; justify-content: center; font-size: 0.78rem; color: var(--muted); cursor: pointer; }
+  .cmpl input { width: 20px; height: 20px; accent-color: var(--accent); }
+  .mini { font: inherit; color: var(--text); background: none; border: 1px solid var(--border); border-radius: 8px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 1rem; }
+  .mini:hover { border-color: var(--border-strong); }
+  .mini[aria-pressed="true"], .mini[aria-expanded="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--akzent) 16%, transparent); }
+  .mini.fav[aria-pressed="true"] { color: var(--warn); }
+  .detail { border-top: 1px solid var(--border); padding: 12px 14px 14px; font-size: 0.9rem; }
+  .detail[hidden] { display: none; }
+  .detail h4 { margin: 12px 0 4px; font-size: 0.74rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 700; }
+  .detail h4:first-child { margin-top: 0; }
+  .detail p { margin: 4px 0; }
+  .detail ul { margin: 0; padding-left: 18px; }
+  .detail li { margin: 2px 0; }
+  .fmeta { font-size: 0.8rem; color: var(--muted); }
+  .badge { display: inline-block; font-size: 0.74rem; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); }
+  .badge.yes { border-color: var(--accent); color: var(--accent-2); }
+  .badge.no { border-color: var(--danger); color: var(--danger); }
+  .badge.unk { border-color: var(--muted); color: var(--muted); }
+  .badge.beta { border-color: var(--accent-2); color: var(--accent-2); }
+  .badge.nv { border: 1px dashed var(--warn); color: var(--warn); cursor: help; background: none; font: inherit; font-size: 0.74rem; padding: 1px 8px; border-radius: 999px; }
+  .dact { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+
+  /* table */
+  .tablewrap { scrollbar-color: var(--accent) transparent; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .tablewrap table { min-width: 760px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+  th { color: var(--accent); font-family: var(--display); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; background: color-mix(in srgb, var(--akzent) 6%, transparent); }
+  td button.linkb { font: inherit; background: none; border: 0; color: var(--accent-2); text-decoration: underline; cursor: pointer; padding: 0; text-align: left; }
+  .empty { color: var(--muted); padding: 20px 0; }
+
+  /* generic content blocks */
+  .general { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 0.92rem; min-width: 0; }
+  .general + .general { margin-top: 12px; }
+  .general ul, .general ol { margin: 4px 0; padding-left: 20px; }
+  .general li { margin: 5px 0; }
+  details.grp { border-bottom: 1px solid var(--border); padding: 2px 0; }
+  details.grp:last-child { border-bottom: 0; }
+  details.grp > summary { cursor: pointer; font-family: var(--display); font-size: 0.88rem; padding: 10px 2px; min-height: 44px; display: flex; align-items: center; letter-spacing: .03em; }
+  details.grp > summary:hover { color: var(--accent-2); }
+  details.grp > .gb { padding: 0 2px 12px; }
+  .lr-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-tief); margin: 8px 0 6px; -webkit-overflow-scrolling: touch; }
+  .lr-wrap table { min-width: 520px; }
+  .lr-wrap th { white-space: nowrap; }
+  .lr-list { font-size: 0.92rem; margin: 6px 0; }
+  .lr-local { border-color: var(--border-strong); }
+  .twocol { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 700px) { .twocol { grid-template-columns: 1fr 1fr; } }
+  .sub-card { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--bg-tief); }
+  .sub-card h4 { margin: 0 0 4px; color: var(--accent); font-size: 0.78rem; text-transform: uppercase; }
+  .sub-card ul { margin: 0; padding-left: 18px; font-size: 0.9rem; }
+
+  /* detail panel specifics */
+  .pbody { padding: 14px; }
+  .pnav { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px 14px 0; }
+  .ptitle { padding: 12px 14px 0; }
+  .ptitle h2 { margin: 0 0 2px; color: var(--text); font-size: 1.05rem; text-transform: none; overflow-wrap: anywhere; }
+
+  /* compare tray + modal */
+  .tray { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; background: var(--kopf-solid); border-top: 1px solid var(--border-strong); padding: 8px 12px; display: none; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 0.88rem; }
+  .tray.show { display: flex; }
+  .tray .names { flex: 1; min-width: 160px; overflow-wrap: anywhere; }
+  .modal { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,0.75); display: none; padding: 12px; }
+  .modal.open { display: flex; align-items: center; justify-content: center; }
+  .mbox { background: var(--panel-solid); border: 1px solid var(--border-strong); border-radius: 12px; width: min(1200px, 100%); max-height: 100%; display: flex; flex-direction: column; min-width: 0; }
+  .mbox .dh { position: static; border-radius: 12px 12px 0 0; }
+  .mscroll { overflow: auto; padding: 0 0 4px; -webkit-overflow-scrolling: touch; }
+  .cmp { min-width: 0; table-layout: fixed; }
+  @media (max-width: 520px) { .cmp th:first-child, .cmp td:first-child { width: 92px; font-size: 0.68rem; } }
+  .cmp th:first-child, .cmp td:first-child { width: 124px; overflow-wrap: normal; hyphens: none; position: sticky; left: 0; background: var(--panel-solid); z-index: 1; color: var(--accent); font-size: 0.74rem; text-transform: uppercase; font-weight: 700; }
+  .cmp ul { margin: 0; padding-left: 16px; }
+  .cmp thead th { position: sticky; top: 0; background: var(--karte-hoch); z-index: 2; }
+  .cmp thead th:first-child { z-index: 3; }
+  .toast { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); background: var(--karte-hoch); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 14px; font-size: 0.88rem; z-index: 95; display: none; max-width: 92vw; overflow-wrap: anywhere; }
+  .toast.show { display: block; }
+  footer.seitenende { margin: 30px 0 10px; font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+  .totop { display: inline-block; margin-top: 10px; }
+
+  @media (max-width: 520px) {
+    main { padding-left: 12px; padding-right: 12px; }
+    .rh { grid-template-columns: auto 1fr; }
+    .racts { grid-column: 1 / -1; justify-content: flex-end; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .drawer, .panel { transition: none; } }
+
+  @media print {
+    html, body { background: #fff !important; color: #000 !important; }
+    body { background-image: none; }
+    .kopf, .fuss, .menue, .zum-inhalt, .hdr, .drawer, .panel, .scrim, .toolbar, .row2, .scrollchips, .tray, .modal, .tiles, .toast, .racts, .dact, .crumb button, .active, .totop, #overview, #sec-free, #run-locally, #sec-earn, #sec-choose, #sec-risks, footer.seitenende { display: none !important; }
+    .row, .classbox { background: #fff !important; border-color: #999 !important; break-inside: avoid; }
+    .detail[hidden] { display: block !important; }
+    .rname, .rsub, .rwhat, .fmeta, h2, h3, h4, a, .badge { color: #000 !important; }
+    .list { gap: 6px; }
+  }
+</style>
+</head>
+<body data-aktiv="tools">
+<header class="hdr" id="top">
+  <button type="button" class="ib" id="burger" aria-label="Seitenmenü öffnen" aria-expanded="false" aria-controls="drawer"><span class="burger-ic" aria-hidden="true"></span><span class="lbl">Seitenmenü</span></button>
+  <span class="ttl">TOOL-<span>LANDSCHAFT</span></span>
+  <span class="stand" id="stand"></span>
+  <span class="sp"></span>
+  <button type="button" class="ib" id="hb-favs" aria-pressed="false" aria-label="Nur Favoriten anzeigen"><span aria-hidden="true">&#9733;</span><span class="lbl">Favoriten</span><span class="cnt" id="favcnt" data-n="0"></span></button>
+  <button type="button" class="ib" id="hb-cmp" aria-label="Vergleich öffnen"><span aria-hidden="true">&#8644;</span><span class="lbl">Vergleich</span><span class="cnt" id="cmpcnt" data-n="0"></span></button>
+  <a class="ib langsw" id="lang-en" href="https://babybounce500.github.io/ai-course-en-preview/tools/ai-tools-landscape.html" lang="en" hreflang="en" aria-label="English version of this page" title="English version"><span aria-hidden="true">EN</span><span class="lbl">English</span></a>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="Seitennavigation" role="dialog" aria-modal="true">
+  <div class="dh"><h2>Navigation</h2><button type="button" class="ib" id="drawer-x" aria-label="Menü schließen">&#10005;</button></div>
+  <ul class="nav" id="nav"></ul>
+</nav>
+
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle-h" aria-hidden="true">
+  <div class="dh"><h2>Tool-Details</h2><button type="button" class="ib" id="panel-x" aria-label="Details schließen">&#10005;</button></div>
+  <div class="ptitle"><h2 id="ptitle-h"></h2><div class="fmeta" id="ptitle-m"></div></div>
+  <div class="pnav" id="pnav"></div>
+  <div class="pbody" id="pbody"></div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-h">
+  <div class="mbox">
+    <div class="dh"><h2 id="modal-h">Tools vergleichen</h2><div class="racts"><button type="button" class="btn" id="cmp-clear">Auswahl leeren</button><button type="button" class="ib" id="modal-x" aria-label="Vergleich schließen">&#10005;</button></div></div>
+    <div class="mscroll" id="mscroll"></div>
+  </div>
+</div>
+
+<div class="tray" id="tray" role="region" aria-label="Vergleichsauswahl">
+  <div class="names" id="traynames"></div>
+  <button type="button" class="btn" id="tray-open">Vergleichen</button>
+  <button type="button" class="btn" id="tray-clear">Leeren</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<main id="inhalt">
+  <div class="seitenkopf">
+    <span class="augenbraue">Tools</span>
+    <h1>KI-Tool-Landschaft</h1>
+  </div>
+  <section class="sec" id="overview" style="padding-top:6px">
+    <div class="notice">
+      <strong>Letzte Aktualisierung: 27. Dez 2026.</strong>
+      Preise sind ungefähre Angaben und ändern sich oft &ndash; prüfe die Seite des Anbieters. Mit &bdquo;ca.&ldquo; markierte Angaben stammen aus Drittvergleichen von 2026; &bdquo;Preis nicht belegt&ldquo; heißt: Es wurde keine verlässliche Angabe gefunden. Tool-Listen sind keine Empfehlungen.
+    </div>
+    <h2 id="ov-h">Tool-Klassen</h2>
+    <p class="flead" id="ov-lead">Wähle eine Klasse, um ihre Tools zu sehen. Mit dem Seitenmenü (oben links) springst du zwischen den Abschnitten. Kürzel: <kbd>/</kbd> Suche, <kbd>Esc</kbd> schließen.</p>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <section class="sec" id="tools">
+    <h2>Tools</h2>
+    <div class="toolbar">
+      <div><label class="sr-only" for="q">Tools durchsuchen</label>
+      <input type="search" id="q" placeholder="Name, Anbieter, Einsatz oder Risiko suchen ...  ( / )" autocomplete="off"></div>
+      <div><label class="sr-only" for="prov">Nach Anbieter filtern</label>
+      <select id="prov" aria-label="Nach Anbieter filtern"><option value="">Alle Anbieter</option></select></div>
+      <div><label class="sr-only" for="sort">Sortieren nach</label>
+      <select id="sort" aria-label="Sortieren nach">
+        <option value="provider">Sortierung: Anbieter A&ndash;Z</option>
+        <option value="name">Sortierung: Toolname</option>
+        <option value="class">Sortierung: Klasse</option>
+      </select></div>
+    </div>
+    <div class="row2" role="group" aria-label="Filter">
+      <button type="button" class="fchip" id="f-free" aria-pressed="false">Free Tier verfügbar</button>
+      <button type="button" class="fchip" id="f-beta" aria-pressed="false">Beta / früher Zugang</button>
+      <button type="button" class="fchip" id="f-local" aria-pressed="false">Lokal betreiben</button>
+      <button type="button" class="fchip" id="f-fav" aria-pressed="false">&#9733; Favoriten <span class="n" id="f-favn"></span></button>
+    </div>
+    <div class="scrollchips" id="chips" role="group" aria-label="Nach Klasse filtern"></div>
+    <div class="active" id="active" aria-label="Aktive Filter"></div>
+    <div class="row2">
+      <span class="summary" id="summary" aria-live="polite" style="margin:0"></span>
+      <span style="flex:1"></span>
+      <div role="group" aria-label="Ansicht" class="row2" style="margin:0">
+        <button type="button" class="btn" id="v-list" aria-pressed="true">Liste</button>
+        <button type="button" class="btn" id="v-table" aria-pressed="false">Tabelle</button>
+      </div>
+      <button type="button" class="btn" id="b-csv" title="Gefilterte Liste als CSV herunterladen">CSV exportieren</button>
+      <button type="button" class="btn" id="b-print" title="Gefilterte Liste drucken">Drucken</button>
+    </div>
+    <div id="classbox"></div>
+    <div id="tilehint" class="empty" hidden>Wähle oben eine Klasse oder starte eine Suche bzw. einen Filter. <button type="button" class="btn" id="showall">Alle Tools anzeigen</button></div>
+    <div id="results">
+      <div class="list" id="list"></div>
+      <div class="tablewrap" id="tablewrap" hidden>
+        <table>
+          <thead><tr><th>Tool</th><th>Anbieter</th><th>Klasse</th><th>Free Tier</th><th>Ungef. Kosten</th><th>Hauptrisiko</th><th>Quelle</th></tr></thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>Keine Tools passen zu diesen Filtern. <button type="button" class="btn" id="empty-reset">Filter zurücksetzen</button></p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-free">
+    <h2>Gratis und günstigste Wege</h2>
+    <p class="flead">Rangfolge nach Anwendungsfall. Es werden nur belegte Werte gezeigt; Free-Tier-Limits ändern sich oft (Stand Dez 2026).</p>
+    <div class="general" id="freeguide"></div>
+    <div class="general" id="freetips"></div>
+  </section>
+
+  <section class="sec" id="run-locally">
+    <h2>Lokal betreiben</h2>
+    <p class="flead">Open-Weight-Modelle auf deiner eigenen Hardware. Es werden nur Werte aus unserer Recherche gezeigt; sie stammen aus Sekundärquellen. Prüfe vor der Nutzung die Lizenz jedes Modells.</p>
+    <div class="general lr-local" id="localrun"></div>
+  </section>
+
+  <section class="sec" id="sec-earn">
+    <h2>Als Tester verdienen</h2>
+    <p class="flead">Seriöse bezahlte Test- und Bewertungsarbeit. Die Vergütungsangaben stammen aus Stellenanzeigen und sind nicht garantiert.</p>
+    <div class="general" id="earn"></div>
+  </section>
+
+  <section class="sec" id="sec-choose">
+    <h2>Wie wähle ich aus?</h2>
+    <div class="general">
+      <ol>
+        <li>Lege zuerst die Aufgabe fest (Schreiben, Code, Bilder, Audio, Automatisierung). Wähle ein Tool pro Aufgabe, nicht eines für alles.</li>
+        <li>Probiere das Free Tier eine Woche lang mit einer echten Aufgabe aus, bevor du zahlst.</li>
+        <li>Prüfe die Datenregeln: Werden deine Eingaben fürs Training genutzt, wo werden sie gespeichert und wird in der EU gehostet? Für Kunden- oder personenbezogene Daten nutze einen bezahlten Business-Tarif mit Auftragsverarbeitungsvertrag.</li>
+        <li>Schätze die monatlichen Kosten mit deiner echten Nutzung (Tokens, Credits, Plätze, Minuten), nicht nur mit dem Listenpreis.</li>
+        <li>Halte eine zweite Option bereit, um Anbieterbindung zu vermeiden; exportiere deine Daten regelmäßig.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-risks">
+    <h2>Allgemeine Risiken</h2>
+    <div class="general">
+      <ul>
+        <li><strong>EU AI Act:</strong> KI-erzeugte oder manipulierte Bilder, Audio und Videos realer Personen müssen als künstlich gekennzeichnet werden, und Chatbots müssen offenlegen, dass Nutzer mit einer KI sprechen. Prüfe die aktuellen Kennzeichnungspflichten für deinen Einsatz.</li>
+        <li><strong>Personenbezogene Daten:</strong> Gib keine personenbezogenen Daten in kostenlose Tools ein. Nutze für Kunden- oder Mitarbeiterdaten Business-Tarife mit Auftragsverarbeitungsvertrag.</li>
+        <li><strong>Halluzinationen:</strong> Fakten, Zitate, Quellenangaben und Code können falsch sein. Prüfe sie, bevor du veröffentlichst oder dich darauf verlässt.</li>
+        <li><strong>Urheberrecht:</strong> Prüfe die Rechte zur kommerziellen Nutzung, die Lizenzbedingungen und die Herkunft der Trainingsdaten jedes Tools.</li>
+        <li><strong>Kostenfallen:</strong> Credits, Abrechnung pro Aufgabe oder Sekunde und automatisch verlängernde Tarife können mehr kosten als der Listenpreis. Setze Budget-Warnungen.</li>
+        <li><strong>Deepfakes und Einwilligung:</strong> Stimmklonen, Avatare und Gesichts- oder Videoerzeugung brauchen eine schriftliche Einwilligung, wenn sie reale Personen darstellen.</li>
+        <li><strong>Bedingungen ändern sich:</strong> Preise, Free Tiers und Lizenzen ändern sich oft; prüfe vor einer Entscheidung die Seite des Anbieters erneut.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-lang" aria-label="Sprache">
+    <p class="fmeta">Diese Seite gibt es auch auf Englisch: <a href="https://babybounce500.github.io/ai-course-en-preview/tools/ai-tools-landscape.html" lang="en" hreflang="en">English version</a>.</p>
+  </section>
+
+  <footer class="seitenende">
+    Preise sind ungefähre Angaben und ändern sich oft &ndash; prüfe die Seite des Anbieters. Stand Dez 2026. Quellenlinks führen zu den Seiten der Anbieter und öffnen in einem neuen Tab.
+    <br><a class="totop" href="#top">&uarr; Nach oben</a> &middot; <a href="tools.html">&larr; Tools</a>
+  </footer>
+</main>
+
+<script type="application/json" id="tool-data">{"meta":{"title":"KI-Tool-Landschaft (generative KI)","updated":"2026-12-27","priceDate":"Dez 2026","note":"Preise sind ungefähre Angaben und ändern sich oft – prüfe die Seite des Anbieters. Mit „ca.“ markierte Angaben stammen aus Drittvergleichen von 2026 und wurden nicht mit den Anbieterseiten abgeglichen. „Preis nicht belegt“ heißt: Es wurde keine verlässliche Angabe gefunden.","freeNote":"Free-Tier-Limits ändern sich oft. Es werden nur belegte Werte gezeigt; „nicht belegt“ heißt: Es wurde keine verlässliche Angabe gefunden. Stand Dez 2026."},"classes":[{"id":"chat","name":"Chat-Assistenten / LLMs","blurb":"Allzweck-Assistenten für Schreiben, Analyse, Fragen und Brainstorming. Die meisten Anbieter haben ein Free Tier und einen Tarif für etwa 20 USD/Monat. Die Qualität hängt von der Aufgabe ab – teste zwei oder drei, bevor du dich festlegst.","choose":"Wähle einen Assistenten, der zu deinem Arbeitsalltag und deinen Datenregeln passt. Prüfe, ob Chats für Training verwendet werden und ob du das abschalten kannst."},{"id":"coding","name":"Coding-Assistenten, KI-IDEs und Agenten","blurb":"Editoren und Agenten, die eine Codebasis lesen, Änderungen vorschlagen und Befehle ausführen. Die Preise sind auf nutzungsbasierte Abrechnung umgestellt, deshalb liegt der Listenpreis unter den echten Kosten.","choose":"Starte mit dem Free Tier. Beobachte eine Woche lang den Verbrauch an Credits oder Anfragen, bevor du einen Bezahltarif wählst. Gib einem Agenten nie Geheimnisse oder Zugriff auf Produktivsysteme."},{"id":"image","name":"Bilderzeugung","blurb":"Text-zu-Bild und Bildbearbeitung für Illustrationen, Marketing und Konzepte. Qualität und Stil sind stark, aber die kommerziellen Rechte hängen von den Bedingungen des Anbieters und der Herkunft der Trainingsdaten ab.","choose":"Prüfe die Bedingungen zur kommerziellen Nutzung, bevor du veröffentlichst. Für Markenarbeit sind Tools besser, die ihre Trainingsdaten dokumentieren und Freistellungen anbieten."},{"id":"video","name":"Videoerzeugung","blurb":"Text- und Bild-zu-Video-Clips. Die Kosten fallen meist pro Sekunde oder pro Credit an, ein kurzes Testprojekt kann also mehr kosten als gedacht. In dieser Klasse ist das Deepfake-Risiko am höchsten.","choose":"Plane das Budget pro brauchbarer Sekunde, nicht pro Versuch. Kennzeichne klar, wenn du erzeugtes Material von Personen oder Ereignissen veröffentlichst."},{"id":"audio","name":"Sprache, TTS und Stimmklonen","blurb":"Text-zu-Sprache und Stimmklonen für Vertonung, Synchronisation und Assistenten. Stimmklonen braucht die ausdrückliche Zustimmung der sprechenden Person und wird häufig missbraucht.","choose":"Nutze für öffentliche Inhalte Standard- oder lizenzierte Stimmen. Klone nur deine eigene Stimme oder eine Stimme mit schriftlicher Zustimmung."},{"id":"music","name":"Musikerzeugung","blurb":"Songs, Begleitspuren und Sounddesign aus Text-Prompts. Eigentum und Lizenz der Ergebnisse hängen stark vom Tarif und von der Plattform ab.","choose":"Prüfe, ob dein Tarif kommerzielle Nutzung erlaubt und ob du die Dateien außerhalb der Plattform herunterladen kannst."},{"id":"transcription","name":"Transkription und Meeting-Notizen","blurb":"Sprache-zu-Text und automatische Zusammenfassungen von Meetings und Gesprächen. Das Aufzeichnen anderer Personen braucht in vielen Ländern ihre Zustimmung, auch in Deutschland und der EU.","choose":"Kündige die Aufnahme an, wähle wenn möglich EU-Hosting und nimm niemanden auf, der nicht zugestimmt hat."},{"id":"research","name":"Recherche und KI-Suche","blurb":"Antwortmaschinen mit Quellenangaben und mehrstufigen Deep-Research-Berichten. Quellenangaben können trotzdem falsch sein – prüfe zentrale Aussagen an der Quelle.","choose":"Nutze Quellenangaben als Ausgangspunkt. Öffne die Quelle und prüfe Datum und Aussage, bevor du dich darauf verlässt."},{"id":"presentations","name":"Präsentationen, Dokumente und Office-KI","blurb":"KI für Folien, Dokumente, Design und Büro-Suiten. Oft in bestehende Office- oder Design-Abos eingebunden, wodurch die echten Zusatzkosten leicht übersehen werden.","choose":"Vergleiche den Preis pro Platz mit dem, was du schon zahlst. Prüfe, ob KI-Funktionen in deinem aktuellen Tarif enthalten sind."},{"id":"automation","name":"Automatisierung, Agenten-Plattformen und No-Code-App-Builder","blurb":"Workflow-Tools, die Apps und KI-Schritte verbinden, sowie Prompt-zu-App-Builder. Abrechnung pro Aufgabe oder pro Credit kann Agenten-Workflows schnell teuer machen.","choose":"Schätze Läufe pro Monat mal Schritte pro Lauf, bevor du einen Tarif wählst. Selbst-Hosting verlagert die Kosten auf deinen eigenen Wartungs- und Sicherheitsaufwand."},{"id":"translation","name":"Übersetzung und Schreibhilfe","blurb":"Spezialisierte Übersetzungs- und Grammatik-Tools. Für diese Aufgaben meist günstiger und planbarer als ein allgemeiner Chat-Assistent.","choose":"Prüfe, wo dein Text verarbeitet wird. Füge keine vertraulichen Dokumente in ein Free Tier ein."},{"id":"avatars","name":"Avatare und digitale Menschen","blurb":"Talking-Head-Videos mit Präsentations-Avatar für Schulungen und Erklärvideos. Avatar-Klonen und Missbrauch sind die Hauptsorgen, und die Kennzeichnung nach dem EU AI Act gilt.","choose":"Nutze Standard-Avatare für allgemeine Inhalte. Hole eine schriftliche Zustimmung ein, bevor du einen Avatar einer realen Person erstellst."},{"id":"design3d","name":"3D und Design","blurb":"KI-Funktionen in Design-Tools für Layouts, Bilder und 3D-Assets. Den größten Nutzen bringt die Design-Suite, die du ohnehin nutzt.","choose":"Prüfe, ob KI-Funktionen in deinem aktuellen Design-Tarif enthalten sind, bevor du ein zusätzliches Abo abschließt."},{"id":"open","name":"Lokale und Open-Weight-Modelle","blurb":"Modelle, die du auf eigener Hardware betreibst: Runtimes wie Ollama, LM Studio, llama.cpp oder Jan. Keine Gebühren pro Token und die Daten bleiben auf deinem Rechner, aber du brauchst passende Hardware (VRAM oder Unified Memory) und musst die Lizenz jeder Modellversion prüfen.","choose":"Wähle ein Modell, das in deinen VRAM oder Unified Memory passt (siehe GPU-Tabelle auf der Seite). Lies die Lizenz jeder Modellversion vor kommerzieller Nutzung und lade nur aus vertrauenswürdigen Quellen herunter."},{"id":"api","name":"Entwickler-APIs und Modellplattformen","blurb":"Zugriff auf Modelle mit Bezahlung pro Token, um Produkte zu bauen. Die Preise gelten pro Million Eingabe- und Ausgabe-Tokens und variieren je Modell; Batch- und Cache-Optionen können sie senken.","choose":"Schätze Tokens pro Anfrage mal Anfragen pro Monat. Nutze das kleinste Modell, das deine Qualitätsanforderung erfüllt, und setze eine monatliche Budget-Warnung."}],"tools":[{"id":"chatgpt","name":"ChatGPT","provider":"OpenAI","class":"chat","what":"Allgemeiner Chat-Assistent mit Text, Bildeingabe, Sprache und Websuche.","benefits":["Breiter Funktionsumfang in einer App","Großes Ökosystem aus Plugins und eigenen GPTs","Sprachmodus und Bildverständnis"],"cost":{"free":true,"text":"Free Tier. Plus ca. 20 USD/Monat; günstigerer Tarif ca. 8 USD/Monat (eine Quelle); Top-Tarife ca. 100–200 USD/Monat (Quellen widersprechen sich)"},"risks":["Einstellungen zu Trainingsdaten müssen geprüft werden","Halluzinationen bei Fakten und Quellenangaben","Tarifnamen und Preise ändern sich oft"],"source":"https://chatgpt.com/pricing","free":{"tier":"limited","limits":"Gratis-Tarif mit Nachrichten- und Modell-Limits; genaue Werte nicht belegt","programs":"","notes":"","source":"https://chatgpt.com/pricing","date":"Dez 2026","beta":false}},{"id":"claude","name":"Claude","provider":"Anthropic","class":"chat","what":"Chat-Assistent für lange Dokumente, Schreiben, Coding und Analyse, mit Projects und Artifacts.","benefits":["Stark bei langen Dokumenten und sorgfältigem Schreiben","Projects halten Kontext und Dateien zusammen","Gleiche Modellfamilie wie die API"],"cost":{"free":true,"text":"Free Tier. Pro ca. 20 USD/Monat; Max ca. 100–200 USD/Monat"},"risks":["Nutzungslimits können längere Sitzungen unterbrechen","Halluzinationen; Quellen prüfen","Daten- und Trainingseinstellungen deines Tarifs prüfen"],"source":"https://claude.com/pricing","free":{"tier":"limited","limits":"Gratis-Tarif mit Nutzungslimits; genaue Werte nicht belegt","programs":"","notes":"","source":"https://claude.com/pricing","date":"Dez 2026","beta":false}},{"id":"gemini","name":"Gemini","provider":"Google","class":"chat","what":"Multimodaler Assistent, in Google-Apps integriert, mit Deep Research.","benefits":["Funktioniert mit Gmail, Docs und Drive","Starke multimodale Eingabe","Google AI Pro enthält zusätzlichen Speicher"],"cost":{"free":true,"text":"Free Tier. Google AI Pro ca. 20 USD/Monat; AI Ultra ca. 250 USD/Monat; günstigster Bezahltarif laut einer Quelle im Juni 2026 auf ca. 5 USD/Monat gesenkt"},"risks":["Daten deines Google-Kontos und Freigabe-Einstellungen","Tarif-Bündel ändern sich oft","Halluzinationen; vor der Nutzung prüfen"],"source":"https://gemini.google/subscriptions/","free":{"tier":"limited","limits":"Gratis-Gemini-App mit Nutzungslimits; Google AI Pro bietet mehr","programs":"","notes":"","source":"https://gemini.google/subscriptions/","date":"Dez 2026","beta":false}},{"id":"le-chat","name":"Le Chat","provider":"Mistral AI","class":"chat","what":"Chat-Assistent eines europäischen Anbieters, mit Zugriff auf Mistral-Modelle.","benefits":["Europäisches Unternehmen mit EU-Hosting-Optionen","Zugriff auf Open-Weight-Modelle","Free Tier verfügbar"],"cost":{"free":true,"text":"Free Tier. Preis des Bezahltarifs nicht belegt"},"risks":["Kleineres Ökosystem als die großen US-Anbieter","Prüfe die Auftragsverarbeitungs-Bedingungen für deinen Einsatz","Modellqualität schwankt je nach Aufgabe"],"source":"https://mistral.ai/pricing","free":{"tier":"limited","limits":"Free Tier; Limits nicht belegt","programs":"","notes":"","source":"https://mistral.ai/pricing","date":"Dez 2026","beta":false}},{"id":"ms-copilot","name":"Microsoft Copilot","provider":"Microsoft","class":"chat","what":"Chat-Assistent in Windows, Edge und Microsoft 365, mit Web-Grounding.","benefits":["Kostenlose Basisversion","In Office und Windows integriert","Unternehmens-Datenschutz mit M365-Lizenzen"],"cost":{"free":true,"text":"Free Tier. Preis von Microsoft 365 Copilot pro Platz nicht belegt"},"risks":["Daten bleiben in der Microsoft-Cloud; prüfe die Einstellungen deines Tenants","Lizenz-Bündel sind schwer zu vergleichen","Upsell-Hinweise in den kostenlosen Versionen"],"source":"https://copilot.microsoft.com","free":{"tier":"limited","limits":"Kostenloser Basis-Chat; Limits nicht belegt","programs":"","notes":"","source":"https://copilot.microsoft.com","date":"Dez 2026","beta":false}},{"id":"grok","name":"Grok","provider":"xAI","class":"chat","what":"Chat-Assistent mit Echtzeitdaten von X (Twitter) und Bildfunktionen.","benefits":["Echtzeit-Zugriff auf öffentliche X-Beiträge","Bildfunktionen in derselben App","Schnelle Antworten bei vielen Themen"],"cost":{"free":null,"text":"Preis nicht belegt"},"risks":["Die Inhaltsmoderation ist umstritten","Deine X-Daten können genutzt werden; Einstellungen prüfen","Weniger Transparenz zu Modellen und Training"],"source":"https://x.ai/grok","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://x.ai/grok","date":"Dez 2026","beta":false}},{"id":"meta-ai","name":"Meta AI","provider":"Meta","class":"chat","what":"In WhatsApp, Instagram und Facebook eingebauter Assistent auf Basis von Llama-Modellen.","benefits":["Kostenlos in Apps, die du schon nutzt","Llama-Modelle gibt es als Open Weights","Einfach für schnelle Fragen"],"cost":{"free":true,"text":"Kostenlos"},"risks":["Deine Nachrichten und Interaktionen können für Werbung und Training genutzt werden","Datenschutzbedenken in der EU","Nicht für vertrauliche Geschäftsdaten gedacht"],"source":"https://www.meta.ai","free":{"tier":"yes","limits":"Kostenlos in den Meta-Apps; Limits nicht belegt","programs":"","notes":"Interaktionen können für Werbung und Training genutzt werden (Einstellungen prüfen)","source":"https://www.meta.ai","date":"Dez 2026","beta":false}},{"id":"cursor","name":"Cursor","provider":"Anysphere","class":"coding","what":"KI-Code-Editor (VS-Code-Fork) mit codebasis-bewussten Änderungen und Agenten.","benefits":["Änderungen über viele Dateien hinweg mit Kontext","Auswahl mehrerer Modelle","Vertraute VS-Code-Oberfläche"],"cost":{"free":true,"text":"Hobby gratis. Pro ca. 20 USD/Monat (evtl. Altbestand); Pro+ ca. 60; Ultra ca. 200; Teams ca. 40–120 pro Nutzer/Monat (Tarifnamen haben sich Ende 2026 geändert; Quellen widersprechen sich)"},"risks":["Nutzungsbasierte Abrechnung kann den Tarifpreis übersteigen","Code wird an Modellanbieter gesendet; Privacy-Modus prüfen","Anbieterbindung an den Editor"],"source":"https://cursor.com/pricing","free":{"tier":"limited","limits":"Hobby-Tarif gratis mit begrenzter Nutzung von Agent und Vervollständigung (Werte nicht belegt). Studentenangebot am 25. Jun 2026 beendet (eine Quelle)","programs":"","notes":"","source":"https://cursor.com/pricing","date":"Dez 2026","beta":false}},{"id":"github-copilot","name":"GitHub Copilot","provider":"GitHub / Microsoft","class":"coding","what":"Code-Vervollständigung, Chat und Agent-Modus in VS Code, JetBrains und GitHub.","benefits":["Funktioniert in den meisten IDEs","Enge Integration mit GitHub und Pull Requests","Günstigster Bezahleinstieg unter den großen Coding-Tools"],"cost":{"free":true,"text":"Free Tier mit Limits. Pro ca. 10 USD/Monat; Pro+ ca. 39; Max ca. 100. Nutzungsbasierte KI-Credits seit Juni 2026; einige Quellen melden pausierte Pro-Anmeldungen"},"risks":["Nutzungsbasierte Abrechnung seit Juni 2026","Prüfe Lizenz und Einstellungen zur Code-Speicherung","Vorgeschlagener Code kann öffentlichem Code entsprechen"],"source":"https://github.com/features/copilot/plans","free":{"tier":"limited","limits":"Free Tier mit Limits (Werte nicht belegt). Verifizierte Studierende und Lehrende erhalten über GitHub Education kostenlosen Zugang; Neuanmeldungen für einige Tarife laut Meldungen seit 20. Apr 2026 pausiert (GitHub-Dokumentation)","programs":"Programme: GitHub Education (Studierende, Lehrende, Open-Source-Maintainer)","notes":"","source":"https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students","date":"Dez 2026","beta":false}},{"id":"claude-code","name":"Claude Code","provider":"Anthropic","class":"coding","what":"Terminal-Coding-Agent, der ein Repository liest, Dateien bearbeitet und Befehle ausführt.","benefits":["Arbeitet im Terminal mit großen Repositories","Subagenten und wiederverwendbare Skills","Rückfragen zu Berechtigungen halten dich in Kontrolle"],"cost":{"free":false,"text":"In Claude Pro und Max enthalten; API-Nutzung wird pro Token abgerechnet"},"risks":["API-Token-Kosten können bei langen Sitzungen schnell wachsen","Agenten können zerstörerische Befehle ausführen, wenn die Berechtigungen zu offen sind","Prüfe, welche Daten deinen Rechner verlassen"],"source":"https://claude.com/pricing","free":{"tier":"no","limits":"Kein eigenes Free Tier belegt; in den Bezahltarifen von Claude enthalten","programs":"","notes":"","source":"https://claude.com/pricing","date":"Dez 2026","beta":false}},{"id":"openai-codex","name":"OpenAI Codex","provider":"OpenAI","class":"coding","what":"Coding-Agent in der Cloud und als CLI, für parallele Aufgaben an einem Repository.","benefits":["Führt Aufgaben parallel aus","Funktioniert im Browser oder Terminal","In ChatGPT-Tarifen enthalten"],"cost":{"free":null,"text":"In ChatGPT-Tarifen enthalten; API-Preis nicht belegt"},"risks":["Dieselben Agenten-Risiken wie bei anderen Coding-Tools","Cloud-Ausführung heißt: Code verlässt deinen Rechner","Tariflimits ändern sich mit dem ChatGPT-Tarif"],"source":"https://openai.com/codex","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://openai.com/codex","date":"Dez 2026","beta":false}},{"id":"midjourney","name":"Midjourney","provider":"Midjourney","class":"image","what":"Text-zu-Bild-Modell, bekannt für starke Ästhetik und Stilkontrolle.","benefits":["Hohe ästhetische Qualität","Starke Werkzeuge für Stil und Konsistenz","Aktive Community und Galerie"],"cost":{"free":null,"text":"Tarife ca. 10–120 USD/Monat; Standard ca. 30 USD/Monat (Quellen weichen ab). Free Tier nicht belegt"},"risks":["Kommerzielle Rechte hängen von Tarif und Stufe ab","Stilnachahmung lebender Künstler ist umstritten","Der Urheberrechtsstatus der Ergebnisse ist in vielen Ländern unklar"],"source":"https://www.midjourney.com","free":{"tier":"unknown","limits":"Keine kostenlose Testphase belegt","programs":"","notes":"","source":"https://www.midjourney.com","date":"Dez 2026","beta":false}},{"id":"adobe-firefly","name":"Adobe Firefly","provider":"Adobe","class":"image","what":"Bild- und Videoerzeugung in Adobe-Apps, mit Partnermodellen wie Google Veo und OpenAI Sora.","benefits":["In Photoshop und Illustrator integriert","Laut Adobe mit lizenziertem Material trainiert","Bedingungen zur kommerziellen Nutzung sind klar"],"cost":{"free":null,"text":"Free Tier nicht belegt. Credit-basierte Tarife ca. 10–50 USD/Monat (Drittangaben); Credits für Partnermodelle schwanken und haben sich geändert"},"risks":["Credit-Kosten haben sich bei einigen Modellen geändert","Zusätzlich zu Adobe gelten die Bedingungen der Partnermodelle","Die Kosten bei Credit-Abrechnung können schleichend steigen"],"source":"https://www.adobe.com/products/firefly/plans.html","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://www.adobe.com/products/firefly/plans.html","date":"Dez 2026","beta":false}},{"id":"gemini-image","name":"Gemini image generation","provider":"Google","class":"image","what":"Bilderzeugung und Bildbearbeitung in der Gemini-App und in Google-Tools.","benefits":["In Google-KI-Tarifen enthalten","Gute Textdarstellung in Bildern","Schnelles Bearbeiten per Prompt"],"cost":{"free":true,"text":"In Gratis- und Google-AI-Pro-Stufen enthalten; Limits variieren"},"risks":["Limits und Modellversionen ändern sich oft","Prüfe die Nutzungsbedingungen für kommerzielle Nutzung","Ergebnisse tragen ein SynthID-Wasserzeichen"],"source":"https://gemini.google/subscriptions/","free":{"tier":"limited","limits":"Im Gemini Free Tier mit Limits enthalten; nicht belegt","programs":"","notes":"","source":"https://gemini.google/subscriptions/","date":"Dez 2026","beta":false}},{"id":"runway","name":"Runway","provider":"Runway","class":"video","what":"KI-Videoerzeugung und -bearbeitung mit Bewegungs- und Kamera-Werkzeugen.","benefits":["Professionelle Bearbeitungswerkzeuge rund um die Erzeugung","Motion Brush und Kamerasteuerung","Wird in Film- und Werbe-Workflows genutzt"],"cost":{"free":true,"text":"Kostenlose Testphase (rund 125 Credits, eine Quelle). Standard ca. 12–15 USD/Monat; Pro ca. 35; Max ca. 95"},"risks":["Credit-Kosten pro Sekunde summieren sich","Offene Fragen zu den Trainingsdaten von Videomodellen","Tarife und Credit-Raten ändern sich"],"source":"https://runwayml.com/pricing","free":{"tier":"limited","limits":"Testphase mit rund 125 einmaligen Credits (Aggregator-Quelle)","programs":"","notes":"","source":"https://runwayml.com/pricing","date":"Dez 2026","beta":false}},{"id":"luma","name":"Luma Dream Machine","provider":"Luma AI","class":"video","what":"Text- und Bild-zu-Video-Modell mit filmischer Bewegung.","benefits":["Gute Kamerabewegung und Realismus","Bild-zu-Video ab einem Startbild","Einfache Oberfläche"],"cost":{"free":false,"text":"Gratis-Tarif laut Berichten gestrichen; Bezahltarife ab ca. 24–30 USD/Monat, höhere Stufen ca. 90–300 (Quellen widersprechen sich)"},"risks":["Tarife haben sich 2026 mehrfach geändert","Preise auf Credit-Basis","Risiko von Deepfake-Missbrauch"],"source":"https://lumalabs.ai/pricing","free":{"tier":"no","limits":"Gratis-Tarif laut Berichten gestrichen (eine Quelle)","programs":"","notes":"","source":"https://lumalabs.ai/pricing","date":"Dez 2026","beta":false}},{"id":"kling","name":"Kling","provider":"Kuaishou","class":"video","what":"Videomodell eines chinesischen Anbieters mit starker Bewegung.","benefits":["Niedriger Einstiegspreis","Starke Bewegungsqualität","Tägliche Gratis-Credits (eine Quelle)"],"cost":{"free":true,"text":"Tägliche Gratis-Credits (eine Quelle). Bezahleinstieg ca. 9–10 USD/Monat"},"risks":["Der Anbieter sitzt in China; Datenstandort und Bedingungen prüfen","Inhaltsregeln unterscheiden sich von westlichen Tools","Tarifkontingente variieren je nach Region"],"source":"https://klingai.com","free":{"tier":"limited","limits":"Tägliche Gratis-Credits (eine Quelle); Menge nicht belegt","programs":"","notes":"","source":"https://klingai.com","date":"Dez 2026","beta":false}},{"id":"pika","name":"Pika","provider":"Pika Labs","class":"video","what":"Kurzvideo-Generator mit Effekten und Stil-Werkzeugen.","benefits":["Niedrigster Einstiegspreis der Klasse","Einfache Effekte für Social-Media-Inhalte","Gut für kurze Clips"],"cost":{"free":null,"text":"Starter ca. 10 USD/Monat (ca. 8 bei jährlicher Abrechnung, 600 Credits pro Monat). Free Tier nicht belegt"},"risks":["Die Clip-Qualität schwankt","Credit-Limits begrenzen das Iterieren","Risiko von Deepfake-Missbrauch"],"source":"https://pika.art/pricing","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://pika.art/pricing","date":"Dez 2026","beta":false}},{"id":"google-veo","name":"Google Veo (via Flow / Gemini)","provider":"Google","class":"video","what":"Googles Videomodell, genutzt in Flow und für Entwickler per API verfügbar.","benefits":["Hohe Videoqualität","In einigen Google-KI-Tarifen enthalten","Audioerzeugung in neueren Versionen"],"cost":{"free":null,"text":"Flow-Credits ca. 8–100 USD/Monat (Quellen widersprechen sich); API pro Sekunde, grob 0,03–0,60 USD pro Einheit; älterer Veo-2-Einführungspreis 0,50 USD pro Sekunde"},"risks":["API-Kosten pro Sekunde summieren sich schnell","Modellversionen werden eingestellt","Synthetische Medien müssen gekennzeichnet werden"],"source":"https://labs.google/fx/tools/flow","free":{"tier":"unknown","limits":"Gratis-Zugang zu Flow nicht belegt; API wird pro Sekunde abgerechnet","programs":"","notes":"","source":"https://labs.google/fx/tools/flow","date":"Dez 2026","beta":false}},{"id":"sora","name":"Sora","provider":"OpenAI","class":"video","what":"Text-zu-Video-Modell von OpenAI.","benefits":["Hoher Realismus","In ChatGPT und als App verfügbar","Funktionen für Video-Remix und -Verlängerung"],"cost":{"free":null,"text":"Preis nicht belegt (laut einer Quelle angebotsbasiert)"},"risks":["Missbrauch von Abbildern und Deepfakes","Wasserzeichen können entfernt werden","Preise und Zugang haben sich im Lauf der Zeit geändert"],"source":"https://openai.com/sora","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://openai.com/sora","date":"Dez 2026","beta":false}},{"id":"elevenlabs","name":"ElevenLabs","provider":"ElevenLabs","class":"audio","what":"Natürliche Text-zu-Sprache, Stimmklonen und Synchronisation in vielen Sprachen.","benefits":["Sehr natürliche Stimmen in vielen Sprachen","Werkzeuge für Stimmklonen und Synchronisation","Gut dokumentierte API"],"cost":{"free":true,"text":"Free Tier. Starter ca. 6 USD/Monat; Creator und höher enthalten Musik; Business bis ca. 990 USD/Monat"},"risks":["Missbrauch beim Stimmklonen; Zustimmung erforderlich","Kommerzielle Rechte hängen vom Tarif ab","Bedingungen zur Verarbeitung von Stimmdaten"],"source":"https://elevenlabs.io/pricing","free":{"tier":"limited","limits":"Free Tier mit monatlichem Credit-Kontingent (Menge nicht belegt)","programs":"","notes":"","source":"https://elevenlabs.io/pricing","date":"Dez 2026","beta":false}},{"id":"openai-tts","name":"OpenAI TTS","provider":"OpenAI","class":"audio","what":"Text-zu-Sprache in der OpenAI-API und in der ChatGPT-Stimme.","benefits":["Einfache API","Mehrere eingebaute Stimmen","Funktioniert mit derselben API wie die Chat-Modelle"],"cost":{"free":null,"text":"Preis in diesem Recherchelauf nicht belegt"},"risks":["Regeln für Stimmklonen gelten","Daten gehen an einen US-Anbieter","Modellnamen und Preise ändern sich"],"source":"https://platform.openai.com/docs/guides/text-to-speech","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://platform.openai.com/docs/guides/text-to-speech","date":"Dez 2026","beta":false}},{"id":"azure-speech","name":"Microsoft Azure AI Speech","provider":"Microsoft","class":"audio","what":"Text-zu-Sprache und Spracherkennung für Unternehmen mit vielen Stimmen.","benefits":["Viele Sprachen und neuronale Stimmen","Optionen für EU-Datenresidenz","Enterprise-Support"],"cost":{"free":true,"text":"Kostenloses Monatskontingent; Pay-as-you-go-Preis nicht belegt"},"risks":["Kosten hängen von genutzten Zeichen oder Stunden ab","Eigene Stimme braucht Freigabe","Einrichtung ist aufwendiger als bei Consumer-Tools"],"source":"https://azure.microsoft.com/products/ai-services/ai-speech","free":{"tier":"limited","limits":"Kostenloses Monatskontingent im Azure Free Tier (Menge nicht belegt)","programs":"","notes":"","source":"https://azure.microsoft.com/products/ai-services/ai-speech","date":"Dez 2026","beta":false}},{"id":"xtts","name":"XTTS (Open Source, lokal)","provider":"Coqui (Open Source)","class":"audio","what":"Offenes Stimmklon-Modell, das lokal läuft.","benefits":["Läuft auf deiner eigenen Hardware","Keine Gebühren pro Zeichen","Gut für lokale Prototypen"],"cost":{"free":true,"text":"Kostenlos im Betrieb; Modelllizenz vor kommerzieller Nutzung prüfen"},"risks":["Lizenz des veröffentlichten Modells ist nicht kommerziell (prüfen)","Die Pflege hat nachgelassen, seit das Unternehmen eingestellt wurde","Missbrauch beim Stimmklonen"],"source":"https://github.com/coqui-ai/TTS","free":{"tier":"yes","limits":"Open Source; läuft lokal ohne Lizenzgebühr (Lizenz für kommerzielle Nutzung prüfen)","programs":"","notes":"","source":"https://github.com/coqui-ai/TTS","date":"Dez 2026","beta":false}},{"id":"suno","name":"Suno","provider":"Suno","class":"music","what":"Erzeugt komplette Songs mit Gesang und Instrumenten aus einem Text-Prompt.","benefits":["Komplette Songs in Minuten","Einfach nutzbar ohne Musikkenntnisse","Free Tier zum Ausprobieren"],"cost":{"free":true,"text":"Free Tier mit begrenzten Credits. Pro ca. 8 USD/Monat (jährliche Abrechnung); kommerzielle Nutzung nur in Bezahltarifen"},"risks":["Kommerzielle Nutzung nur in Bezahltarifen erlaubt","Rechte und Urheberrecht an den Ergebnissen sind umstritten","Klagen der Musikindustrie wegen Trainingsdaten"],"source":"https://suno.com/pricing","free":{"tier":"limited","limits":"Free Tier mit begrenzten Credits; kommerzielle Nutzung nur in Bezahltarifen","programs":"","notes":"","source":"https://suno.com/pricing","date":"Dez 2026","beta":false}},{"id":"udio","name":"Udio","provider":"Udio","class":"music","what":"Musikerzeugung mit Werkzeugen zum Verlängern und Remixen.","benefits":["Hochwertiges Audio","Funktionen zum Verlängern und Remixen","Free Tier verfügbar"],"cost":{"free":true,"text":"Free Tier. Standard ca. 10 USD/Nutzer/Monat; Pro ca. 30 USD/Nutzer/Monat (Tarife haben sich mit Lizenzänderungen verschoben)"},"risks":["Kreationen bleiben laut Berichten auf der Plattform","Die Lizenzlage verändert die Tarife","Urheberrecht und Eigentum an den Ergebnissen"],"source":"https://www.udio.com","free":{"tier":"limited","limits":"Free Tier; Kreationen bleiben laut Berichten auf udio.com","programs":"","notes":"","source":"https://www.udio.com","date":"Dez 2026","beta":false}},{"id":"elevenlabs-music","name":"ElevenLabs Music","provider":"ElevenLabs","class":"music","what":"Musikerzeugung, gebündelt mit den Sprach-Tarifen von ElevenLabs.","benefits":["Dasselbe Konto wie bei den Sprach-Tools","Musik in höheren Tarifen enthalten","Bedingungen zur kommerziellen Nutzung je Tarif"],"cost":{"free":true,"text":"Im Creator-Tarif und höher gebündelt (Konto-Einstieg ca. 6 USD/Monat)"},"risks":["Rechteklärung für Musik in Veröffentlichungen","Tariflimits für die Musikerzeugung","Plattformabhängigkeit"],"source":"https://elevenlabs.io/pricing","free":{"tier":"limited","limits":"Musik in Bezahltarifen gebündelt; Gratis-Kontingent nicht belegt","programs":"","notes":"","source":"https://elevenlabs.io/pricing","date":"Dez 2026","beta":false}},{"id":"otter","name":"Otter.ai","provider":"Otter.ai","class":"transcription","what":"Live-Transkription von Meetings mit Zusammenfassungen und Aufgaben.","benefits":["Live-Transkription mit Sprechernamen","Zusammenfassungen und Aufgaben","Integrationen mit Zoom und Teams"],"cost":{"free":true,"text":"Free-Basic-Tarif mit begrenzten Minuten. Pro ca. 8–17 USD pro Nutzer/Monat (jährlich vs. monatlich); Business ca. 20–30"},"risks":["Aufnahme-Einwilligung ist in Deutschland und vielen US-Bundesstaaten erforderlich","Audio wird in der Cloud gespeichert","Der Bot tritt Meetings sichtbar bei"],"source":"https://otter.ai/pricing","free":{"tier":"limited","limits":"Free Basic mit rund 300 Minuten pro Monat (eine Quelle)","programs":"","notes":"","source":"https://otter.ai/pricing","date":"Dez 2026","beta":false}},{"id":"fireflies","name":"Fireflies.ai","provider":"Fireflies.ai","class":"transcription","what":"Meeting-Recorder und Transkriptions-Bot mit CRM-Integrationen.","benefits":["Durchsuchbares Meeting-Archiv","CRM- und Tool-Integrationen","Unbegrenzte Transkription in den meisten Tarifen"],"cost":{"free":true,"text":"Free Tier. Pro ca. 10–18 USD pro Nutzer/Monat (jährlich vs. monatlich); Business ca. 19; Enterprise ca. 39"},"risks":["Einwilligungs- und DSGVO-Pflichten gegenüber aufgenommenen Teilnehmenden","Speicherlimits im Free Tier","Einstellungen zur Datenaufbewahrung müssen gesetzt werden"],"source":"https://fireflies.ai/pricing","free":{"tier":"limited","limits":"Gratis-Tarif: 400 Speicherminuten pro Team (eine Quelle); unbegrenzte Transkription laut einer Quelle","programs":"","notes":"","source":"https://fireflies.ai/pricing","date":"Dez 2026","beta":false}},{"id":"whisper","name":"Whisper (Open Source)","provider":"OpenAI (Open-Source-Modell)","class":"transcription","what":"Offenes Spracherkennungsmodell, das auf deinem eigenen Rechner läuft.","benefits":["Lokal kostenlos nutzbar","Funktioniert offline und hält Audio auf deinem Gerät","Viele Sprachen"],"cost":{"free":true,"text":"Kostenlos (Open Source); nur Hardwarekosten"},"risks":["Kann bei Stille Text halluzinieren","Für hohe Geschwindigkeit ist eine GPU nötig","Manuelle Einrichtung"],"source":"https://github.com/openai/whisper","free":{"tier":"yes","limits":"Open Source; lokal kostenlos nutzbar","programs":"","notes":"","source":"https://github.com/openai/whisper","date":"Dez 2026","beta":false}},{"id":"perplexity","name":"Perplexity","provider":"Perplexity","class":"research","what":"KI-Antwortmaschine mit zitierten Webquellen und Deep-Research-Modus.","benefits":["Antworten mit anklickbaren Quellen","Schnell bei der Faktensuche","Deep-Research-Modus"],"cost":{"free":true,"text":"Free Tier. Pro ca. 20 USD/Monat (Stand Feb 2026)"},"risks":["Quellenangaben können falsch oder schwach sein","Quellen hinter Paywalls werden übersehen","Einstellungen zur Datennutzung müssen geprüft werden"],"source":"https://www.perplexity.ai","free":{"tier":"limited","limits":"Free Tier; Limits nicht belegt","programs":"","notes":"","source":"https://www.perplexity.ai","date":"Dez 2026","beta":false}},{"id":"gemini-deep-research","name":"Gemini Deep Research","provider":"Google","class":"research","what":"Mehrstufiger Recherche-Agent, der einen Bericht mit Quellen schreibt.","benefits":["Lange, strukturierte Berichte","Funktioniert mit dem Export nach Google Docs","In Google-KI-Tarifen enthalten"],"cost":{"free":true,"text":"Im Free Tier begrenzt; in Google AI Pro enthalten (ca. 20 USD/Monat)"},"risks":["Berichte können Fehler enthalten; prüfen","Nutzungslimits pro Tag","Quellen können veraltet sein"],"source":"https://gemini.google/subscriptions/","free":{"tier":"limited","limits":"Im Free Tier begrenzt; nicht belegt","programs":"","notes":"","source":"https://gemini.google/subscriptions/","date":"Dez 2026","beta":false}},{"id":"chatgpt-search","name":"ChatGPT-Suche und Deep Research","provider":"OpenAI","class":"research","what":"Websuche und Deep Research in ChatGPT.","benefits":["In den Chatverlauf integriert","Antworten mit Quellenangaben","Deep Research für längere Berichte"],"cost":{"free":true,"text":"Im Free Tier begrenzt; in Plus enthalten (ca. 20 USD/Monat)"},"risks":["Quellenangaben können falsch sein","Nutzungslimits","Einstellungen zur Datennutzung"],"source":"https://chatgpt.com/pricing","free":{"tier":"limited","limits":"Im Free Tier begrenzt; nicht belegt","programs":"","notes":"","source":"https://chatgpt.com/pricing","date":"Dez 2026","beta":false}},{"id":"gamma","name":"Gamma","provider":"Gamma","class":"presentations","what":"Erstellt Foliensätze, Dokumente und Webseiten aus einem Prompt.","benefits":["Schnelle erste Entwürfe für Präsentationen","Moderne Layouts","Export nach PDF und PowerPoint"],"cost":{"free":true,"text":"Free Tier. Plus ca. 8–9 USD/Monat; Pro ca. 18; Team ca. 20 pro Platz; Business ca. 40 pro Platz (jährliche Abrechnung)"},"risks":["Generische Designs müssen nachbearbeitet werden","Exportlimits im Free Tier","Datenverarbeitung außerhalb der EU"],"source":"https://gamma.app/pricing","free":{"tier":"limited","limits":"Free Tier; Limits nicht belegt","programs":"","notes":"","source":"https://gamma.app/pricing","date":"Dez 2026","beta":false}},{"id":"canva","name":"Canva","provider":"Canva","class":"presentations","what":"Design-Suite mit KI-Funktionen für Bild, Text und Präsentation.","benefits":["Riesige Vorlagenbibliothek","KI-Funktionen in der Design-Suite","Zusammenarbeit im Team"],"cost":{"free":true,"text":"Free Tier. Pro ca. 10 USD pro Nutzer/Monat (oder ca. 120 USD/Jahr, eine Quelle); KI-Credits variieren"},"risks":["Lizenzen für Vorlagen und Assets","KI-Credits begrenzen intensive Nutzung","Markeninhalte werden in der Cloud gespeichert"],"source":"https://www.canva.com/pricing/","free":{"tier":"limited","limits":"Free Tier; KI-Credits begrenzt (nicht belegt)","programs":"","notes":"","source":"https://www.canva.com/pricing/","date":"Dez 2026","beta":false}},{"id":"notion-ai","name":"Notion AI","provider":"Notion","class":"presentations","what":"KI-Schreiben, -Suche und -Zusammenfassungen im gesamten Notion-Workspace.","benefits":["Die KI arbeitet im ganzen Workspace","Gut für Team-Dokumentation","Zusammenfassungen von Seiten und Meetings"],"cost":{"free":null,"text":"In Bezahltarifen enthalten: Plus ca. 10 USD pro Nutzer/Monat; Business ca. 20 (eine Quelle; aktuelles Bündel prüfen)"},"risks":["Workspace-Daten fließen in die KI-Funktionen ein","Bindung an einen Workspace","Kein Tool zur Folienerzeugung"],"source":"https://www.notion.com/pricing","free":{"tier":"unknown","limits":"KI in Bezahltarifen; kostenlose Testphase nicht belegt","programs":"","notes":"","source":"https://www.notion.com/pricing","date":"Dez 2026","beta":false}},{"id":"m365-copilot","name":"Microsoft 365 Copilot","provider":"Microsoft","class":"presentations","what":"KI in Word, Excel, PowerPoint und Outlook innerhalb von Microsoft 365.","benefits":["Funktioniert in den Apps, die du schon nutzt","Nutzt die Dateien deiner Organisation mit Berechtigungen","Unternehmens-Datenschutz"],"cost":{"free":false,"text":"Preis pro Platz in diesem Lauf nicht belegt"},"risks":["Die Kosten pro Platz sind für kleine Teams hoch","Berechtigungen müssen vor dem Rollout bereinigt werden","Komplexe Lizenzierung"],"source":"https://www.microsoft.com/microsoft-365/copilot","free":{"tier":"no","limits":"Kein Free Tier (Bezahlung pro Platz)","programs":"","notes":"","source":"https://www.microsoft.com/microsoft-365/copilot","date":"Dez 2026","beta":false}},{"id":"zapier","name":"Zapier","provider":"Zapier","class":"automation","what":"No-Code-Automatisierung zwischen Tausenden Apps, mit KI-Schritten und Agenten.","benefits":["Größter App-Katalog (über 9.000 Apps)","Einfach für Nicht-Entwickler","MCP in Tarifen verfügbar (eine Quelle)"],"cost":{"free":true,"text":"Free Tier. KI-Schritte werden als mehrere Tasks abgerechnet (eine Quelle); Preis des Bezahltarifs nicht belegt"},"risks":["Abrechnung pro Task wird bei Agenten-Workflows teuer","Anbieterbindung","Daten laufen über einen US-Anbieter"],"source":"https://zapier.com/pricing","free":{"tier":"limited","limits":"Gratis-Tarif; Task-Limits nicht belegt; KI-Schritte vervielfachen den Task-Verbrauch","programs":"","notes":"","source":"https://zapier.com/pricing","date":"Dez 2026","beta":false}},{"id":"make","name":"Make","provider":"Make","class":"automation","what":"Visueller Automatisierungs-Builder mit Credit-Abrechnung und KI-Modulen.","benefits":["Visueller Szenario-Builder","Günstiger Einstiegstarif für viele Operationen","Gut für komplexe Verzweigungen"],"cost":{"free":true,"text":"Gratis-Tarif. Make-Tarif ca. 9 USD/Monat für 5.000 Credits (jährlich, eine Quelle); KI-Agenten noch in Beta"},"risks":["Credits pro Operation sind schwer abzuschätzen","KI-Agenten-Funktionen sind in Beta","Die Preisseite hat sich Ende 2026 geändert"],"source":"https://www.make.com/en/pricing","free":{"tier":"limited","limits":"Gratis-Tarif; Credit-Limits nicht belegt. KI-Agenten in Beta (eine Quelle)","programs":"","notes":"KI-Agenten in Beta (eine Quelle)","source":"https://www.make.com/en/pricing","date":"Dez 2026","beta":true}},{"id":"n8n","name":"n8n","provider":"n8n GmbH","class":"automation","what":"Workflow-Automatisierung mit KI-Agenten, selbst hostbar.","benefits":["Selbst-Hosting gibt volle Datenkontrolle","Abrechnung pro Ausführung, nicht pro Schritt","Native LangChain-Unterstützung (2.0)"],"cost":{"free":true,"text":"Selbst gehostete Community Edition kostenlos; Preis des Cloud-Tarifs nicht belegt"},"risks":["Selbst-Hosting heißt: Sicherheit und Updates liegen bei dir","Lernkurve bei komplexen Abläufen","Kosten für Hosting und Wartung"],"source":"https://n8n.io/pricing","free":{"tier":"yes","limits":"Selbst gehostete Community Edition kostenlos; Bedingungen der Cloud-Testphase nicht belegt","programs":"","notes":"","source":"https://n8n.io/pricing","date":"Dez 2026","beta":false}},{"id":"lovable","name":"Lovable","provider":"Lovable","class":"automation","what":"Prompt-zu-App-Builder, der komplette Web-Apps erzeugt.","benefits":["Schnelle Prototypen aus einem Prompt","Verbindung zu Supabase-Backends","Gratis-Tarif zum Testen"],"cost":{"free":true,"text":"Gratis-Tarif (rund 5 Credits pro Tag, bis zu 30 pro Monat). Pro ca. 25 USD/Monat"},"risks":["Credits sind mitten im Projekt aufgebraucht","Erzeugter Code braucht eine Sicherheitsprüfung","Strenge Regeln zum Verfall von Credits"],"source":"https://lovable.dev/pricing","free":{"tier":"limited","limits":"Gratis-Tarif: rund 5 Credits pro Tag, bis zu 30 pro Monat","programs":"","notes":"","source":"https://lovable.dev/pricing","date":"Dez 2026","beta":false}},{"id":"bolt","name":"Bolt.new","provider":"StackBlitz","class":"automation","what":"Browserbasierter Prompt-zu-App-Builder mit Full-Stack-Ergebnis.","benefits":["Full-Stack-Apps im Browser","Mobile Ausgabe über Expo (eine Quelle)","Viele Frameworks"],"cost":{"free":true,"text":"Free Tier. Pro ca. 25 USD/Monat (eine Quelle)"},"risks":["Der Token-Verbrauch steigt bei großen Apps schnell","Erzeugter Code muss geprüft werden","Hosting und Datenstandort"],"source":"https://bolt.new/pricing","free":{"tier":"limited","limits":"Free Tier; Token-Limits nicht belegt","programs":"","notes":"","source":"https://bolt.new/pricing","date":"Dez 2026","beta":false}},{"id":"replit","name":"Replit","provider":"Replit","class":"automation","what":"Browser-IDE und App-Builder mit Hosting und KI-Agent.","benefits":["Hosting und Datenbank an einem Ort","Der KI-Agent baut und veröffentlicht Apps","Gut für echte Backends"],"cost":{"free":true,"text":"Free Tier. Core ca. 20 USD/Monat (ca. 18 jährlich, eine Quelle)"},"risks":["Nutzungsabhängige Gebühren können den Tarif übersteigen","Anbieterbindung","Die Sicherheit veröffentlichter Apps muss geprüft werden"],"source":"https://replit.com/pricing","free":{"tier":"limited","limits":"Free Tier; Limits nicht belegt","programs":"","notes":"","source":"https://replit.com/pricing","date":"Dez 2026","beta":false}},{"id":"v0","name":"v0","provider":"Vercel","class":"automation","what":"Erzeugt React- und Next.js-Oberflächen aus Prompts.","benefits":["Sauberer React-UI-Code","Deployment auf Vercel in einem Schritt","Gut für Oberflächen-Prototypen"],"cost":{"free":true,"text":"Free Tier. Plus ca. 30 USD pro Nutzer/Monat (eine Quelle; der ältere Tarif für ca. 20 USD laut Berichten eingestellt)"},"risks":["Konzentriert sich auf die Oberfläche, nicht auf vollständige Backends","Credits verfallen in einem festen Zyklus","Erzeugter Code muss geprüft werden"],"source":"https://v0.dev","free":{"tier":"limited","limits":"Free Tier; Credits werden zyklisch zurückgesetzt (nicht belegt)","programs":"","notes":"","source":"https://v0.dev","date":"Dez 2026","beta":false}},{"id":"deepl","name":"DeepL","provider":"DeepL","class":"translation","what":"Neuronale maschinelle Übersetzung und Schreibassistent eines deutschen Unternehmens.","benefits":["Hohe Übersetzungsqualität für europäische Sprachen","Deutsches Unternehmen mit EU-Datenverarbeitung","Glossare und Dokumentübersetzung"],"cost":{"free":true,"text":"Free Tier. Preis des Bezahltarifs in diesem Lauf nicht belegt"},"risks":["Prüfe, wie dein Text gespeichert und genutzt wird","Das Free Tier eignet sich nicht für vertrauliche Texte","Die Qualität schwankt je nach Sprachpaar"],"source":"https://www.deepl.com/pro","free":{"tier":"limited","limits":"Free Tier mit Text- und Dokumentlimits (nicht belegt)","programs":"","notes":"","source":"https://www.deepl.com/pro","date":"Dez 2026","beta":false}},{"id":"grammarly","name":"Grammarly","provider":"Grammarly","class":"translation","what":"Schreibassistent für Grammatik, Ton und generative Entwürfe.","benefits":["Funktioniert im Browser und in Office","Vorschläge zu Ton und Klarheit","Prüft in vielen Apps"],"cost":{"free":true,"text":"Free Tier. Preis von Premium in diesem Lauf nicht belegt"},"risks":["Tastatureingaben und Textdaten gehen in die Cloud","Abo verlängert sich automatisch","Korrekturen können die Bedeutung verändern"],"source":"https://www.grammarly.com/plans","free":{"tier":"limited","limits":"Free Tier mit Basisprüfungen; Limits nicht belegt","programs":"","notes":"","source":"https://www.grammarly.com/plans","date":"Dez 2026","beta":false}},{"id":"heygen","name":"HeyGen","provider":"HeyGen","class":"avatars","what":"KI-Avatar-Videos mit Lippensynchronisation und Sprachübersetzung.","benefits":["Viele Avatare und Stimmen","Videoübersetzung mit Lippensynchronisation","Schnelle Schulungs- und Marketing-Clips"],"cost":{"free":true,"text":"Begrenztes Free Tier. Creator ca. 29 USD/Monat; Premium-Avatare verbrauchen Credits (eine Quelle)"},"risks":["Deepfake-Missbrauch; Zustimmung bei realen Gesichtern","Credit-Kosten pro Minute variieren je nach Funktion","Rechte an Abbild und Stimme"],"source":"https://www.heygen.com/pricing","free":{"tier":"limited","limits":"Begrenztes Free Tier; Credits begrenzt (nicht belegt)","programs":"","notes":"","source":"https://www.heygen.com/pricing","date":"Dez 2026","beta":false}},{"id":"synthesia","name":"Synthesia","provider":"Synthesia","class":"avatars","what":"KI-Präsentatoren-Videos für Unternehmen, für Schulung und interne Kommunikation.","benefits":["Stark für Unternehmensschulungen","Viele Sprachen","Sicherheitsfunktionen für Unternehmen"],"cost":{"free":true,"text":"Gratis-Basis (rund 10 Min/Monat). Starter ca. 19 USD/Monat; Pro ca. 89 USD/Monat; Zusatz für eigenen Avatar ca. 1.000 USD/Jahr (eine Quelle)"},"risks":["Für persönliche Avatare ist eine Zustimmung nötig","Eigene Inhalte sind in niedrigeren Stufen begrenzt","Kennzeichnungspflicht nach dem EU AI Act für synthetische Präsentatoren"],"source":"https://www.synthesia.io/pricing","free":{"tier":"limited","limits":"Gratis-Basis: rund 10 Minuten Video pro Monat (eine Quelle)","programs":"","notes":"","source":"https://www.synthesia.io/pricing","date":"Dez 2026","beta":false}},{"id":"d-id","name":"D-ID","provider":"D-ID","class":"avatars","what":"Talking-Head-Avatar und Video-API aus Bildern.","benefits":["Animiert ein einzelnes Foto","API zur Produktintegration","Schnelle Avatar-Clips"],"cost":{"free":null,"text":"Preis in diesem Lauf nicht belegt"},"risks":["Missbrauch von Abbildern","Für Fotos von Personen ist eine Zustimmung nötig","Datenschutzbedingungen für Uploads"],"source":"https://www.d-id.com/pricing","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://www.d-id.com/pricing","date":"Dez 2026","beta":false}},{"id":"figma","name":"Figma (KI-Funktionen)","provider":"Figma","class":"design3d","what":"Kollaboratives Design-Tool mit KI für Layouts, Bilder und Prototypen.","benefits":["Branchenstandard für UI-Design","KI-Funktionen für Layout und Texte","Zusammenarbeit im Browser"],"cost":{"free":true,"text":"Kostenloser Starter-Tarif. Preis der Bezahl-KI-Funktionen in diesem Lauf nicht belegt"},"risks":["KI-Credits können je Tarif begrenzt sein","Designdateien werden in der Cloud gespeichert","Bindung an die Plattform"],"source":"https://www.figma.com/pricing","free":{"tier":"limited","limits":"Kostenloser Starter-Tarif; KI-Kontingent nicht belegt","programs":"","notes":"","source":"https://www.figma.com/pricing","date":"Dez 2026","beta":false}},{"id":"firefly-3d","name":"Adobe Firefly (Design-Funktionen)","provider":"Adobe","class":"design3d","what":"Generative Füllung sowie Vektor- und 3D-artige Erzeugung in Adobe-Design-Apps.","benefits":["Funktioniert in Photoshop und Illustrator","Fokus auf kommerzielle Nutzung","Gute Bearbeitungskontrolle"],"cost":{"free":null,"text":"Free Tier nicht belegt. Credit-basierte Tarife ca. 10–50 USD/Monat (Drittangaben)"},"risks":["Credit-Kosten können steigen","Bedingungen der Partnermodelle gelten","Ergebnisse brauchen weiterhin menschliche Prüfung"],"source":"https://www.adobe.com/products/firefly/plans.html","free":{"tier":"unknown","limits":"nicht belegt","programs":"","notes":"","source":"https://www.adobe.com/products/firefly/plans.html","date":"Dez 2026","beta":false}},{"id":"ollama","name":"Ollama","provider":"Ollama","class":"open","what":"Betreibt Open-Weight-Modelle lokal, mit einfacher CLI und lokaler API.","benefits":["Kostenlos und Open Source (laut einer Quelle MIT-Lizenz)","Lokale API, kompatibel mit Clients im OpenAI-Stil","Hält die Daten auf deinem Rechner"],"cost":{"free":true,"text":"Kostenlos; nur Hardwarekosten"},"risks":["Braucht leistungsfähige Hardware (RAM und VRAM)","Modelllizenzen weichen von der Tool-Lizenz ab","Lokale Modelle sind schwächer als die größten Cloud-Modelle"],"source":"https://ollama.com","free":{"tier":"yes","limits":"Lokale Nutzung kostenlos; keine Token-Limits, nur Hardware","programs":"","notes":"Lokal, daher keine Datenweitergabe an Anbieter","source":"https://ollama.com","date":"Dez 2026","beta":false}},{"id":"lm-studio","name":"LM Studio","provider":"LM Studio","class":"open","what":"Desktop-App zum Herunterladen von und Chatten mit lokalen Modellen.","benefits":["Grafische Oberfläche","Zeigt, welche Modelle in deinen Speicher passen","Kostenlos für die Arbeit (angekündigt im Juli 2025)"],"cost":{"free":true,"text":"Kostenlos (Freeware)"},"risks":["Proprietäre Software, nicht Open Source","Hardwareanforderungen bei größeren Modellen","Prüfe die Lizenz jedes heruntergeladenen Modells"],"source":"https://lmstudio.ai","free":{"tier":"yes","limits":"Kostenlos für die Arbeit (angekündigt am 8. Jul 2025, eine Quelle)","programs":"","notes":"Lokal, daher keine Datenweitergabe an Anbieter","source":"https://lmstudio.ai","date":"Dez 2026","beta":false}},{"id":"qwen","name":"Qwen-Open-Weight-Modelle","provider":"Alibaba (Qwen-Team)","class":"open","what":"Familie von Open-Weight-Sprachmodellen in vielen Größen.","benefits":["Starke Ergebnisse für die Größe","Apache-2.0-Lizenz für viele Versionen (laut einer Quelle)","Viele Größen für unterschiedliche Hardware"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Der Anbieter sitzt in China; prüfe deine Compliance-Regeln","Die Lizenz kann je Version abweichen","Die Qualität schwankt je nach Sprache"],"source":"https://huggingface.co/Qwen","free":{"tier":"yes","limits":"Open Weights zum Herunterladen; keine Anbieterlimits","programs":"","notes":"","source":"https://huggingface.co/Qwen","date":"Dez 2026","beta":false}},{"id":"mistral-open","name":"Mistral-Open-Weight-Modelle","provider":"Mistral AI","class":"open","what":"Open-Weight-Modelle eines europäischen Anbieters in mehreren Größen.","benefits":["Europäischer Anbieter","Mehrere Größen für lokalen oder Server-Betrieb","Gut für private Installationen"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten; einige Flaggschiff-Modelle gibt es nur per API"},"risks":["Die Lizenz unterscheidet sich je nach Modell","Große Modelle brauchen große Hardware","Prüfe, welche Versionen wirklich Open Weights sind"],"source":"https://huggingface.co/mistralai","free":{"tier":"yes","limits":"Open Weights zum Herunterladen für viele Modelle; Flaggschiff-Modelle evtl. nur per API","programs":"","notes":"","source":"https://huggingface.co/mistralai","date":"Dez 2026","beta":false}},{"id":"llama","name":"Llama (Meta)","provider":"Meta","class":"open","what":"Open-Weight-Modellfamilie unter Metas Llama-Lizenz.","benefits":["Großes Ökosystem an Tools und Fine-Tunes","Für die meisten Organisationen kostenlos nutzbar","Läuft auf vielen Plattformen"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardware- oder Cloudkosten"},"risks":["Nicht OSI-Open-Source; die Lizenz hat eine Grenze von 700 Mio. monatlichen Nutzern","Lizenzbedingungen können sich je Version ändern","Eine Richtlinie zur akzeptablen Nutzung gilt","Ein Bericht nennt einen EU-Ausschluss für Llama 4; vor der Nutzung in der EU prüfen (Sekundärquelle)"],"source":"https://www.llama.com","free":{"tier":"yes","limits":"Open Weights unter der Llama-Lizenz; keine Anbieterlimits","programs":"","notes":"","source":"https://www.llama.com","date":"Dez 2026","beta":false}},{"id":"anthropic-api","name":"Anthropic-API (Claude)","provider":"Anthropic","class":"api","what":"API-Zugang zu Claude-Modellen für Produkte und Agenten.","benefits":["Batch-Verarbeitung mit etwa 50 % Rabatt","Modelle in mehreren Preis- und Qualitätsstufen","Prompt Caching senkt die Kosten für wiederholte Eingaben"],"cost":{"free":null,"text":"Pro 1 Mio. Tokens (Eingabe/Ausgabe): ca. 1–5 / 5–25 USD je nach Modell; Quellen widersprechen sich bei den Preisen des neuesten Modells"},"risks":["Token-Kosten wachsen bei langen Prompts","Der Preis ändert sich mit neuen Modellversionen","Optionen zur Datenaufbewahrung prüfen"],"source":"https://www.anthropic.com/pricing","free":{"tier":"no","limits":"Widersprüchliche Berichte: Ein Abzug der Preis-FAQ vom 7. Dez 2026 besagt, dass die Claude-API kein Free Tier hat und neue Konten keine Gratis-Credits erhalten; ältere Quellen nennen kleine Test-Credits. Bezahlte Abo-Tarife (Pro/Max/Team) enthalten laut Berichten separate monatliche programmatische Credits. In der Billing-Seite der Console bestätigen","programs":"","notes":"","source":"https://platform.claude.com/docs/en/docs/about-claude/pricing","date":"Dez 2026 (am 27. Dez erneut geprüft, Sekundärquellen)","beta":false}},{"id":"gemini-api","name":"Gemini API","provider":"Google","class":"api","what":"API-Zugang zu Gemini-Modellen, mit Free Tier zum Testen.","benefits":["Free Tier für Prototypen","Große Kontextfenster","Rabatte für Cache und Batch"],"cost":{"free":true,"text":"Pro 1 Mio. Tokens: Flash-Modelle ca. 1,5 Eingabe / 7,5 Ausgabe USD (eine Quelle); Thinking-Tokens werden als Ausgabe abgerechnet"},"risks":["Eingaben im Free Tier können zur Produktverbesserung genutzt werden (Bedingungen prüfen)","Preisstufen ändern sich mit der Kontextlänge","Modellnamen ändern sich oft"],"source":"https://ai.google.dev/pricing","free":{"tier":"yes","limits":"Free Tier, ohne Ausgaben. Anfragen pro Tag und Projekt (RPD), Reset um Mitternacht Pacific. Drittangaben: Flash ca. 5 RPM / 20 RPD; Gemma 4 31B ca. 30 RPM / 14.400 RPD (Quellen widersprechen sich, in AI Studio prüfen)","programs":"","notes":"Eingaben im Free Tier können zur Verbesserung von Google-Produkten genutzt werden (Bedingungen prüfen). Programme: Google AI Studio zum Prototyping","source":"https://ai.google.dev/gemini-api/docs/rate-limits","date":"Dez 2026","beta":false}},{"id":"mistral-api","name":"Mistral API","provider":"Mistral AI","class":"api","what":"API-Zugang zu Mistral-Modellen eines europäischen Anbieters.","benefits":["Anbieter mit Sitz in der EU","Niedrigere Preise für kleinere Modelle","Batch-Rabatt etwa 50 %"],"cost":{"free":null,"text":"Pro 1 Mio. Tokens (Eingabe/Ausgabe): ca. 0,15–0,70 / 0,6–2,1 USD je nach Modell (Quellen weichen ab)"},"risks":["Die Qualität schwankt je nach Modellgröße","Prüfe die Bedingungen zur Datenverarbeitung","Die Preistabelle hat sich 2026 geändert"],"source":"https://mistral.ai/pricing","free":{"tier":"limited","limits":"Gratis-Tarif „Experiment“ gemeldet (Telefonverifizierung; Anfragen können zum Training von Modellen genutzt werden). Werte weichen je nach Quelle ab (Dritte: ~1 Anfrage/s, 500K Tokens/Min pro Modell); die Mistral-Doku verweist nur auf die Limits-Seite der Console, und die aktuelle Doku-Formulierung zum kostenlosen API-Zugang ist widersprüchlich. Prüfe admin.mistral.ai","programs":"","notes":"","source":"https://help.mistral.ai/en/articles/450104-how-can-i-try-the-api-for-free-with-the-experiment-plan","date":"Dez 2026 (am 27. Dez erneut geprüft, Sekundärquellen)","beta":false}},{"id":"nvidia-build","name":"NVIDIA-API-Katalog (build.nvidia.com)","provider":"NVIDIA","class":"api","what":"Gehostete Endpunkte für NVIDIA Nemotron und andere offene Modelle, mit Testzugang.","benefits":["Kostenloser Testzugang zu gehosteten Modellen","API im OpenAI-kompatiblen Stil","Zugang zu offenen Modellen ohne GPU"],"cost":{"free":true,"text":"Kostenloser Testzugang; Preis für bezahlte Nutzung nicht belegt"},"risks":["Testlimits und Bedingungen ändern sich","Eingaben werden an NVIDIA gesendet","Nicht für personenbezogene Daten"],"source":"https://build.nvidia.com","free":{"tier":"yes","limits":"Kostenlose Prototyping-Endpunkte für über 160 Modelle im Developer Program; Credit-Menge unklar (Forenberichte nennen etwa 1.000 Credits bei Anmeldung; NVIDIA spricht von begrenzt)","programs":"","notes":"Nur zum Prototyping und Testen; für Produktion ist eine Lizenz nötig. Eingaben gehen an NVIDIA","source":"https://build.nvidia.com","date":"Dez 2026","beta":false}},{"id":"openai-api","name":"OpenAI API","provider":"OpenAI","class":"api","what":"API-Zugang zu GPT und weiteren OpenAI-Modellen.","benefits":["Breites Ökosystem und SDKs","Viele Modellgrößen","Batch- und Cache-Optionen"],"cost":{"free":null,"text":"Preis in diesem Recherchelauf nicht belegt"},"risks":["Token-Kosten und Rate Limits","Einstellungen zur Datenaufbewahrung müssen konfiguriert werden","Modellnamen und Preise ändern sich"],"source":"https://openai.com/api/pricing","free":{"tier":"unknown","limits":"Keine verlässlichen Belege für Gratis-Credits bei neuen Konten (Quellen widersprechen sich; eine Antwort im OpenAI-Forum sagt, dass es keine Anmelde-Credits mehr gibt). Laut Dritten gibt es Credit-Programme für Startups und Akademien. Prüfe platform.openai.com/billing","programs":"","notes":"","source":"https://help.openai.com/en/articles/8264778","date":"Dez 2026 (am 27. Dez erneut geprüft, Sekundärquellen)","beta":false}},{"id":"openrouter","name":"OpenRouter","provider":"OpenRouter","class":"api","what":"Ein API-Schlüssel für viele Modelle, darunter Modelle mit :free-Endung ohne Token-Kosten.","benefits":["Viele Modelle hinter einer API",":free-Modelle ohne Token-Kosten","Einfacher Wechsel zwischen Anbietern"],"cost":{"free":true,"text":"Kostenlose :free-Modelle (keine Token-Gebühr). Bezahlte Modelle werden je Modell bepreist"},"risks":["Gratis-Modelle ändern sich oft","Prompts an Gratis-Modelle können vom Anbieter protokolliert oder genutzt werden (Bedingungen je Modell prüfen)","Fehlgeschlagene Anfragen zählen auf das Tageslimit"],"source":"https://openrouter.ai/collections/free-models","free":{"tier":"yes","limits":"Konten ohne Guthaben: etwa 20 Anfragen pro Minute und 50 Anfragen pro Tag bei :free-Modellen. Nach dem Kauf von Credits (Schwelle je nach Quelle, oft etwa 10 USD) etwa 1.000 pro Tag. Zähler wird um Mitternacht UTC zurückgesetzt. Quellen von Nov–Dez 2026.","programs":"","source":"https://openrouter.ai/collections/free-models","date":"Dez 2026","beta":false}},{"id":"huggingface","name":"Hugging Face Inference Providers","provider":"Hugging Face","class":"api","what":"Gehostete Inferenz für viele offene Modelle über mehrere Anbieter, plus Modell-Hub.","benefits":["Riesiger Modell-Hub","Viele offene Modelle, eine API","Funktioniert mit Open-Source-Tools"],"cost":{"free":null,"text":"Preis nicht belegt. Monatliche Gratis-Credits laut Berichten reduziert oder gestrichen (Quellen widersprechen sich)"},"risks":["Gratis-Credits unklar: Offizielle Tabelle und Drittberichte widersprechen sich","Rate Limits können Demos blockieren","Modelllizenzen unterscheiden sich"],"source":"https://huggingface.co/docs/inference-providers/pricing","free":{"tier":"unknown","limits":"Quellen widersprechen sich: Die offizielle Preistabelle nennt unter 0,10 USD enthaltene monatliche Credits für kostenlose Nutzer; ein Bericht vom 15. Okt 2026 nennt keine enthaltenen Credits. Prüfe die Preisseite.","programs":"","source":"https://huggingface.co/docs/inference-providers/pricing","date":"Dez 2026","beta":false}},{"id":"llama-cpp","name":"llama.cpp","provider":"Open-Source-Projekt","class":"open","what":"Inferenz-Engine, auf der die meisten lokalen Runtimes im Kern aufbauen.","benefits":["Maximale Kontrolle und Geschwindigkeit","Gleicher Kern wie Ollama, LM Studio und Jan (laut Recherche)","Kostenlos und Open Source (laut Recherche MIT)"],"cost":{"free":true,"text":"Kostenlos; nur Hardwarekosten"},"risks":["Weniger Komfortfunktionen als GUI-Apps (eigene Einschätzung)","Modelllizenzen weichen von der Engine-Lizenz ab"],"source":"https://machinelearningmastery.com/ollama-vs-lm-studio-vs-llama-cpp-which-local-ai-runtime-should-you-use-in-2026/","free":{"tier":"yes","limits":"Keine Anbieterlimits; nur Hardware","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://machinelearningmastery.com/ollama-vs-lm-studio-vs-llama-cpp-which-local-ai-runtime-should-you-use-in-2026/","date":"Dez 2026","beta":false}},{"id":"jan","name":"Jan","provider":"Open-Source-Projekt","class":"open","what":"Open-Source-Desktop-App für lokale Modelle, in der Nutzung ähnlich wie LM Studio.","benefits":["Open Source","Vertraute Chat-Oberfläche","Betreibt lokale Modelle ohne Cloud-Konto"],"cost":{"free":true,"text":"Kostenlos; nur Hardwarekosten (Lizenz im Repository prüfen)"},"risks":["In der Recherche wurden wenige Details belegt; prüfe, bevor du dich darauf verlässt","Modelllizenzen weichen von der App-Lizenz ab"],"source":"https://machinelearningmastery.com/ollama-vs-lm-studio-vs-llama-cpp-which-local-ai-runtime-should-you-use-in-2026/","free":{"tier":"yes","limits":"Keine Anbieterlimits; nur Hardware","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://machinelearningmastery.com/ollama-vs-lm-studio-vs-llama-cpp-which-local-ai-runtime-should-you-use-in-2026/","date":"Dez 2026","beta":false}},{"id":"gemma-4","name":"Gemma-4-Open-Weight-Modelle","provider":"Google","class":"open","what":"Open-Weight-Modellfamilie von Google; kleine Varianten passen auf 16-GB-Laptops.","benefits":["Apache-2.0-Lizenz ab April 2026 (laut Recherche)","Kleine Varianten für 16-GB-Laptops","Mixture-of-Experts-Variante (26B-A4B) für mehr Tempo"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Gemma 1 bis 3 nutzen die Gemma-Nutzungsbedingungen, nicht Apache 2.0","Prüfe die Lizenz der genauen Version","Qualität unter den größten Cloud-Modellen"],"source":"https://www.digitalapplied.com/blog/open-source-ai-landscape-april-2026-gemma-qwen-llama","free":{"tier":"yes","limits":"Open Weights zum Herunterladen; keine Anbieterlimits","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://www.digitalapplied.com/blog/open-source-ai-landscape-april-2026-gemma-qwen-llama","date":"Dez 2026","beta":false}},{"id":"flux","name":"FLUX image models","provider":"Black Forest Labs","class":"open","what":"Open-Weight-Bildmodelle, in der Recherche als beste Qualität bewertet.","benefits":["Höchste Qualität laut Recherche","Läuft lokal mit genug VRAM"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Die Lizenz ist bei einigen Varianten nicht kommerziell; prüfe jede Variante","VRAM-Bedarf in der Recherche nicht belegt"],"source":"https://dev.to/jovan_chan_9500711396d4e6/flux-vs-sdxl-vs-sd35-2026-1ngm","free":{"tier":"limited","limits":"Open Weights; die Lizenz hängt von der Variante ab","programs":"","notes":"Bei einigen Varianten nicht kommerziell (laut Recherche)","source":"https://dev.to/jovan_chan_9500711396d4e6/flux-vs-sdxl-vs-sd35-2026-1ngm","date":"Dez 2026","beta":false}},{"id":"sdxl","name":"Stable Diffusion XL (SDXL)","provider":"Stability AI","class":"open","what":"Bildmodell mit dem größten Ökosystem: LoRAs, ControlNet und viele Community-Modelle.","benefits":["Größtes Ökosystem an LoRAs und ControlNet","Gut dokumentiert","Viele Community-Modelle"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Lizenzprüfung für den gewählten Checkpoint nötig","VRAM-Bedarf in der Recherche nicht belegt"],"source":"https://dev.to/jovan_chan_9500711396d4e6/flux-vs-sdxl-vs-sd35-2026-1ngm","free":{"tier":"yes","limits":"Open Weights; die Lizenz hängt vom Checkpoint ab","programs":"","notes":"Lizenz je Checkpoint; vor kommerzieller Nutzung prüfen","source":"https://dev.to/jovan_chan_9500711396d4e6/flux-vs-sdxl-vs-sd35-2026-1ngm","date":"Dez 2026","beta":false}},{"id":"qwen-image","name":"Qwen-Image 2.0","provider":"Alibaba (Qwen-Team)","class":"open","what":"Open-Weight-Bildmodell von Februar 2026, 7B Parameter (laut Recherche).","benefits":["Neueres Bildmodell von Februar 2026 (laut Recherche)","Kleinere Größe mit 7B"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Lizenz der Version prüfen","VRAM-Bedarf in der Recherche nicht belegt"],"source":"https://www.digitalapplied.com/blog/open-source-ai-landscape-april-2026-gemma-qwen-llama","free":{"tier":"yes","limits":"Open Weights; keine Anbieterlimits","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://www.digitalapplied.com/blog/open-source-ai-landscape-april-2026-gemma-qwen-llama","date":"Dez 2026","beta":false}},{"id":"wan-2-2","name":"Wan-2.2-Videomodelle","provider":"Alibaba (Wan-Team)","class":"open","what":"Open-Weight-Videomodelle in einer 5B- und einer A14B-Version.","benefits":["Apache-2.0-Lizenz (laut Recherche)","Die 5B-Version läuft ab etwa 24 GB VRAM"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Die A14B-Version braucht etwa 80 GB VRAM","Qualität im Vergleich zu Cloud-Videomodellen in der Recherche nicht belegt"],"source":"https://ltx.io/blog/open-video-model-vram-requirements","free":{"tier":"yes","limits":"Open Weights; keine Anbieterlimits","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://ltx.io/blog/open-video-model-vram-requirements","date":"Dez 2026","beta":false}},{"id":"hunyuan-video","name":"HunyuanVideo-1.5","provider":"Tencent","class":"open","what":"Open-Weight-Videomodell, das etwa 14 GB VRAM braucht (laut Recherche).","benefits":["Etwa 14 GB VRAM (laut Recherche)"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Lizenz der Version prüfen","Qualität im Vergleich zu anderen Modellen in der Recherche nicht belegt"],"source":"https://ltx.io/blog/open-video-model-vram-requirements","free":{"tier":"yes","limits":"Open Weights; keine Anbieterlimits","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://ltx.io/blog/open-video-model-vram-requirements","date":"Dez 2026","beta":false}},{"id":"ltx-video","name":"LTX-2.5","provider":"Lightricks","class":"open","what":"Open-Weight-Videomodell, das Audio und Video gemeinsam erzeugt (laut Recherche).","benefits":["Audio und Video in einem Modell (laut Recherche)","Etwa 32 GB VRAM"],"cost":{"free":true,"text":"Kostenlos herunterladbar; nur Hardwarekosten"},"risks":["Etwa 32 GB VRAM: braucht eine High-End-GPU","Lizenz der Version prüfen"],"source":"https://ltx.io/blog/open-video-model-vram-requirements","free":{"tier":"yes","limits":"Open Weights; keine Anbieterlimits","programs":"","notes":"Sekundärquelle (Recherche 27. Dez 2026), Anbieterseite nicht belegt","source":"https://ltx.io/blog/open-video-model-vram-requirements","date":"Dez 2026","beta":false}}],"freeGuide":[{"use":"Chat","ranking":["Free Tiers von Claude, ChatGPT, Gemini (Limits ändern sich; keine Angabe pro Token belegt)","Le Chat oder Microsoft Copilot kostenlos für Nutzer in Europa oder unter Windows","Lokal: Ollama mit einem offenen Modell (keine Limits, braucht Hardware)"],"source":"https://claude.com/pricing, https://chatgpt.com/pricing, https://gemini.google/subscriptions/"},{"use":"Coding","ranking":["GitHub-Copilot-Free-Tier (begrenzt) und kostenloser Zugang über GitHub Education für verifizierte Studierende und Lehrende","Cursor-Hobby-Gratistarif (begrenzt)","Lokal: Ollama plus ein offenes Coding-Modell, keine Limits"],"source":"https://docs.github.com/en/copilot/how-tos/copilot-on-github/set-up-copilot/enable-copilot/set-up-for-students, https://cursor.com/pricing"},{"use":"Bild","ranking":["Gemini-Bilderzeugung im Free Tier (Limits nicht belegt)","Canva und Gamma Free Tiers für Layouts mit erzeugten Bildern","Open-Weight-Bildmodelle lokal (Lizenz je Modell prüfen)"],"source":"https://gemini.google/subscriptions/, https://www.canva.com/pricing/"},{"use":"Video","ranking":["Kling: tägliche Gratis-Credits (eine Quelle)","Runway: Test-Credits (rund 125 einmalig, Aggregator-Quelle)","Halte Test-Clips kurz; plane das Budget pro brauchbarer Sekunde"],"source":"https://klingai.com, https://runwayml.com/pricing"},{"use":"Audio","ranking":["XTTS: Open Source, läuft lokal, keine Gebühr (Lizenz für kommerzielle Nutzung prüfen)","ElevenLabs Free Tier mit monatlichen Credits (Menge nicht belegt)","Azure: kostenloses Monatskontingent (Menge nicht belegt)"],"source":"https://github.com/coqui-ai/TTS, https://elevenlabs.io/pricing"},{"use":"API und Entwickler","ranking":["Gemini-API-Free-Tier, keine Ausgaben, tägliche Anfragelimits pro Projekt (Quellen widersprechen sich bei den Zahlen)","OpenRouter :free-Modelle (etwa 50 Anfragen pro Tag ohne Guthaben; etwa 1.000 nach dem Kauf von Credits)","NVIDIA Developer Program: kostenlose Prototyping-Endpunkte (Credit-Menge unklar)","Hugging Face: Gratis-Credits unklar","Ollama oder LM Studio für unbegrenzte lokale Nutzung"],"source":"https://ai.google.dev/gemini-api/docs/rate-limits, https://openrouter.ai/collections/free-models, https://build.nvidia.com"}],"freeTips":["Kombiniere mehrere Free Tiers je nach Anwendungsfall, statt dich auf eines zu verlassen; jedes hat eigene Limits und Resets.","Lokal oder Cloud: Lokale offene Modelle haben keine Nutzungslimits und halten die Daten auf deinem Rechner, brauchen aber leistungsfähige Hardware. Cloud-Free-Tiers sind stärker, aber begrenzt.","Der Preis des Gratis-Angebots ist die Privatsphäre: In vielen Free Tiers können Eingaben für Training oder Produktverbesserung genutzt werden. Prüfe die Dateneinstellungen und füge nie personenbezogene oder vertrauliche Daten in ein Free Tier ein.","Lies Fair-Use und Bedingungen: Gratis-Kontingente sind für normale Nutzung gedacht. Limits zu umgehen oder gegen die Bedingungen zu verstoßen, kann zur Kontosperre führen.","Nutze nicht mehrere Konten, um Limits zu umgehen. Das verstößt gegen die Bedingungen der meisten Anbieter und wird nicht empfohlen.","Prüfe die aktuelle Limit-Seite, bevor du ein Projekt planst; die Zahlen auf dieser Seite haben einen Stand und ändern sich oft."],"earnTester":[{"name":"Verträge für KI-Red-Teaming und -Evaluation (Marktplätze)","what":"Auftragsarbeit, um Antworten von KI-Modellen zu testen und zu bewerten oder sie zu knacken (Red Teaming).","pay":"Nicht belegt. Stellenanzeigen auf Aggregatoren zeigen grob 20–160 USD pro Stunde, mit großer Spanne je Projekt (Daten von Aggregatoren und Jobbörsen, nicht von der Plattform selbst).","requirements":"Bewerbung und Auswahlverfahren, oft Fachwissen oder Sprachkenntnisse. Auftragnehmer-Status, du kümmerst dich selbst um deine Steuern.","source":"https://work.mercor.com/jobs/list_AAABmX4FiBxRn-I1VM5KeZ2h/ai-red-teamer-adversarial-ai-testing","status":"Vergütungsspanne teils belegt (Aggregatoren); Plattformbedingungen nicht belegt"},{"name":"Red-Team-Stellen in Frontier-Labs (Anstellung, kein Nebenverdienst)","what":"Vollzeitstellen für Sicherheit und Red Teaming in KI-Labs.","pay":"Stellenanzeigen zeigen Grundgehälter von grob 295.000–445.000 USD (OpenAI) und 320.000–405.000 USD (Anthropic). Das sind Stellenanzeigen, keine garantierte Vergütung.","requirements":"Starker Forschungs- oder Sicherheitshintergrund. Umkämpfte Einstellung.","source":"https://blog.theinterviewguys.com/best-ai-red-teaming-job/","status":"Daten aus Stellenanzeigen (Aggregator), keine Aussage des Unternehmens"},{"name":"Bug-Bounty- und Sicherheitsforschungsprogramme der Labs","what":"Offizielle Programme, die für gemeldete Sicherheitslücken oder Jailbreaks in KI-Produkten zahlen.","pay":"Nicht belegt. Die Suche fand keine Auszahlungsbeträge für OpenAI, Anthropic oder Google.","requirements":"Prüfe vor dem Testen die offiziellen Programmregeln. Bleibe im erlaubten Umfang und greife nicht auf Daten anderer Nutzer zu.","source":"Prüfe die Sicherheits- bzw. Bug-Bounty-Seite des Anbieters","status":"Nicht belegt"},{"name":"Crowd-Testing- und Feedback-Plattformen","what":"Kurze bezahlte Aufgaben, um Apps zu testen oder Feedback zu geben.","pay":"In diesem Lauf nicht recherchiert.","requirements":"Variiert.","source":"","status":"Nicht belegt"}],"earnWarnings":["Pay-to-work-Betrug: Seriöse Testjobs verlangen nie eine Gebühr für Schulung, Ausrüstung oder ein „Starterpaket“.","Krypto- oder Anlageversprechen („täglich verdienen mit KI“, garantierte Rendite) sind eine verbreitete Betrugsmasche. Sende kein Geld und gib keinen Zugriff auf Wallets.","Prüfe das Unternehmen auf seiner eigenen offiziellen Website, nicht nur über Links in Nachrichten. Sei vorsichtig bei Fragen nach Bank- oder Ausweisdaten, bevor ein Vertrag unterschrieben ist.","Steuern und Recht: Einkünfte aus freiberuflicher oder Auftragsarbeit sind in Deutschland und der EU in der Regel steuerpflichtig. Prüfe deine Anmeldepflichten und hole bei größeren Beträgen Steuerberatung ein."],"localRun":{"notice":"Sekundärquellen, nicht mit den Anbieterseiten abgeglichen. Stand Dez 2026. Die Quellen widersprechen sich teilweise. Prüfe die Lizenz jeder Modellversion vor der Nutzung. VRAM-Angaben sind Blog-Konsens und variieren.","runtimes":[{"name":"Ollama","licence":"MIT (CLI, API, Docker)","strengths":"Einfache CLI und lokale API; gut zum Bauen von Apps","risks":"Modelllizenzen sind von der Tool-Lizenz getrennt"},{"name":"LM Studio","licence":"Desktop-App proprietär, kostenlos für private und geschäftliche Nutzung; die lms-CLI ist MIT","strengths":"Grafische App mit Modell-Browser; auf Apple Silicon ist das MLX-Backend manchmal schneller","risks":"Closed-Source-App; Lizenz jedes Modells prüfen"},{"name":"llama.cpp","licence":"MIT","strengths":"Engine unter den meisten Runtimes; maximale Kontrolle und Geschwindigkeit","risks":"Weniger Komfortfunktionen als GUI-Apps (eigene Einschätzung)"},{"name":"Jan","licence":"Open Source (genaue Lizenz in der Recherche nicht genannt; Repository prüfen)","strengths":"Ähnlich wie LM Studio, Open Source","risks":"In der Recherche wurden wenige Details belegt"}],"runtimeNote":"Alle vier nutzen llama.cpp im Kern, dasselbe Modell liefert also dieselbe Qualität. Der Unterschied liegt in Oberfläche und Arbeitsablauf.","hardware":[{"tier":"8 GB","models":[{"name":"Qwen3-8B","note":"Etwa 5 bis 6 GB bei Q4; bestes Preis-Leistungs-Verhältnis für kleine Karten"}]},{"tier":"12 GB","models":[],"note":"Keine Modellempfehlung in der Recherche. Qwen3-8B (etwa 5 bis 6 GB bei Q4) passt rechnerisch, ist aber nicht als Empfehlung für 12 GB belegt."},{"tier":"16 GB","models":[{"name":"Gemma 4 E4B","note":"Empfohlen für 16-GB-Laptops"},{"name":"gpt-oss:20b","note":"Schnell auf 16 GB"}]},{"tier":"24 GB","models":[{"name":"Qwen 3.6 27B","note":"Dichtes Modell; Q4 passt in 24 GB"},{"name":"Qwen3.6 35B-A3B","note":"Mixture-of-Experts; schnell"},{"name":"Gemma 4 26B-A4B","note":"Mixture-of-Experts; etwa 85 Tokens/s (Wert aus einer Quelle, Hardware nicht genannt)"}],"note":"Praktischer Sweet Spot laut Recherche. Für Coding-Agenten wird Devstral Small 24B genannt."},{"tier":"48 GB und mehr","models":[{"name":"Llama 3.3 70B","note":"Etwa 40 GB bei Q4; unter 48 GB ist Auslagern nötig"},{"name":"Llama 4 Scout","note":"Etwa 55 GB; braucht mehr als 48 GB oder Auslagern"}]},{"tier":"Apple Silicon (Unified Memory)","models":[],"note":"Die Recherche nennt keine eigene Modellliste für Unified Memory. Nutze die Zeilen oben nach dem Gesamtspeicher, der dem Modell zur Verfügung steht. LM Studio mit MLX ist manchmal schneller."}],"licences":[{"family":"Gemma 4","licence":"Apache 2.0 ab April 2026. Gemma 1 bis 3: Gemma-Nutzungsbedingungen."},{"family":"Llama (Meta)","licence":"Meta Community License: kommerzielle Nutzung erlaubt; Schwelle von 700 Millionen monatlichen Nutzern; ein Bericht nennt einen EU-Ausschluss für Llama 4."},{"family":"Qwen","licence":"Meist Apache 2.0; einige Repositories oder Releases sind nur für Forschung oder nicht kommerziell. Prüfe jedes Repository."},{"family":"Mistral (Small 4, Large 3, Ministral 3)","licence":"Apache 2.0"},{"family":"DeepSeek and GLM","licence":"MIT"}],"licenceWarning":"Es gibt Ausnahmen: Einige Qwen-Releases sind nur für Forschung oder nicht kommerziell, FLUX ist bei einigen Varianten nicht kommerziell. Die Lizenz gehört zur Modellversion, nicht zur Runtime. Die Quellen widersprechen sich stellenweise; prüfe die Modellseite vor der Nutzung.","media":[{"name":"FLUX","type":"Bild","vram":"In der Recherche nicht belegt","licence":"Bei einigen Varianten nicht kommerziell","note":"Beste Qualität laut Recherche"},{"name":"SDXL","type":"Bild","vram":"In der Recherche nicht belegt","licence":"Je Checkpoint","note":"Größtes Ökosystem: LoRAs, ControlNet"},{"name":"Qwen-Image 2.0","type":"Bild","vram":"In der Recherche nicht belegt (7B-Modell)","licence":"Version prüfen","note":"Februar 2026"},{"name":"Z-Image","type":"Bild","vram":"In der Recherche nicht belegt","licence":"Version prüfen","note":"In der Recherche genannt, keine VRAM-Angabe"},{"name":"Wan 2.2","type":"Video","vram":"5B ab etwa 24 GB; A14B etwa 80 GB","licence":"Apache 2.0","note":"Offenes Videomodell"},{"name":"HunyuanVideo-1.5","type":"Video","vram":"Etwa 14 GB","licence":"Version prüfen","note":""},{"name":"LTX-2.5","type":"Video","vram":"Etwa 32 GB","licence":"Version prüfen","note":"Audio und Video zusammen"}],"benefits":["Die Daten bleiben auf deinem Rechner (laut Recherche DSGVO-freundlich)","Keine Token-Kosten","Funktioniert offline"],"risks":["Hardwarekosten (GPU, RAM) und Strom","Die Modelle sind nicht so stark wie die größten Cloud-Modelle","Die Lizenz muss für jedes Modell geprüft werden","Lade nur aus vertrauenswürdigen Quellen herunter: Es gibt Malware in Modelldateien und gefälschte GGUF-Dateien","Updates pflegst du selbst"],"costNote":"Etwa 0 Euro Token-Kosten, aber Hardware und Strom. Kein Preis pro Token.","quickstart":{"steps":["Installiere Ollama von ollama.com (LM Studio ist eine grafische Alternative).","Öffne ein Terminal und starte ein Modell: ollama run <modell>. Wähle ein Modell, das zu deiner VRAM-Tabelle passt, und prüfe zuerst seine Lizenz.","Für eigene Apps: Ollama bietet eine lokale API. Tools, die die API im OpenAI-Stil sprechen, können sich damit verbinden (siehe Ollama-Dokumentation)."],"note":"Modellnamen und Tags ändern sich. Prüfe auf ollama.com den genauen Namen des gewünschten Modells."}}}</script>
+<script src="kopf.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById('tool-data').textContent); }
+  catch (e) { DATA = { classes: [], tools: [] }; }
+  var classes = DATA.classes || [];
+  var tools = DATA.tools || [];
+  var classById = {}, toolById = {};
+  classes.forEach(function (c, i) { c.order = i; classById[c.id] = c; });
+  tools.forEach(function (t) { toolById[t.id] = t; });
+
+  var ICONS = { chat: 'Aa', coding: '{ }', image: 'IMG', video: 'VID', audio: 'TTS', music: 'MUS', transcription: 'STT', research: 'RSR', presentations: 'PPT', automation: 'AUTO', translation: 'A\u2192B', avatars: 'AVA', design3d: '3D', open: 'LOC', api: 'API' };
+  var SECTIONS = [
+    ['overview', 'Tool-Klassen'], ['tools', 'Tools'], ['sec-free', 'Gratis & günstigste Wege'], ['run-locally', 'Lokal betreiben'],
+    ['sec-earn', 'Als Tester verdienen'], ['sec-choose', 'Wie wähle ich aus?'], ['sec-risks', 'Risiken']
+  ];
+  var MAXCMP = 4;
+  var FAVKEY = 'ai-tools-landscape-de-favs-v1';
+
+  var state = { cls: 'all', q: '', sort: 'provider', view: 'list', free: false, beta: false, local: false, fav: false, provider: '', showAll: false };
+  var favs = {}; var cmp = []; var expanded = {};
+  var curList = []; var openToolId = null; var lastFocus = {};
+
+  /* ---------- helpers ---------- */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, className, text) {
+    var n = document.createElement(tag);
+    if (className) n.className = className;
+    if (text !== undefined && text !== null) n.textContent = String(text);
+    return n;
+  }
+  function btn(cls, text, label, fn) {
+    var b = el('button', cls, text); b.type = 'button';
+    if (label) b.setAttribute('aria-label', label);
+    if (fn) b.addEventListener('click', fn);
+    return b;
+  }
+  function className(id) { return classById[id] ? classById[id].name : id; }
+  function hasFree(t) { var f = t.free || {}; return f.tier === 'yes' || f.tier === 'limited'; }
+  function tierText(f) {
+    if (!f) return 'nicht belegt';
+    return { yes: 'ja', limited: 'ja, mit Limits', no: 'nein', unknown: 'nicht belegt' }[f.tier] || 'nicht belegt';
+  }
+  function freeLabel(free) { return free === true ? 'ja' : free === false ? 'nein' : 'nicht belegt'; }
+  function costText(t) { return (t.cost && t.cost.text) || 'Preis nicht belegt'; }
+  function nvReasons(t) {
+    var r = [], f = t.free || {};
+    if (!t.cost || t.cost.free === null || t.cost.free === undefined) r.push('Free-Tier-Status');
+    if (!t.cost || !t.cost.text || /nicht belegt/i.test(t.cost.text)) r.push('Preis');
+    if (f.tier === 'unknown' || !f.tier) r.push('Free-Tier-Details');
+    else if (/nicht belegt/i.test(f.limits || '')) r.push('Free-Tier-Limits');
+    return r;
+  }
+  function nvBadge(t) {
+    var r = nvReasons(t);
+    if (!r.length) return null;
+    var tip = 'Nicht belegt: Keine verlässliche Angabe gefunden zu ' + r.join(', ') + '. Prüfe die Seite des Anbieters, bevor du dich auf diesen Eintrag verlässt.';
+    var b = el('span', 'badge nv', 'nicht belegt');
+    b.setAttribute('tabindex', '0'); b.setAttribute('role', 'note');
+    b.title = tip; b.setAttribute('aria-label', tip);
+    return b;
+  }
+  function freeBadge(t) {
+    var f = t.free || {};
+    var cls = f.tier === 'yes' || f.tier === 'limited' ? 'yes' : f.tier === 'no' ? 'no' : 'unk';
+    return el('span', 'badge ' + cls, 'Gratis: ' + tierText(f));
+  }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return s || '';
+    var mo = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez'][+m[2] - 1];
+    return +m[3] + '. ' + mo + ' ' + m[1];
+  }
+  function loadFavs() {
+    try { var raw = localStorage.getItem(FAVKEY); if (raw) JSON.parse(raw).forEach(function (id) { if (toolById[id]) favs[id] = true; }); } catch (e) { /* storage unavailable */ }
+  }
+  function saveFavs() { try { localStorage.setItem(FAVKEY, JSON.stringify(Object.keys(favs))); } catch (e) { /* ignore */ } }
+  function favCount() { return Object.keys(favs).length; }
+
+  /* ---------- filtering ---------- */
+  function matches(t, q) {
+    if (!q) return true;
+    var f = t.free || {};
+    var hay = [t.name, t.provider, t.what, className(t.class), (t.benefits || []).join(' '), (t.risks || []).join(' '), (t.cost && t.cost.text) || '', f.limits || '', f.programs || ''].join(' ').toLowerCase();
+    return q.split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+  function anyFilter() { return !!(state.q.trim() || state.free || state.beta || state.local || state.fav || state.provider); }
+  function tilesMode() { return state.cls === 'all' && !anyFilter() && !state.showAll; }
+  function sorted(list) {
+    var out = list.slice();
+    out.sort(function (a, b) {
+      if (state.sort === 'name') return a.name.localeCompare(b.name, 'de');
+      if (state.sort === 'class') {
+        var d = (classById[a.class] ? classById[a.class].order : 99) - (classById[b.class] ? classById[b.class].order : 99);
+        return d || a.provider.localeCompare(b.provider, 'de');
+      }
+      return a.provider.localeCompare(b.provider, 'de') || a.name.localeCompare(b.name, 'de');
+    });
+    return out;
+  }
+  function filtered() {
+    var q = state.q.trim().toLowerCase();
+    return sorted(tools.filter(function (t) {
+      var f = t.free || {};
+      return (state.cls === 'all' || t.class === state.cls) && matches(t, q) && (!state.free || hasFree(t)) &&
+        (!state.beta || !!f.beta) && (!state.local || t.class === 'open') && (!state.fav || favs[t.id]) &&
+        (!state.provider || t.provider === state.provider);
+    }));
+  }
+  function resetFilters() {
+    state.cls = 'all'; state.q = ''; state.free = false; state.beta = false; state.local = false; state.fav = false; state.provider = ''; state.showAll = false;
+    $('q').value = ''; $('prov').value = '';
+  }
+
+  /* ---------- detail content ---------- */
+  function list(items) { var ul = el('ul'); (items || []).forEach(function (x) { ul.appendChild(el('li', '', x)); }); return ul; }
+  function buildDetail(t, full) {
+    var d = el('div', 'dbody'); var f = t.free || {};
+    if (full) { d.appendChild(el('h4', '', 'Was es ist')); d.appendChild(el('p', '', t.what)); }
+    d.appendChild(el('h4', '', 'Vorteile'));
+    d.appendChild(list(t.benefits));
+    d.appendChild(el('h4', '', 'Ungefähre Kosten (' + (DATA.meta && DATA.meta.priceDate || 'Dez 2026') + ')'));
+    var cp = el('p'); cp.appendChild(el('span', 'badge ' + (t.cost && t.cost.free === true ? 'yes' : t.cost && t.cost.free === false ? 'no' : 'unk'), 'Free Tier: ' + freeLabel(t.cost && t.cost.free)));
+    cp.appendChild(document.createTextNode(' ' + costText(t)));
+    d.appendChild(cp);
+    d.appendChild(el('h4', '', 'Free Tier und Limits'));
+    var fp = el('p'); fp.appendChild(freeBadge(t));
+    if (f.beta) { fp.appendChild(document.createTextNode(' ')); fp.appendChild(el('span', 'badge beta', 'Beta / früher Zugang')); }
+    d.appendChild(fp);
+    if (f.limits) d.appendChild(el('p', '', 'Limits: ' + f.limits));
+    if (f.programs) d.appendChild(el('p', '', 'Programme: ' + f.programs));
+    if (f.notes) d.appendChild(el('p', '', f.notes));
+    d.appendChild(el('p', 'fmeta', 'Quelle und Datum: ' + (f.source || 'nicht angegeben') + ' (' + (f.date || 'Dez 2026') + ')'));
+    d.appendChild(el('h4', '', 'Risiken'));
+    d.appendChild(list(t.risks));
+    var nv = nvBadge(t);
+    if (nv) { var np = el('p'); np.appendChild(nv); np.appendChild(document.createTextNode(' Einige Angaben zu diesem Eintrag konnten nicht belegt werden.')); d.appendChild(np); }
+    var act = el('div', 'dact');
+    var a = el('a', 'btn', 'Anbieterseite'); a.href = t.source; a.target = '_blank'; a.rel = 'noopener noreferrer'; act.appendChild(a);
+    act.appendChild(btn('btn', 'Link zu diesem Tool kopieren', null, function () { shareTool(t.id); }));
+    d.appendChild(act);
+    return d;
+  }
+  function shareTool(id) {
+    var url = location.href.split('#')[0] + '#tool=' + encodeURIComponent(id);
+    var done = function () { toast('Link kopiert: #tool=' + id); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(url).then(done, function () { toast(url); }); return; }
+    } catch (e) { /* fall through */ }
+    toast(url);
+  }
+
+  /* ---------- tiles / chips / nav ---------- */
+  function classStats(id) {
+    var l = tools.filter(function (t) { return t.class === id; });
+    return { n: l.length, free: l.filter(hasFree).length };
+  }
+  function firstSentence(s) { var m = /^.*?[.!?](\s|$)/.exec(s || ''); return m ? m[0].trim() : (s || ''); }
+  function renderTiles() {
+    var box = $('tiles'); box.textContent = '';
+    classes.forEach(function (c) {
+      var st = classStats(c.id);
+      var b = el('button', 'tile'); b.type = 'button';
+      b.setAttribute('aria-label', c.name + ': ' + st.n + ' Tools, ' + st.free + ' mit Free Tier');
+      var top = el('div', 'top');
+      top.appendChild(el('span', 'ico', ICONS[c.id] || 'AI')); top.lastChild.setAttribute('aria-hidden', 'true');
+      top.appendChild(el('span', 'nm', c.name));
+      top.appendChild(el('span', 'ct', st.n));
+      b.appendChild(top);
+      b.appendChild(el('p', 'bl', firstSentence(c.blurb)));
+      b.appendChild(el('span', 'ft', 'Free Tier: ' + st.free));
+      b.addEventListener('click', function () { setClass(c.id, true); });
+      box.appendChild(b);
+    });
+  }
+  function setClass(id, scroll) {
+    state.cls = id; state.showAll = false; closeDrawer(true); render();
+    if (scroll) { var tg = $('summary'); window.scrollTo({ top: tg.getBoundingClientRect().top + window.scrollY - 140, behavior: 'instant' }); }
+  }
+  function renderChips() {
+    var box = $('chips'); box.textContent = '';
+    var mk = function (id, label, n) {
+      var b = el('button', 'fchip', label); b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.cls === id));
+      b.appendChild(el('span', 'n', n));
+      b.addEventListener('click', function () { if (id === 'all') { state.cls = 'all'; state.showAll = true; render(); } else setClass(id, false); });
+      box.appendChild(b);
+    };
+    mk('all', 'Alle Klassen', tools.length);
+    classes.forEach(function (c) { mk(c.id, c.name, classStats(c.id).n); });
+  }
+  function buildNav() {
+    var ul = $('nav'); ul.textContent = '';
+    var li = el('li'); var a = el('a', '', '\u2190 Zurück zu Tools'); a.href = 'tools.html'; li.appendChild(a); ul.appendChild(li);
+    ul.appendChild(el('li', 'grp', 'Abschnitte'));
+    SECTIONS.forEach(function (s) {
+      var li2 = el('li'); var a2 = el('a'); a2.href = '#' + s[0]; a2.dataset.sec = s[0];
+      a2.appendChild(el('span', '', s[1]));
+      a2.addEventListener('click', function () { closeDrawer(true); });
+      li2.appendChild(a2);
+      if (s[0] === 'tools') {
+        var sub = el('ul', 'sub'); sub.id = 'nav-classes';
+        li2.appendChild(sub);
+      }
+      ul.appendChild(li2);
+    });
+    var li3 = el('li', 'grp', 'Deine Listen'); ul.appendChild(li3);
+    var fl = el('li'); var fb = el('button', 'navb'); fb.type = 'button'; fb.id = 'nav-fav';
+    fb.addEventListener('click', function () { state.fav = true; state.showAll = true; closeDrawer(true); render(); $('tools').scrollIntoView(); });
+    fl.appendChild(fb); ul.appendChild(fl);
+    var cl = el('li'); var cb = el('button', 'navb'); cb.type = 'button'; cb.id = 'nav-cmp';
+    cb.addEventListener('click', function () { closeDrawer(true); openCompare(); });
+    cl.appendChild(cb); ul.appendChild(cl);
+  }
+  function renderNavClasses() {
+    var sub = $('nav-classes'); sub.textContent = '';
+    var mk = function (id, label, n) {
+      var li = el('li'); var b = el('button', 'navb'); b.type = 'button';
+      b.appendChild(el('span', '', label)); b.appendChild(el('span', 'n', n));
+      if (state.cls === id && !tilesMode()) b.setAttribute('aria-current', 'true');
+      b.addEventListener('click', function () { if (id === 'all') { state.cls = 'all'; state.showAll = true; closeDrawer(true); render(); $('tools').scrollIntoView(); } else setClass(id, true); });
+      li.appendChild(b); sub.appendChild(li);
+    };
+    mk('all', 'Alle Klassen', tools.length);
+    classes.forEach(function (c) { mk(c.id, c.name, classStats(c.id).n); });
+    var nf = $('nav-fav'); nf.textContent = ''; nf.appendChild(el('span', '', '\u2605 Favoriten')); nf.appendChild(el('span', 'n', favCount()));
+    var nc = $('nav-cmp'); nc.textContent = ''; nc.appendChild(el('span', '', '\u21C4 Vergleich')); nc.appendChild(el('span', 'n', cmp.length + '/' + MAXCMP));
+  }
+
+  /* ---------- results ---------- */
+  function toggleFav(id) {
+    if (favs[id]) delete favs[id]; else favs[id] = true;
+    saveFavs(); render(); if (openToolId) renderPanel();
+  }
+  function toggleCmp(id) {
+    var i = cmp.indexOf(id);
+    if (i >= 0) cmp.splice(i, 1);
+    else if (cmp.length >= MAXCMP) { toast('Du kannst bis zu ' + MAXCMP + ' Tools vergleichen. Entferne zuerst eines.'); }
+    else cmp.push(id);
+    render(); if (openToolId) renderPanel();
+  }
+  function buildRow(t) {
+    var row = el('article', 'row' + (cmp.indexOf(t.id) >= 0 ? ' sel' : '')); row.id = 'tool-' + t.id;
+    var h = el('div', 'rh');
+    var lab = el('label', 'cmpl'); var cb = el('input'); cb.type = 'checkbox'; cb.checked = cmp.indexOf(t.id) >= 0;
+    cb.setAttribute('aria-label', t.name + ' für den Vergleich auswählen');
+    cb.addEventListener('change', function () { toggleCmp(t.id); var again = $('tool-' + t.id); if (again) { var c2 = again.querySelector('input[type=checkbox]'); if (c2) c2.focus(); } });
+    lab.appendChild(cb); var lt = el('span', '', 'Vergleich'); lt.setAttribute('aria-hidden', 'true'); lab.appendChild(lt); h.appendChild(lab);
+    var main = el('div', 'rmain');
+    var nm = btn('rname', t.name, 'Details zu ' + t.name + ' öffnen', function () { openPanel(t.id, nm); });
+    main.appendChild(nm);
+    main.appendChild(el('div', 'rsub', t.provider + ' \u00b7 ' + className(t.class)));
+    main.appendChild(el('p', 'rwhat', t.what));
+    var bs = el('div', 'rbadges'); bs.appendChild(freeBadge(t));
+    if (t.free && t.free.beta) bs.appendChild(el('span', 'badge beta', 'Beta'));
+    var nv = nvBadge(t); if (nv) bs.appendChild(nv);
+    main.appendChild(bs);
+    h.appendChild(main);
+    var acts = el('div', 'racts');
+    var fv = btn('mini fav', favs[t.id] ? '\u2605' : '\u2606', t.name + (favs[t.id] ? ' aus den Favoriten entfernen' : ' zu den Favoriten hinzufügen'), function () { toggleFav(t.id); var again = $('tool-' + t.id); if (again) again.querySelector('.fav').focus(); });
+    fv.setAttribute('aria-pressed', String(!!favs[t.id])); acts.appendChild(fv);
+    var det = el('div', 'detail'); det.id = 'det-' + t.id; det.hidden = !expanded[t.id];
+    var ex = btn('mini', expanded[t.id] ? '\u25B4' : '\u25BE', t.name + (expanded[t.id] ? ' einklappen' : ' aufklappen'), null);
+    ex.setAttribute('aria-expanded', String(!!expanded[t.id])); ex.setAttribute('aria-controls', det.id);
+    ex.addEventListener('click', function () {
+      expanded[t.id] = !expanded[t.id]; det.hidden = !expanded[t.id];
+      ex.textContent = expanded[t.id] ? '\u25B4' : '\u25BE'; ex.setAttribute('aria-expanded', String(!!expanded[t.id]));
+      ex.setAttribute('aria-label', t.name + (expanded[t.id] ? ' einklappen' : ' aufklappen'));
+    });
+    acts.appendChild(ex);
+    h.appendChild(acts);
+    row.appendChild(h);
+    det.appendChild(buildDetail(t));
+    row.appendChild(det);
+    return row;
+  }
+  function renderList(l) {
+    var box = $('list'); box.textContent = '';
+    l.forEach(function (t) { box.appendChild(buildRow(t)); });
+  }
+  function renderTable(l) {
+    var tb = $('tbody'); tb.textContent = '';
+    l.forEach(function (t) {
+      var tr = el('tr');
+      var td0 = el('td'); td0.appendChild(btn('linkb', t.name, 'Details zu ' + t.name + ' öffnen', function () { openPanel(t.id, null); })); tr.appendChild(td0);
+      tr.appendChild(el('td', '', t.provider));
+      tr.appendChild(el('td', '', className(t.class)));
+      tr.appendChild(el('td', '', freeLabel(t.cost && t.cost.free)));
+      tr.appendChild(el('td', '', costText(t)));
+      tr.appendChild(el('td', '', (t.risks && t.risks[0]) || ''));
+      var td = el('td'); var a = el('a', '', 'Link'); a.href = t.source; a.target = '_blank'; a.rel = 'noopener noreferrer'; td.appendChild(a); tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+  }
+  function renderClassBox() {
+    var box = $('classbox'); box.textContent = '';
+    var c = classById[state.cls]; if (!c) return;
+    var w = el('details', 'classbox');
+    try { w.open = window.matchMedia('(min-width: 760px)').matches; } catch (e) { w.open = true; }
+    w.appendChild(el('summary', '', c.name + ' \u2013 Überblick und welches passt?'));
+    var p1 = el('p'); p1.appendChild(el('b', '', 'Überblick: ')); p1.appendChild(document.createTextNode(c.blurb)); w.appendChild(p1);
+    var p2 = el('p'); p2.appendChild(el('b', '', 'Welches passt? ')); p2.appendChild(document.createTextNode(c.choose)); w.appendChild(p2);
+    box.appendChild(w);
+  }
+  function renderActive() {
+    var box = $('active'); box.textContent = '';
+    var tags = [];
+    if (state.cls !== 'all') tags.push(['Klasse: ' + className(state.cls), function () { state.cls = 'all'; }]);
+    if (state.q.trim()) tags.push(['Suche: ' + state.q.trim(), function () { state.q = ''; $('q').value = ''; }]);
+    if (state.provider) tags.push(['Anbieter: ' + state.provider, function () { state.provider = ''; $('prov').value = ''; }]);
+    if (state.free) tags.push(['Free Tier', function () { state.free = false; }]);
+    if (state.beta) tags.push(['Beta', function () { state.beta = false; }]);
+    if (state.local) tags.push(['Lokal betreiben', function () { state.local = false; }]);
+    if (state.fav) tags.push(['Favoriten', function () { state.fav = false; }]);
+    box.hidden = !tags.length;
+    if (!tags.length) return;
+    box.appendChild(el('span', 'lab', 'Aktive Filter:'));
+    tags.forEach(function (tg) {
+      var s = el('span', 'ftag', tg[0]);
+      s.appendChild(btn('', '\u00d7', 'Filter entfernen: ' + tg[0], function () { tg[1](); render(); }));
+      box.appendChild(s);
+    });
+    box.appendChild(btn('btn', 'Alle zurücksetzen', 'Alle Filter zurücksetzen', function () { resetFilters(); render(); }));
+  }
+  function renderTray() {
+    var tray = $('tray'); var names = $('traynames');
+    tray.classList.toggle('show', cmp.length > 0);
+    names.textContent = 'Vergleich (' + cmp.length + '/' + MAXCMP + '): ' + cmp.map(function (id) { return toolById[id].name; }).join(', ') + (cmp.length < 2 ? ' \u2013 wähle mindestens 2' : '');
+    $('tray-open').disabled = cmp.length < 2;
+    var c = $('cmpcnt'); c.textContent = cmp.length || ''; c.dataset.n = String(cmp.length);
+    var f = $('favcnt'); f.textContent = favCount() || ''; f.dataset.n = String(favCount());
+    $('f-favn').textContent = favCount() ? '(' + favCount() + ')' : '';
+  }
+
+  function render() {
+    var tiles = tilesMode();
+    var l = filtered(); curList = l;
+    $('tiles').hidden = !tiles; $('ov-h').hidden = !tiles; $('ov-lead').hidden = !tiles;
+    $('f-free').setAttribute('aria-pressed', String(state.free));
+    $('f-beta').setAttribute('aria-pressed', String(state.beta));
+    $('f-local').setAttribute('aria-pressed', String(state.local));
+    $('f-fav').setAttribute('aria-pressed', String(state.fav));
+    $('hb-favs').setAttribute('aria-pressed', String(state.fav));
+    $('v-list').setAttribute('aria-pressed', String(state.view === 'list'));
+    $('v-table').setAttribute('aria-pressed', String(state.view === 'table'));
+    renderChips(); renderActive(); renderTray(); renderNavClasses();
+    $('tilehint').hidden = !tiles;
+    $('results').hidden = tiles;
+    $('classbox').hidden = tiles;
+    $('b-csv').disabled = tiles; $('b-print').disabled = false;
+    if (tiles) {
+      $('summary').textContent = tools.length + ' Tools in ' + classes.length + ' Klassen';
+      $('classbox').textContent = '';
+      return;
+    }
+    renderClassBox();
+    renderList(l); renderTable(l);
+    $('list').hidden = state.view !== 'list';
+    $('tablewrap').hidden = state.view !== 'table';
+    var classCount = {}; l.forEach(function (t) { classCount[t.class] = true; });
+    $('summary').textContent = l.length + ' von ' + tools.length + ' Tools angezeigt \u00b7 ' + Object.keys(classCount).length + ' von ' + classes.length + ' Klassen';
+    $('empty').hidden = l.length > 0;
+  }
+
+  /* ---------- overlays ---------- */
+  var overlays = { drawer: 'drawer', panel: 'panel', modal: 'modal' };
+  function isOpen(id) { var n = $(id); return n.classList.contains('open'); }
+  function openOverlay(id, trigger) {
+    lastFocus[id] = trigger || document.activeElement;
+    var n = $(id); n.classList.add('open');
+    if (id !== 'modal') $('scrim').classList.add('show');
+    if (id === 'panel') n.setAttribute('aria-hidden', 'false');
+    var first = n.querySelector('a[href], button:not([disabled]), input, select, [tabindex="0"]');
+    setTimeout(function () { if (first) first.focus(); }, 30);
+  }
+  function closeOverlay(id, noRestore) {
+    var n = $(id); if (!n.classList.contains('open')) return;
+    n.classList.remove('open');
+    if (id === 'panel') n.setAttribute('aria-hidden', 'true');
+    if (!isOpen('drawer') && !isOpen('panel')) $('scrim').classList.remove('show');
+    var f = lastFocus[id];
+    if (!noRestore && f && document.contains(f)) { try { f.focus(); } catch (e) { /* ignore */ } }
+  }
+  function openDrawer() { openOverlay('drawer', $('burger')); $('burger').setAttribute('aria-expanded', 'true'); }
+  function closeDrawer(noRestore) { closeOverlay('drawer', noRestore); $('burger').setAttribute('aria-expanded', 'false'); }
+
+  function openPanel(id, trigger) {
+    if (!toolById[id]) return;
+    openToolId = id;
+    renderPanel();
+    if (!isOpen('panel')) openOverlay('panel', trigger);
+    try { history.replaceState(null, '', location.pathname + location.search + '#tool=' + encodeURIComponent(id)); } catch (e) { /* ignore */ }
+  }
+  function closePanel() {
+    openToolId = null; closeOverlay('panel');
+    try { if (/^#tool=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+  function renderPanel() {
+    var t = toolById[openToolId]; if (!t) return;
+    $('ptitle-h').textContent = t.name;
+    $('ptitle-m').textContent = t.provider + ' \u00b7 ' + className(t.class);
+    var nav = $('pnav'); nav.textContent = '';
+    var idx = curList.map(function (x) { return x.id; }).indexOf(t.id);
+    var prev = btn('btn', '\u2190 Zurück', 'Vorheriges Tool in der Liste', function () { openPanel(curList[idx - 1].id); });
+    var next = btn('btn', 'Weiter \u2192', 'Nächstes Tool in der Liste', function () { openPanel(curList[idx + 1].id); });
+    prev.disabled = idx <= 0; next.disabled = idx < 0 || idx >= curList.length - 1;
+    nav.appendChild(prev); nav.appendChild(next);
+    var fv = btn('btn', favs[t.id] ? '\u2605 Favorit' : '\u2606 Favorit', null, function () { toggleFav(t.id); });
+    fv.setAttribute('aria-pressed', String(!!favs[t.id])); nav.appendChild(fv);
+    var cb = btn('btn', cmp.indexOf(t.id) >= 0 ? '\u2713 Im Vergleich' : '+ Vergleichen', null, function () { toggleCmp(t.id); });
+    cb.setAttribute('aria-pressed', String(cmp.indexOf(t.id) >= 0)); nav.appendChild(cb);
+    var body = $('pbody'); body.textContent = '';
+    var d = buildDetail(t, true); d.className = 'detail'; d.style.border = '0'; d.style.padding = '0';
+    body.appendChild(d);
+    $('panel').scrollTop = 0;
+  }
+
+  function openCompare() {
+    if (cmp.length < 2) { toast('Wähle mindestens 2 Tools aus (Kontrollkästchen in jeder Zeile).'); return; }
+    renderCompare(); openOverlay('modal', document.activeElement);
+  }
+  function renderCompare() {
+    var box = $('mscroll'); box.textContent = '';
+    var ts = cmp.map(function (id) { return toolById[id]; });
+    var tb = el('table', 'cmp'); tb.style.width = (ts.length * 200 + 124) + 'px'; tb.style.minWidth = '100%';
+    var cap = el('caption', 'sr-only', 'Vergleich von ' + ts.map(function (t) { return t.name; }).join(', ')); tb.appendChild(cap);
+    var head = el('tr'); head.appendChild(el('th', '', 'Kriterium')); head.firstChild.scope = 'col';
+    ts.forEach(function (t) {
+      var th = el('th'); th.scope = 'col';
+      th.appendChild(document.createTextNode(t.name + ' '));
+      th.appendChild(btn('tag-x', '\u00d7', t.name + ' aus dem Vergleich entfernen', function () { toggleCmp(t.id); if (cmp.length < 2) closeOverlay('modal'); else renderCompare(); }));
+      head.appendChild(th);
+    });
+    var thead = el('thead'); thead.appendChild(head); tb.appendChild(thead);
+    var body = el('tbody');
+    var rows = [
+      ['Anbieter', function (t) { return t.provider; }],
+      ['Klasse', function (t) { return className(t.class); }],
+      ['Free Tier', function (t) { return 'Gratis: ' + tierText(t.free) + (t.free && t.free.beta ? ' (Beta)' : ''); }],
+      ['Free-Tier-Limits', function (t) { return (t.free && t.free.limits) || 'nicht belegt'; }],
+      ['Programme', function (t) { return (t.free && t.free.programs) || '-'; }],
+      ['Ungef. Kosten', function (t) { return costText(t); }],
+      ['Vorteile', function (t) { return list(t.benefits); }],
+      ['Risiken', function (t) { return list(t.risks); }],
+      ['Belegstatus', function (t) { var r = nvReasons(t); return r.length ? 'Nicht belegt: ' + r.join(', ') : 'Angaben belegt'; }],
+      ['Quelle', function (t) { var a = el('a', '', 'Anbieterseite'); a.href = t.source; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }]
+    ];
+    rows.forEach(function (r) {
+      var tr = el('tr'); var th = el('th', '', r[0]); th.scope = 'row'; tr.appendChild(th);
+      ts.forEach(function (t) { var td = el('td'); var v = r[1](t); if (typeof v === 'string') td.textContent = v; else td.appendChild(v); tr.appendChild(td); });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); box.appendChild(tb);
+  }
+
+  /* ---------- CSV / print ---------- */
+  function csvCell(v) {
+    var s = String(v === undefined || v === null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  function exportCsv() {
+    var l = curList.length || !tilesMode() ? curList : filtered();
+    var head = ['Name', 'Anbieter', 'Klasse', 'Free Tier', 'Beta', 'Ungef. Kosten', 'Free-Tier-Limits', 'Programme', 'Hinweise', 'Vorteile', 'Risiken', 'Nicht belegt', 'Quelle'];
+    var lines = [head.map(csvCell).join(',')];
+    l.forEach(function (t) {
+      var f = t.free || {};
+      lines.push([t.name, t.provider, className(t.class), tierText(f), f.beta ? 'ja' : 'nein', costText(t), f.limits || '', f.programs || '', f.notes || '',
+        (t.benefits || []).join(' | '), (t.risks || []).join(' | '), nvReasons(t).join(', '), t.source].map(csvCell).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = el('a'); a.href = URL.createObjectURL(blob); a.download = 'ki-tool-landschaft.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    toast('CSV exportiert: ' + l.length + ' Tools');
+    return lines.length - 1;
+  }
+  var printRestore = false;
+  function doPrint() {
+    if (tilesMode()) { state.showAll = true; printRestore = true; render(); }
+    window.print();
+  }
+  window.addEventListener('afterprint', function () { if (printRestore) { printRestore = false; state.showAll = false; render(); } });
+
+  /* ---------- sections renderers (data-driven) ---------- */
+  function grp(parent, title, open) {
+    var d = el('details', 'grp'); if (open) d.open = true;
+    d.appendChild(el('summary', '', title));
+    var b = el('div', 'gb'); d.appendChild(b); parent.appendChild(d);
+    return b;
+  }
+  function renderGuide() {
+    var g = $('freeguide'); g.textContent = '';
+    (DATA.freeGuide || []).forEach(function (row, i) {
+      var b = grp(g, row.use, i === 0);
+      var ol = el('ol'); (row.ranking || []).forEach(function (x) { ol.appendChild(el('li', '', x)); }); b.appendChild(ol);
+      b.appendChild(el('p', 'fmeta', 'Quelle: ' + row.source));
+    });
+    var tb = $('freetips'); tb.textContent = '';
+    var tbd = grp(tb, 'Tipps', true);
+    var ul = el('ul'); (DATA.freeTips || []).forEach(function (x) { ul.appendChild(el('li', '', x)); }); tbd.appendChild(ul);
+  }
+  function renderEarn() {
+    var box = $('earn'); box.textContent = '';
+    (DATA.earnTester || []).forEach(function (e, i) {
+      var b = grp(box, e.name, i === 0);
+      b.appendChild(el('p', '', e.what));
+      var p = el('p'); p.appendChild(el('b', '', 'Vergütung: ')); p.appendChild(document.createTextNode(e.pay)); b.appendChild(p);
+      var r = el('p'); r.appendChild(el('b', '', 'Voraussetzungen: ')); r.appendChild(document.createTextNode(e.requirements)); b.appendChild(r);
+      b.appendChild(el('p', 'fmeta', 'Status: ' + e.status + (e.source ? ' \u00b7 Quelle: ' + e.source : '')));
+    });
+    var wb = grp(box, 'Warnungen', true);
+    var ul = el('ul'); (DATA.earnWarnings || []).forEach(function (x) { ul.appendChild(el('li', '', x)); }); wb.appendChild(ul);
+  }
+  function ptext(parent, label, text) {
+    var p = el('p', 'lr-list');
+    if (label) p.appendChild(el('b', '', label + ' '));
+    p.appendChild(document.createTextNode(text || ''));
+    parent.appendChild(p); return p;
+  }
+  function table(headers, rows) {
+    var wrap = el('div', 'lr-wrap'); var tb = el('table');
+    var thead = el('thead'); var hr = el('tr');
+    headers.forEach(function (h) { hr.appendChild(el('th', '', h)); });
+    thead.appendChild(hr); tb.appendChild(thead);
+    var body = el('tbody');
+    rows.forEach(function (r) { var tr = el('tr'); r.forEach(function (c) { tr.appendChild(el('td', '', c)); }); body.appendChild(tr); });
+    tb.appendChild(body); wrap.appendChild(tb); return wrap;
+  }
+  function renderLocal() {
+    var L = DATA.localRun; var box = $('localrun'); box.textContent = '';
+    if (!L) return;
+    box.appendChild(el('div', 'notice', L.notice));
+    var b = grp(box, 'A. Runtimes', true);
+    b.appendChild(table(['Runtime', 'Lizenz', 'Stärken', 'Risiko'], (L.runtimes || []).map(function (r) { return [r.name, r.licence, r.strengths, r.risks]; })));
+    ptext(b, '', L.runtimeNote);
+    b = grp(box, 'B. Welches Modell für meine GPU?', false);
+    b.appendChild(table(['Speicher', 'Empfohlene Modelle (laut Recherche)', 'Hinweis'], (L.hardware || []).map(function (h) {
+      var names = (h.models || []).map(function (m) { return m.name + (m.note ? ' (' + m.note + ')' : ''); });
+      return [h.tier, names.length ? names.join('; ') : 'Keine Modellempfehlung in der Recherche', h.note || ''];
+    })));
+    b = grp(box, 'C. Lizenzen', false);
+    b.appendChild(table(['Modellfamilie', 'Lizenz (jede Version prüfen)'], (L.licences || []).map(function (x) { return [x.family, x.licence]; })));
+    b.appendChild(el('div', 'notice', L.licenceWarning));
+    b = grp(box, 'D. Bild und Video lokal', false);
+    b.appendChild(table(['Modell', 'Typ', 'VRAM', 'Lizenz', 'Hinweis'], (L.media || []).map(function (m) { return [m.name, m.type, m.vram, m.licence, m.note || '']; })));
+    b = grp(box, 'E. Vorteile, Risiken und Kosten', false);
+    var cols = el('div', 'twocol');
+    [['Vorteile', L.benefits], ['Risiken', L.risks]].forEach(function (pair) {
+      var c = el('div', 'sub-card'); c.appendChild(el('h4', '', pair[0]));
+      var ul = el('ul'); (pair[1] || []).forEach(function (x) { ul.appendChild(el('li', '', x)); }); c.appendChild(ul); cols.appendChild(c);
+    });
+    b.appendChild(cols); ptext(b, 'Kosten:', L.costNote);
+    b = grp(box, 'F. Schnellstart (Ollama)', false);
+    var ol = el('ol'); ((L.quickstart && L.quickstart.steps) || []).forEach(function (x) { ol.appendChild(el('li', '', x)); }); b.appendChild(ol);
+    if (L.quickstart && L.quickstart.note) ptext(b, '', L.quickstart.note);
+  }
+
+  /* ---------- scrollspy ---------- */
+  var spyTick = false;
+  function spy() {
+    spyTick = false;
+    var cur = SECTIONS[0][0];
+    SECTIONS.forEach(function (s) { var n = $(s[0]); if (n && n.getBoundingClientRect().top <= 190) cur = s[0]; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = SECTIONS[SECTIONS.length - 1][0];
+    var links = document.querySelectorAll('#nav a[data-sec]');
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].dataset.sec === cur) links[i].setAttribute('aria-current', 'true'); else links[i].removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', function () { if (!spyTick) { spyTick = true; requestAnimationFrame(spy); } }, { passive: true });
+
+  /* ---------- hash ---------- */
+  function applyHash() {
+    var m = /^#tool=([^&]+)/.exec(location.hash);
+    if (m) { var id = decodeURIComponent(m[1]); if (toolById[id]) { var t = toolById[id]; if (!tilesMode() === false) { /* keep tiles view */ } openPanel(id, null); } return; }
+    var c = /^#class=([^&]+)/.exec(location.hash);
+    if (c && classById[decodeURIComponent(c[1])]) setClass(decodeURIComponent(c[1]), true);
+  }
+
+  /* ---------- events ---------- */
+  function focusables(root) {
+    return Array.prototype.filter.call(root.querySelectorAll('a[href], button, input, select, textarea, [tabindex="0"]'), function (n) { return !n.disabled && n.offsetParent !== null; });
+  }
+  document.addEventListener('keydown', function (e) {
+    var tag = (e.target && e.target.tagName) || '';
+    var typing = /^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (e.target && e.target.isContentEditable);
+    if (e.key === '/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      e.preventDefault(); closeDrawer(true); $('tools').scrollIntoView(); $('q').focus(); return;
+    }
+    if (e.key === 'Escape') {
+      if (isOpen('modal')) { closeOverlay('modal'); return; }
+      if (isOpen('panel')) { closePanel(); return; }
+      if (isOpen('drawer')) { closeDrawer(); return; }
+      if (tag === 'INPUT' && e.target.id === 'q' && e.target.value) { state.q = ''; e.target.value = ''; render(); }
+      return;
+    }
+    if (e.key === 'Tab') {
+      var root = isOpen('modal') ? $('modal') : isOpen('panel') ? $('panel') : isOpen('drawer') ? $('drawer') : null;
+      if (!root) return;
+      var f = focusables(root); if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  $('burger').addEventListener('click', function () { if (isOpen('drawer')) closeDrawer(); else openDrawer(); });
+  $('drawer-x').addEventListener('click', function () { closeDrawer(); });
+  $('panel-x').addEventListener('click', closePanel);
+  $('modal-x').addEventListener('click', function () { closeOverlay('modal'); });
+  $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeOverlay('modal'); });
+  $('scrim').addEventListener('click', function () { if (isOpen('panel')) closePanel(); if (isOpen('drawer')) closeDrawer(); });
+  $('hb-favs').addEventListener('click', function () { state.fav = !state.fav; if (state.fav) state.showAll = true; render(); $('tools').scrollIntoView(); });
+  $('hb-cmp').addEventListener('click', openCompare);
+  $('tray-open').addEventListener('click', openCompare);
+  $('tray-clear').addEventListener('click', function () { cmp = []; render(); });
+  $('cmp-clear').addEventListener('click', function () { cmp = []; render(); closeOverlay('modal'); });
+  $('q').addEventListener('input', function (e) { state.q = e.target.value; render(); });
+  $('sort').addEventListener('change', function (e) { state.sort = e.target.value; render(); });
+  $('prov').addEventListener('change', function (e) { state.provider = e.target.value; render(); });
+  $('v-list').addEventListener('click', function () { state.view = 'list'; render(); });
+  $('v-table').addEventListener('click', function () { state.view = 'table'; render(); });
+  [['f-free', 'free'], ['f-beta', 'beta'], ['f-local', 'local'], ['f-fav', 'fav']].forEach(function (p) {
+    $(p[0]).addEventListener('click', function () { state[p[1]] = !state[p[1]]; render(); });
+  });
+  $('showall').addEventListener('click', function () { state.showAll = true; render(); });
+  $('empty-reset').addEventListener('click', function () { resetFilters(); state.showAll = true; render(); });
+  $('b-csv').addEventListener('click', exportCsv);
+  $('b-print').addEventListener('click', doPrint);
+  window.addEventListener('hashchange', applyHash);
+
+  /* ---------- init ---------- */
+  loadFavs();
+  var provs = {}; tools.forEach(function (t) { provs[t.provider] = true; });
+  Object.keys(provs).sort(function (a, b) { return a.localeCompare(b, 'de'); }).forEach(function (p) {
+    var o = el('option', '', p); o.value = p; $('prov').appendChild(o);
+  });
+  var up = DATA.meta && DATA.meta.updated;
+  $('stand').textContent = up ? 'Stand ' + fmtDate(up) : '';
+  buildNav(); renderTiles(); renderGuide(); renderEarn(); renderLocal(); render(); spy();
+  applyHash();
+  window.__landscape = { state: state, exportCsv: exportCsv, cmp: function () { return cmp; } };
+})();
+</script>
+</body>
+</html>
