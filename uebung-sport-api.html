@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a121c">
+<meta name="robots" content="noindex">
+<title>Übung Live-Daten aus Offenen APIs – KI-Kurs</title>
+<link rel="stylesheet" href="kunde.css">
+<script src="theme.js"></script>
+<style>
+.ue-kopf .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ue-teil{margin:34px 0 0;padding-top:6px;border-top:1px solid var(--linie)}
+.ue-teil>h2{margin:18px 0 6px}
+.ue-box{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r-gross);padding:18px 20px;margin:14px 0}
+.ue-box h3{margin:0 0 8px;font-size:15px;color:var(--akzent-hell)}
+.ue-box ol,.ue-box ul{margin:6px 0 0 20px}.ue-box li{margin:6px 0}
+.ue-box p:last-child{margin-bottom:0}
+.ue-box code,details.ue-d code{overflow-wrap:anywhere;font:.92em ui-monospace,Consolas,monospace;background:var(--bg-tief);padding:0 4px;border-radius:4px}
+.ue-code{position:relative;margin:10px 0}
+.ue-code pre{background:var(--bg-tief);border:1px solid var(--linie);border-radius:var(--r);padding:14px 16px;overflow-x:auto;font:13.5px/1.55 ui-monospace,Consolas,monospace;color:var(--text);white-space:pre;tab-size:2}
+.ue-code .knopf-reihe{margin-top:8px}
+.ue-code .knopf{min-height:var(--tap);padding:0 16px;font-size:15px}
+.ue-aus{margin-top:12px;overflow-x:auto}
+.ue-aus table{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+.ue-aus th,.ue-aus td{border-bottom:1px solid var(--linie);padding:7px 10px;text-align:left;white-space:nowrap}
+.ue-aus th{color:var(--gedaempft);font-size:12px;text-transform:uppercase;letter-spacing:.06em;background:var(--karte-hoch);position:sticky;top:0}
+.ue-status{margin:8px 0 0;font-size:14px;color:var(--gedaempft);min-height:22px}
+.ue-status.fehler{color:var(--fehler)}.ue-status.ok{color:var(--ok)}
+details.ue-d{background:var(--karte);border:1px solid var(--linie);border-radius:var(--r);padding:4px 16px;margin:12px 0}
+details.ue-d>summary{cursor:pointer;padding:12px 0;font-weight:700;min-height:var(--tap);color:var(--akzent-hell)}
+details.ue-d[open]>summary{border-bottom:1px solid var(--linie);margin-bottom:10px}
+details.ue-d p,details.ue-d ul,details.ue-d ol{margin-bottom:.8em}
+.ue-nv textarea{width:100%;min-height:210px;background:var(--bg-tief);border:1px solid var(--linie);border-radius:var(--r);padding:12px 14px;color:var(--text);font:14px/1.5 ui-monospace,Consolas,monospace;resize:vertical}
+.ue-nv textarea:focus,.ue-nv select:focus{border-color:var(--akzent);outline:2px solid var(--akzent);outline-offset:2px}
+.ue-nv select{min-height:var(--tap);background:var(--bg-tief);color:var(--text);border:1px solid var(--linie);border-radius:var(--r);padding:0 10px;font:15px var(--sans);max-width:100%}
+.ue-nv .nv-aus{margin-top:12px;background:var(--bg-tief);border:1px solid var(--linie);border-left:4px solid var(--violett);border-radius:0 var(--r) var(--r) 0;padding:14px 16px;white-space:pre-wrap;overflow-wrap:break-word;display:none}
+.ue-nv .nv-aus.da{display:block}
+.ue-nv .nv-hinweis{font-size:14px;color:var(--gedaempft);margin:8px 0}
+.ue-frage{margin:10px 0}
+.ue-frage>summary{font-weight:600;cursor:pointer;min-height:var(--tap);display:flex;align-items:center}
+.ue-frage>summary::before{content:"\25B8";margin-right:8px;color:var(--akzent)}.ue-frage[open]>summary::before{content:"\25BE"}
+.ue-frage>div{padding:2px 0 10px 4px;color:var(--gedaempft)}
+.ue-weiter{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 40px}
+@media(max-width:640px){.ue-code pre{font-size:12.5px}.ue-box{padding:14px}}
+</style>
+</head>
+<body data-aktiv="uebungen">
+<main>
+  <div class="seite">
+    <div class="seitenkopf ue-kopf">
+      <span class="augenbraue">Übung</span>
+      <h1>Live-Daten aus Offenen APIs</h1>
+      <p class="lead">Du holst echte Daten aus zwei offenen Sport-Schnittstellen, zeigst sie als Tabelle und lässt sie von einem KI-Modell erklären. So lernst du, wie eine API-Abfrage im Browser funktioniert, ohne Anmeldung und ohne Schlüssel.</p>
+      <div class="chips"><span class="chip">ca. 40 Minuten</span><span class="chip">Einsteiger</span><span class="chip">nur Browser</span><span class="chip">kein API-Schlüssel</span></div>
+    </div>
+
+    <section class="abschnitt">
+      <div class="ue-box">
+        <h3>Was du lernst</h3>
+        <ul>
+          <li>Eine API mit <code>fetch</code> abfragen und die JSON-Antwort lesen.</li>
+          <li>Rohdaten in eine übersichtliche Tabelle umbauen.</li>
+          <li>Einer KI nur die echten Daten geben und sie erklären lassen, ohne dass sie etwas erfindet.</li>
+          <li>Prüfen, ob die Erklärung zu den Zahlen passt.</li>
+        </ul>
+      </div>
+      <div class="ue-box">
+        <h3>Vorbereitung</h3>
+        <ol>
+          <li>Du brauchst nur diese Seite. Die Schaltflächen „Code ausführen“ führen den gezeigten Code direkt in deinem Browser aus.</li>
+          <li>Willst du den Code selbst probieren: Öffne in deinem Browser die Entwicklerkonsole (Taste F12, Reiter „Konsole“) und füge den Code ein (er nutzt drei Hilfen dieser Seite: ersetze <code>zeigeTabelle(…)</code> durch <code>console.table(…)</code>, lösche die Zeile mit <code>merke(…)</code> und definiere vorab <code>const pause = ms =&gt; new Promise(r =&gt; setTimeout(r, ms));</code>), oder lass dir von deinem KI-Assistenten eine kleine HTML-Seite damit bauen.</li>
+          <li>Die Schnittstellen sind öffentlich. <strong>OpenLigaDB</strong> liefert Fußball-Ergebnisse, <strong>OpenF1</strong> Formel-1-Daten. Beide laufen ohne Konto. Beachte die Nutzungsbedingungen der Anbieter, nenne die Quelle bei Weitergabe und frage nicht in schneller Folge ab (eine kurze Pause zwischen Abfragen ist guter Stil und schützt vor Sperren).</li>
+        </ol>
+      </div>
+      <p class="hinweis hinweis-warn"><strong>Datenschutz:</strong> Hier fließen nur öffentliche Spiel- und Rennergebnisse. Gib in diese Übung keine personenbezogenen oder vertraulichen Daten ein, auch nicht in den Prompt an die KI. Die KI-Funktion läuft im Testbetrieb über einen Kurs-Server mit NVIDIA Nemotron, ohne Anmeldung. Antworten können Fehler enthalten.</p>
+    </section>
+
+    <!-- ===================== TEIL 1 ===================== -->
+    <section class="ue-teil" id="teil1">
+      <span class="augenbraue">Teil 1</span>
+      <h2>Bundesliga-Tabelle und Spieltag (OpenLigaDB)</h2>
+
+      <div class="ue-box">
+        <h3>Aufgabe</h3>
+        <p>Zeige die aktuelle Tabelle der 1. Bundesliga mit Platz, Mannschaft, Spielen, Toren, Tordifferenz und Punkten. Zeige danach die Spiele des aktuellen Spieltags mit Ergebnis. Lass dir anschließend von Nemotron erklären, was in den Zahlen steckt.</p>
+      </div>
+      <div class="ue-box">
+        <h3>Schritt für Schritt</h3>
+        <ol>
+          <li>Bestimme die Saison. Die Saison 2026/27 heißt bei OpenLigaDB einfach <code>2026</code>. Ab Juli zählt das aktuelle Jahr, davor das Vorjahr.</li>
+          <li>Rufe <code>https://api.openligadb.de/getbltable/bl1/2026</code> auf. Die Antwort ist eine Liste, schon nach Platz sortiert.</li>
+          <li>Baue pro Mannschaft eine Zeile: Platz ist die Position in der Liste plus 1, dazu <code>teamName</code>, <code>matches</code>, <code>goals</code>, <code>opponentGoals</code>, <code>goalDiff</code>, <code>points</code>.</li>
+          <li>Frage mit <code>getcurrentgroup/bl1</code> den aktuellen Spieltag ab und lade <code>getmatchdata/bl1/2026/&lt;Spieltag&gt;</code>.</li>
+          <li>Das Endergebnis steckt in <code>matchResults</code>: Der Eintrag mit <code>resultTypeID</code> 2 ist das Endergebnis, <code>pointsTeam1</code> gehört der Heimmannschaft.</li>
+        </ol>
+      </div>
+
+      <div class="ue-box">
+        <h3>Code, der läuft</h3>
+        <p class="klein">Teil A: Tabelle. Mit dem Knopf unten führst du genau diesen Code aus.</p>
+        <div class="ue-code" id="code-bl-tab"><pre></pre>
+          <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" data-lauf="bl-tab">Code ausführen</button><button type="button" class="knopf knopf-zweit" data-kopie="bl-tab">Code kopieren</button></div>
+        </div>
+        <p class="ue-status" id="st-bl-tab" role="status"></p>
+        <div class="ue-aus" id="aus-bl-tab"></div>
+
+        <p class="klein" style="margin-top:22px">Teil B: aktueller Spieltag.</p>
+        <div class="ue-code" id="code-bl-spt"><pre></pre>
+          <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" data-lauf="bl-spt">Code ausführen</button><button type="button" class="knopf knopf-zweit" data-kopie="bl-spt">Code kopieren</button></div>
+        </div>
+        <p class="ue-status" id="st-bl-spt" role="status"></p>
+        <div class="ue-aus" id="aus-bl-spt"></div>
+      </div>
+
+      <div class="ue-box ue-nv" id="nv-bl">
+        <h3>Nemotron erklärt dir die Tabelle</h3>
+        <p class="nv-hinweis">Führe zuerst Teil A aus. Der Platzhalter <code>{{DATEN}}</code> wird beim Senden durch deine Tabelle ersetzt. Du kannst den Prompt ändern, zum Beispiel die Zahl der Sätze oder die Sprache.</p>
+        <label class="nur-leser" for="p-bl">Prompt für Nemotron</label>
+        <textarea id="p-bl"></textarea>
+        <div class="knopf-reihe" style="margin-top:10px">
+          <label class="nur-leser" for="m-bl">Modell</label><select id="m-bl"></select>
+          <button type="button" class="knopf knopf-haupt" data-nv="bl">Von Nemotron erklären lassen</button>
+        </div>
+        <p class="ue-status" id="st-nv-bl" role="status"></p>
+        <div class="nv-aus" id="nv-aus-bl" aria-live="polite"></div>
+      </div>
+
+      <details class="ue-d">
+        <summary>Lösung zur Erweiterung: Punkte pro Spiel und Tabellenzonen</summary>
+        <p><strong>Erweiterungsaufgabe:</strong> Ergänze die Tabelle um „Punkte pro Spiel“ und eine Spalte „Zone“ (Spitzengruppe für die Plätze 1 bis 4, Relegation für Platz 16, Abstieg für die Plätze 17 und 18).</p>
+        <div class="ue-code" id="code-bl-lsg"><pre></pre>
+          <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" data-lauf="bl-lsg">Lösung ausführen</button><button type="button" class="knopf knopf-zweit" data-kopie="bl-lsg">Code kopieren</button></div>
+        </div>
+        <p class="ue-status" id="st-bl-lsg" role="status"></p>
+        <div class="ue-aus" id="aus-bl-lsg"></div>
+        <p><strong>Warum so:</strong> <code>t.points / Math.max(t.matches, 1)</code> verhindert eine Division durch null am Saisonstart. Die Zone folgt allein aus dem Index in der Liste, die Daten selbst enthalten sie nicht.</p>
+      </details>
+
+      <div class="ue-box">
+        <h3>Selbstcheck</h3>
+        <details class="ue-frage"><summary>1. Warum funktioniert der Aufruf ohne API-Schlüssel direkt aus dem Browser?</summary><div>Der Anbieter erlaubt Zugriffe von fremden Webseiten (CORS-Freigabe in der Antwort) und verlangt für lesende Abfragen kein Konto. Bei APIs mit Schlüssel dürfte der Schlüssel nie im Browser-Code stehen, sonst kann ihn jeder auslesen.</div></details>
+        <details class="ue-frage"><summary>2. Was bedeutet <code>resultTypeID === 2</code> im Spieldatensatz?</summary><div>Es ist das Endergebnis nach der regulären Spielzeit. Der Eintrag mit der 1 ist das Halbzeitergebnis. Bei noch nicht gespielten Spielen fehlt das Endergebnis, deshalb prüft der Code auf <code>undefined</code>.</div></details>
+        <details class="ue-frage"><summary>3. Die KI nennt einen Trainerwechsel als Grund für die Tabelle. Kannst du dem trauen?</summary><div>Nein. Im Prompt steht, dass nur die gelieferten Daten gelten. Trainer, Verletzungen oder Transfers stehen nicht in der Tabelle. Solche Sätze kommen aus dem Modellwissen und können veraltet oder erfunden sein. Prüfe jede Aussage gegen die Zahlen.</div></details>
+        <details class="ue-frage"><summary>4. Wie vermeidest du zu viele Abfragen?</summary><div>Speichere die Antwort in einer Variablen oder im Speicher des Browsers, frage nur bei Bedarf neu ab und baue bei mehreren Abfragen kurze Pausen ein. Am Wochenende ändert sich die Tabelle nur nach Spielende.</div></details>
+      </div>
+    </section>
+
+    <!-- ===================== TEIL 2 ===================== -->
+    <section class="ue-teil" id="teil2">
+      <span class="augenbraue">Teil 2</span>
+      <h2>Formel 1: Ergebnis des letzten Rennens (OpenF1)</h2>
+
+      <div class="ue-box">
+        <h3>Aufgabe</h3>
+        <p>Finde das zuletzt beendete Rennen des Jahres und zeige die Ergebnisliste mit Platz, Fahrer, Team, Runden und Abstand zum Sieger. Lass Nemotron das Rennen in einfacher Sprache zusammenfassen.</p>
+      </div>
+      <p class="hinweis hinweis-warn">OpenF1 liefert Daten vergangener Sessions ohne Schlüssel. Während eines laufenden Grand Prix sind Live-Daten für anonyme Abfragen nicht freigegeben. Außerdem gibt es ein Abfragelimit. Der Code unten arbeitet deshalb nur mit beendeten Rennen und wartet kurz zwischen den Abfragen.</p>
+      <div class="ue-box">
+        <h3>Schritt für Schritt</h3>
+        <ol>
+          <li>Hole mit <code>https://api.openf1.org/v1/sessions?year=2026&amp;session_name=Race</code> alle Rennen des Jahres.</li>
+          <li>Behalte nur Rennen, deren <code>date_end</code> in der Vergangenheit liegt, sortiere nach Startzeit und nimm das letzte.</li>
+          <li>Lade mit dessen <code>session_key</code> das Ergebnis von <code>/v1/session_result</code>. Dort stehen Fahrernummern, keine Namen.</li>
+          <li>Lade die Fahrer von <code>/v1/drivers?session_key=…</code> und baue eine Nachschlagetabelle von Nummer auf Name und Team.</li>
+          <li>Verbinde beides zu einer Ergebnistabelle. Ausgeschiedene Fahrer haben <code>dnf: true</code> und keine Position.</li>
+        </ol>
+      </div>
+
+      <div class="ue-box">
+        <h3>Code, der läuft</h3>
+        <div class="ue-code" id="code-f1-erg"><pre></pre>
+          <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" data-lauf="f1-erg">Code ausführen</button><button type="button" class="knopf knopf-zweit" data-kopie="f1-erg">Code kopieren</button></div>
+        </div>
+        <p class="ue-status" id="st-f1-erg" role="status"></p>
+        <div class="ue-aus" id="aus-f1-erg"></div>
+      </div>
+
+      <div class="ue-box ue-nv" id="nv-f1">
+        <h3>Nemotron fasst das Rennen zusammen</h3>
+        <p class="nv-hinweis">Führe zuerst den Code oben aus. <code>{{DATEN}}</code> wird beim Senden durch die Ergebnisliste ersetzt.</p>
+        <label class="nur-leser" for="p-f1">Prompt für Nemotron</label>
+        <textarea id="p-f1"></textarea>
+        <div class="knopf-reihe" style="margin-top:10px">
+          <label class="nur-leser" for="m-f1">Modell</label><select id="m-f1"></select>
+          <button type="button" class="knopf knopf-haupt" data-nv="f1">Von Nemotron erklären lassen</button>
+        </div>
+        <p class="ue-status" id="st-nv-f1" role="status"></p>
+        <div class="nv-aus" id="nv-aus-f1" aria-live="polite"></div>
+      </div>
+
+      <details class="ue-d">
+        <summary>Lösung zur Erweiterung: Team-Punkte des Rennens</summary>
+        <p><strong>Erweiterungsaufgabe:</strong> Fasse die Rennpunkte nach Team zusammen und sortiere absteigend. Das Ergebnis liefert pro Fahrer das Feld <code>points</code>.</p>
+        <div class="ue-code" id="code-f1-lsg"><pre></pre>
+          <div class="knopf-reihe"><button type="button" class="knopf knopf-haupt" data-lauf="f1-lsg">Lösung ausführen</button><button type="button" class="knopf knopf-zweit" data-kopie="f1-lsg">Code kopieren</button></div>
+        </div>
+        <p class="ue-status" id="st-f1-lsg" role="status"></p>
+        <div class="ue-aus" id="aus-f1-lsg"></div>
+        <p><strong>Warum so:</strong> <code>reduce</code> sammelt die Punkte in einem Objekt pro Team. Beachte, dass dies nur die Punkte dieses einen Rennens sind, keine Meisterschaftswertung.</p>
+      </details>
+
+      <div class="ue-box">
+        <h3>Selbstcheck</h3>
+        <details class="ue-frage"><summary>1. Warum liefert die Ergebnisliste keine Fahrernamen?</summary><div>Die Schnittstelle trennt die Daten: Das Ergebnis kennt nur die Fahrernummer, Namen und Teams stehen in einer eigenen Abfrage. Das spart Platz, verlangt aber, dass du beide Listen selbst verbindest („Join“).</div></details>
+        <details class="ue-frage"><summary>2. Was passiert, wenn du viele Abfragen kurz hintereinander schickst?</summary><div>Der Server kann mit dem Statuscode 429 („zu viele Anfragen“) antworten. Dann hilft: weniger Abfragen, Zwischenspeichern und eine Pause einbauen, bevor du es erneut versuchst.</div></details>
+        <details class="ue-frage"><summary>3. Warum nimmt der Code nicht einfach „das aktuelle Rennen“?</summary><div>Während einer laufenden Session sind Live-Daten für anonyme Abfragen gesperrt. Mit dem Filter auf bereits beendete Rennen funktioniert die Übung zu jeder Zeit.</div></details>
+        <details class="ue-frage"><summary>4. Wie erkennst du, dass die KI-Zusammenfassung etwas Falsches enthält?</summary><div>Lege Zusammenfassung und Tabelle nebeneinander. Jede Zahl, Platzierung und jeder Name in der Zusammenfassung muss in der Tabelle stehen. Alles andere, etwa Strategie oder Wetter, stammt nicht aus den Daten und gehört markiert oder gestrichen.</div></details>
+      </div>
+    </section>
+
+    <div class="ue-weiter">
+      <a class="knopf knopf-zweit" href="uebungen.html">Zum Arbeitsheft</a>
+      <a class="knopf knopf-zweit" href="tutorial.html#anl">Zurück zum Tutorial</a>
+      <a class="knopf knopf-zweit" href="reader.html">Lesemodus öffnen</a>
+    </div>
+    <p class="klein">Datenquellen: OpenLigaDB (api.openligadb.de) und OpenF1 (openf1.org), jeweils öffentliche Schnittstellen. Rechte an den Daten liegen bei den Anbietern.</p>
+  </div>
+</main>
+<script src="nv-api.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+
+  /* ---------- Beispielcode: gleiche Quelle für Anzeige und Ausführung ---------- */
+  var CODE = {};
+  CODE['bl-tab'] = [
+    "// Saison bestimmen: ab Juli zählt das laufende Jahr, davor das Vorjahr",
+    "const jetzt = new Date();",
+    "const saison = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;",
+    "",
+    "const antwort = await fetch('https://api.openligadb.de/getbltable/bl1/' + saison);",
+    "if (!antwort.ok) throw new Error('OpenLigaDB antwortet mit ' + antwort.status);",
+    "const tabelle = await antwort.json();",
+    "",
+    "const zeilen = tabelle.map((t, i) => ({",
+    "  Platz: i + 1,",
+    "  Mannschaft: t.teamName,",
+    "  Spiele: t.matches,",
+    "  Tore: t.goals + ':' + t.opponentGoals,",
+    "  Diff: t.goalDiff,",
+    "  Punkte: t.points",
+    "}));",
+    "",
+    "zeigeTabelle(zeilen);   // Hilfsfunktion dieser Seite: baut die Tabelle unten",
+    "merke('bl', 'Bundesliga-Tabelle Saison ' + saison + ', Stand heute', zeilen);",
+    "return zeilen.length + ' Mannschaften geladen (Saison ' + saison + ')';"
+  ].join('\n');
+
+  CODE['bl-spt'] = [
+    "const jetzt = new Date();",
+    "const saison = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;",
+    "",
+    "// 1. Welcher Spieltag ist gerade dran?",
+    "const gr = await (await fetch('https://api.openligadb.de/getcurrentgroup/bl1')).json();",
+    "",
+    "// 2. Alle Spiele dieses Spieltags laden",
+    "const url = 'https://api.openligadb.de/getmatchdata/bl1/' + saison + '/' + gr.groupOrderID;",
+    "const spiele = await (await fetch(url)).json();",
+    "",
+    "const zeilen = spiele.map(m => {",
+    "  const ende = m.matchResults.find(r => r.resultTypeID === 2);   // 2 = Endergebnis",
+    "  return {",
+    "    Anstoß: new Date(m.matchDateTimeUTC).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }),",
+    "    Heim: m.team1.shortName,",
+    "    Gast: m.team2.shortName,",
+    "    Ergebnis: ende ? ende.pointsTeam1 + ':' + ende.pointsTeam2 : '–',",
+    "    Status: m.matchIsFinished ? 'beendet' : 'offen'",
+    "  };",
+    "});",
+    "",
+    "zeigeTabelle(zeilen);",
+    "return gr.groupName + ': ' + zeilen.length + ' Spiele';"
+  ].join('\n');
+
+  CODE['bl-lsg'] = [
+    "const jetzt = new Date();",
+    "const saison = jetzt.getMonth() >= 6 ? jetzt.getFullYear() : jetzt.getFullYear() - 1;",
+    "const tabelle = await (await fetch('https://api.openligadb.de/getbltable/bl1/' + saison)).json();",
+    "",
+    "const zeilen = tabelle.map((t, i) => ({",
+    "  Platz: i + 1,",
+    "  Mannschaft: t.shortName,",
+    "  Punkte: t.points,",
+    "  'Punkte/Spiel': (t.points / Math.max(t.matches, 1)).toFixed(2),",
+    "  Zone: i < 4 ? 'Spitzengruppe' : i === 15 ? 'Relegation' : i >= 16 ? 'Abstieg' : ''",
+    "}));",
+    "",
+    "zeigeTabelle(zeilen);",
+    "return 'Beste Punkte pro Spiel: ' + zeilen.slice().sort((a, b) => b['Punkte/Spiel'] - a['Punkte/Spiel'])[0].Mannschaft;"
+  ].join('\n');
+
+  CODE['f1-erg'] = [
+    "const API = 'https://api.openf1.org/v1/';",
+    "const holen = async pfad => { const r = await fetch(API + pfad); if (!r.ok) throw new Error('OpenF1 antwortet mit ' + r.status); return r.json(); };",
+    "",
+    "// 1. Das zuletzt beendete Rennen des Jahres finden",
+    "let jahr = new Date().getFullYear();",
+    "let rennen = await holen('sessions?year=' + jahr + '&session_name=Race');",
+    "let fertig = rennen.filter(s => new Date(s.date_end) < new Date());",
+    "if (!fertig.length) {   // Jahreswechsel: noch kein Rennen im neuen Jahr",
+    "  await pause(500);",
+    "  jahr -= 1;",
+    "  fertig = (await holen('sessions?year=' + jahr + '&session_name=Race')).filter(s => new Date(s.date_end) < new Date());",
+    "}",
+    "fertig.sort((a, b) => new Date(a.date_start) - new Date(b.date_start));",
+    "const letztes = fertig[fertig.length - 1];",
+    "",
+    "// 2. Ergebnis und Fahrerliste (mit kurzen Pausen, das Limit ist knapp)",
+    "await pause(500);",
+    "const ergebnis = await holen('session_result?session_key=' + letztes.session_key);",
+    "await pause(500);",
+    "const fahrer = await holen('drivers?session_key=' + letztes.session_key);",
+    "const nachNummer = Object.fromEntries(fahrer.map(f => [f.driver_number, f]));",
+    "",
+    "// 3. Beides verbinden",
+    "const zeilen = ergebnis",
+    "  .slice()",
+    "  .sort((a, b) => (a.position ?? 99) - (b.position ?? 99))",
+    "  .map(e => {",
+    "    const f = nachNummer[e.driver_number] || {};",
+    "    return {",
+    "      Platz: e.position ?? (e.dnf ? 'DNF' : e.dns ? 'DNS' : e.dsq ? 'DSQ' : '–'),",
+    "      Fahrer: f.full_name || ('Nr. ' + e.driver_number),",
+    "      Team: f.team_name || '',",
+    "      Runden: e.number_of_laps,",
+    "      Abstand: e.gap_to_leader === 0 ? 'Sieger' : (e.gap_to_leader ?? '')",
+    "    };",
+    "  });",
+    "",
+    "zeigeTabelle(zeilen);",
+    "merke('f1', 'Formel 1, ' + letztes.circuit_short_name + ' (' + letztes.country_name + '), Rennen am ' + letztes.date_start.slice(0, 10), zeilen);",
+    "return letztes.circuit_short_name + ', ' + letztes.date_start.slice(0, 10) + ': ' + zeilen.length + ' Fahrer';"
+  ].join('\n');
+
+  CODE['f1-lsg'] = [
+    "const API = 'https://api.openf1.org/v1/';",
+    "const holen = async pfad => { const r = await fetch(API + pfad); if (!r.ok) throw new Error('OpenF1 antwortet mit ' + r.status); return r.json(); };",
+    "",
+    "const jahr = new Date().getFullYear();",
+    "const rennen = (await holen('sessions?year=' + jahr + '&session_name=Race'))",
+    "  .filter(s => new Date(s.date_end) < new Date())",
+    "  .sort((a, b) => new Date(a.date_start) - new Date(b.date_start));",
+    "if (!rennen.length) throw new Error('Dieses Jahr gibt es noch kein beendetes Rennen.');",
+    "const key = rennen[rennen.length - 1].session_key;",
+    "",
+    "await pause(500);",
+    "const ergebnis = await holen('session_result?session_key=' + key);",
+    "await pause(500);",
+    "const fahrer = await holen('drivers?session_key=' + key);",
+    "const team = Object.fromEntries(fahrer.map(f => [f.driver_number, f.team_name]));",
+    "",
+    "const punkte = ergebnis.reduce((o, e) => {",
+    "  const t = team[e.driver_number] || 'unbekannt';",
+    "  o[t] = (o[t] || 0) + (e.points || 0);",
+    "  return o;",
+    "}, {});",
+    "",
+    "const zeilen = Object.entries(punkte)",
+    "  .sort((a, b) => b[1] - a[1])",
+    "  .map(([t, p], i) => ({ Rang: i + 1, Team: t, 'Punkte im Rennen': p }));",
+    "",
+    "zeigeTabelle(zeilen);",
+    "return zeilen.length + ' Teams';"
+  ].join('\n');
+
+  /* ---------- Hilfen für den Beispielcode ---------- */
+  var gemerkt = {};            // letzte Ergebnisse je Teil für den Prompt
+  var aktuellesZiel = null;    // Ausgabefeld des gerade laufenden Beispiels
+  function pause(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function merke(teil, titel, zeilen) { gemerkt[teil] = { titel: titel, zeilen: zeilen }; }
+  function zeigeTabelle(zeilen) {
+    var box = aktuellesZiel; box.textContent = '';
+    if (!zeilen.length) { var p = document.createElement('p'); p.textContent = 'Keine Daten erhalten.'; box.appendChild(p); return; }
+    var t = document.createElement('table'), th = document.createElement('thead'), tr = document.createElement('tr'), tb = document.createElement('tbody');
+    var cols = Object.keys(zeilen[0]);
+    cols.forEach(function (c) { var h = document.createElement('th'); h.scope = 'col'; h.textContent = c; tr.appendChild(h); });
+    th.appendChild(tr); t.appendChild(th);
+    zeilen.forEach(function (z) {
+      var r = document.createElement('tr');
+      cols.forEach(function (c) { var d = document.createElement('td'); d.textContent = z[c] == null ? '' : String(z[c]); r.appendChild(d); });
+      tb.appendChild(r);
+    });
+    t.appendChild(tb); box.appendChild(t);
+  }
+
+  var AF = Object.getPrototypeOf(async function () {}).constructor;
+  var laeuft = {};
+  function lauf(id) {
+    if (laeuft[id]) return;
+    var st = $('st-' + id), aus = $('aus-' + id);
+    st.className = 'ue-status'; st.textContent = 'Lade Daten …'; laeuft[id] = true; aktuellesZiel = aus; aus.textContent = '';
+    var btn = document.querySelector('[data-lauf="' + id + '"]'); btn.disabled = true;
+    var f;
+    try { f = new AF('zeigeTabelle', 'merke', 'pause', CODE[id]); } catch (e) { st.className = 'ue-status fehler'; st.textContent = 'Der Code ist ungültig: ' + e.message; laeuft[id] = false; btn.disabled = false; return; }
+    f(zeigeTabelle, merke, pause).then(function (msg) {
+      st.className = 'ue-status ok'; st.textContent = 'Fertig. ' + (msg || '');
+    }).catch(function (e) {
+      st.className = 'ue-status fehler';
+      st.textContent = 'Das hat nicht geklappt: ' + (e && e.message ? e.message : e) + '. Prüfe deine Verbindung und versuche es nach einer kurzen Pause erneut.';
+    }).then(function () { laeuft[id] = false; btn.disabled = false; });
+  }
+
+  Object.keys(CODE).forEach(function (id) { $('code-' + id).querySelector('pre').textContent = CODE[id]; });
+  document.querySelectorAll('[data-lauf]').forEach(function (b) { b.addEventListener('click', function () { lauf(b.getAttribute('data-lauf')); }); });
+  document.querySelectorAll('[data-kopie]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var id = b.getAttribute('data-kopie'), alt = b.textContent;
+      function ok() { b.textContent = 'Kopiert'; setTimeout(function () { b.textContent = alt; }, 1500); }
+      try { navigator.clipboard.writeText(CODE[id]).then(ok, function () { b.textContent = 'Bitte von Hand markieren'; }); }
+      catch (e) { b.textContent = 'Bitte von Hand markieren'; }
+    });
+  });
+
+  /* ---------- Nemotron-Erklärung (Neural-Stil: Prompt sichtbar und änderbar, Daten als Platzhalter) ---------- */
+  var VORLAGE = {
+    bl: [
+      'Du bist ein geduldiger Daten-Erklärer für Einsteiger.',
+      'Unten steht ein Auszug aus der Bundesliga-Tabelle (Quelle: OpenLigaDB) als JSON.',
+      '',
+      'Aufgabe:',
+      '1. Erkläre in höchstens 6 einfachen Sätzen, wer vorne steht und wer unten.',
+      '2. Nenne zwei auffällige Zahlen (zum Beispiel Tordifferenz) und was sie bedeuten.',
+      '3. Schließe mit einer Frage, die ich mit den Daten selbst nachprüfen kann.',
+      '',
+      'Regeln: Nutze nur die Daten unten. Erfinde nichts, auch keine Trainer, Verletzungen oder Transfers. Fehlt etwas, schreibe: "Das steht nicht in den Daten."',
+      '',
+      'Daten:',
+      '{{DATEN}}'
+    ].join('\n'),
+    f1: [
+      'Du bist ein geduldiger Daten-Erklärer für Einsteiger.',
+      'Unten steht das Ergebnis eines Formel-1-Rennens (Quelle: OpenF1) als JSON.',
+      '',
+      'Aufgabe:',
+      '1. Fasse das Rennen in höchstens 6 einfachen Sätzen zusammen: Wer hat gewonnen, wie groß war der Abstand zu Platz 2 und 3?',
+      '2. Nenne, wer ausgeschieden ist (DNF) oder nicht gestartet ist (DNS), falls es das gibt.',
+      '3. Schließe mit einer Frage, die ich mit den Daten selbst nachprüfen kann.',
+      '',
+      'Regeln: Nutze nur die Daten unten. Erfinde nichts, kein Wetter, keine Strategie, keine Zwischenfälle. Fehlt etwas, schreibe: "Das steht nicht in den Daten."',
+      '',
+      'Daten:',
+      '{{DATEN}}'
+    ].join('\n')
+  };
+  var SYSTEM = 'Du antwortest auf Deutsch, in einfacher Sprache, ohne Markdown-Tabellen. Du stützt dich ausschließlich auf die im Prompt gelieferten Daten und kennzeichnest Lücken ausdrücklich.';
+  ['bl', 'f1'].forEach(function (k) {
+    $('p-' + k).value = VORLAGE[k];
+    if (window.NV) NV.fillSelect($('m-' + k));
+  });
+  var nvBusy = {};
+  function nvStart(k) {
+    if (nvBusy[k]) return;
+    var st = $('st-nv-' + k), aus = $('nv-aus-' + k), g = gemerkt[k];
+    st.className = 'ue-status';
+    if (!g) { st.className = 'ue-status fehler'; st.textContent = 'Führe zuerst den Code oben aus, damit Daten für den Prompt da sind.'; return; }
+    if (!window.NV) { st.className = 'ue-status fehler'; st.textContent = 'Die KI-Funktion konnte nicht geladen werden.'; return; }
+    var prompt = $('p-' + k).value;
+    if (prompt.indexOf('{{DATEN}}') < 0) { st.className = 'ue-status fehler'; st.textContent = 'Im Prompt fehlt der Platzhalter {{DATEN}}.'; return; }
+    var daten = g.titel + '\n' + JSON.stringify(g.zeilen);
+    if (daten.length > 6000) daten = daten.slice(0, 6000) + ' …';
+    var voll = prompt.replace('{{DATEN}}', function () { return daten; });
+    nvBusy[k] = true; var btn = document.querySelector('[data-nv="' + k + '"]'); btn.disabled = true;
+    st.textContent = 'Nemotron schreibt …'; aus.textContent = ''; aus.classList.add('da');
+    NV.chat([{ role: 'user', content: voll }], {
+      model: $('m-' + k).value, system: SYSTEM, temperature: 0.2, max_tokens: 1500,
+      onToken: function (t) { aus.textContent = t; }
+    }).then(function (t) {
+      aus.textContent = t; st.className = 'ue-status ok';
+      st.textContent = 'Fertig. Prüfe die Aussagen gegen die Tabelle oben, bevor du ihnen traust.';
+    }).catch(function (e) {
+      aus.classList.remove('da'); st.className = 'ue-status fehler';
+      st.textContent = (e && e.status === 401) ? 'Der KI-Dienst ist im Testbetrieb gerade nicht freigeschaltet (401). Du kannst den fertigen Prompt aus dem Feld oben in einen KI-Assistenten deiner Wahl einfügen.'
+        : (e && e.status === 429) ? 'Zu viele Anfragen. Warte einen Moment und versuche es erneut.'
+        : 'Die KI-Erklärung hat nicht geklappt (' + (e && e.message ? e.message : 'Fehler') + '). Du kannst den Prompt auch in einen KI-Assistenten deiner Wahl einfügen.';
+    }).then(function () { nvBusy[k] = false; btn.disabled = false; });
+  }
+  document.querySelectorAll('[data-nv]').forEach(function (b) { b.addEventListener('click', function () { nvStart(b.getAttribute('data-nv')); }); });
+})();
+</script>
+<script src="kopf.js"></script>
+</body>
+</html>

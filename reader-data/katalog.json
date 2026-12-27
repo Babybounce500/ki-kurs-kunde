@@ -1,0 +1,34 @@
+[
+ {
+  "id": "reasoning-mode",
+  "titel": "Reasoning Mode",
+  "untertitel": "Wie KI wirklich denkt, wann sie versagt und wie du sie zum Nachdenken bringst",
+  "gruppe": "KI-Grundlagen",
+  "kapitel": 20,
+  "woerter": 15170
+ },
+ {
+  "id": "robo-reasoning",
+  "titel": "Robo Reasoning",
+  "untertitel": "Wie Roboter denken, wer verantwortlich ist und was das für Arbeit und Gesellschaft bedeutet",
+  "gruppe": "KI und Gesellschaft",
+  "kapitel": 20,
+  "woerter": 26222
+ },
+ {
+  "id": "ai-to-audience",
+  "titel": "AI-to-Audience",
+  "untertitel": "Wie du aus KI, Content und einer klaren Perspektive eine echte Community baust",
+  "gruppe": "Content und Reichweite",
+  "kapitel": 21,
+  "woerter": 5697
+ },
+ {
+  "id": "ki-fuer-unternehmer",
+  "titel": "KI für Unternehmer & Selbstständige",
+  "untertitel": "Leseprobe aus Band 1 der KI-Business-Serie",
+  "gruppe": "Business",
+  "kapitel": 2,
+  "woerter": 1598
+ }
+]
