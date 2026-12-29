@@ -115,13 +115,14 @@ function render(){
  num.textContent='';num.appendChild(E('b','',String(i+1).padStart(2,'0')));num.appendChild(document.createTextNode(' / '+String(S.length).padStart(2,'0')));
  cap.textContent=nar(i);
 }
+if('speechSynthesis' in window)speechSynthesis.getVoices();
 function stopV(){try{speechSynthesis.cancel()}catch(e){}clearTimeout(tmr)}
 function speak(){
  stopV();var txt=nar(i);
  var go=function(){if(auto&&i<S.length-1){i++;render();speak()}else if(auto){auto=false;document.getElementById('b1').textContent='Play with voice'}};
  if(!('speechSynthesis' in window)){tmr=setTimeout(go,Math.max(4000,txt.split(' ').length*380));return}
- var u=new SpeechSynthesisUtterance(txt);u.lang='en-US';u.rate=0.95;
- var v=speechSynthesis.getVoices().filter(function(x){return /^en/i.test(x.lang)});if(v.length){var best=v.filter(function(x){return /natural|online|neural/i.test(x.name)})[0]||v[0];u.voice=best}
+ var u=new SpeechSynthesisUtterance(txt);var de=/[?&]lib=wissen(&|$)/.test(location.search),re=de?/^de/i:/^en/i;u.lang=de?'de-DE':'en-US';u.rate=de?1.5:0.95;
+ var v=speechSynthesis.getVoices().filter(function(x){return re.test(x.lang)});if(de){var m=v.filter(function(x){return /\b(conrad|killian|florian|stefan|christoph|bernd|kasper|ralf|klaus|jan|markus|yannick|martin|hans|male)\b/i.test(x.name)});if(m.length)v=m}if(v.length){var best=v.filter(function(x){return /natural|online|neural/i.test(x.name)})[0]||v[0];u.voice=best}
  u.onend=function(){tmr=setTimeout(go,700)};u.onerror=function(){tmr=setTimeout(go,Math.max(4000,txt.split(' ').length*380))};speechSynthesis.speak(u)
 }
 function go(d){stopV();auto=false;document.getElementById('b1').textContent='Play with voice';i=Math.max(0,Math.min(S.length-1,i+d));render()}

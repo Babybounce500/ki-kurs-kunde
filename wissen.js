@@ -167,6 +167,40 @@
     if (hits.length > 80) main.appendChild(el('p', 'gl-hint', 'Showing the first 80. Refine your search.'));
   }
   function loadDomain(slug) { return CACHE[slug] ? Promise.resolve(CACHE[slug]) : getJSON(BASE + '/d/' + slug + '.json').then(function (a) { var m = {}; a.forEach(function (x) { m[x.id] = x; }); CACHE[slug] = m; return m; }); }
+  /* ---- Vorlesen (Web Speech API): deutsche Stimme mit Tempo 1.5 ---- */
+  var LESEN = 0;
+  if ('speechSynthesis' in window) speechSynthesis.getVoices();
+  function stopLesen() { LESEN++; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  function vorleseKnopf(art) {
+    var b = el('button', 'lib-btn', 'Vorlesen'); b.type = 'button';
+    var an = false;
+    function ende() { an = false; b.textContent = 'Vorlesen'; }
+    b.onclick = function () {
+      if (an) { stopLesen(); return ende(); }
+      stopLesen(); an = true; b.textContent = 'Stopp';
+      var lauf = LESEN, teile = [];
+      [].forEach.call(art.querySelectorAll('h1,h2,h3,h4,p:not(.lib-lizenz):not(.lib-sub),li,td,th'), function (n) {
+        if (n.closest('.lib-rel,.lib-aktionen,.kopfzeile')) return;
+        /* kurze Stücke, weil Browser lange Ausgaben abbrechen */
+        (n.textContent.match(/[^.!?]+[.!?]*\s*/g) || []).forEach(function (s) { if (s.trim()) teile.push(s.trim()); });
+      });
+      var stimmen = speechSynthesis.getVoices().filter(function (v) { return /^de/i.test(v.lang); });
+      /* Männerstimme zuerst, darunter die natürlich klingenden */
+      var maenner = stimmen.filter(function (v) { return /\b(conrad|killian|florian|stefan|christoph|bernd|kasper|ralf|klaus|jan|markus|yannick|martin|hans|male)\b/i.test(v.name); });
+      var auswahl = maenner.length ? maenner : stimmen;
+      var stimme = auswahl.filter(function (v) { return /natural|online|neural/i.test(v.name); })[0] || auswahl[0];
+      (function weiter(k) {
+        if (lauf !== LESEN || k >= teile.length) return ende();
+        var u = new SpeechSynthesisUtterance(teile[k]); u.lang = 'de-DE'; u.rate = 1.5; if (stimme) u.voice = stimme;
+        u.onend = function () { weiter(k + 1); }; u.onerror = ende;
+        speechSynthesis.speak(u);
+      })(0);
+    };
+    return b;
+  }
+  window.addEventListener('hashchange', stopLesen);
+  window.addEventListener('pagehide', stopLesen);
+
   function viewArticle(id) {
     var ref = BYID[id]; if (!ref) return viewHome();
     clear(main); markNav(ref.slug, ref.path); main.appendChild(el('p', 'gl-hint', 'Loading …'));
@@ -178,6 +212,7 @@
       w.appendChild(kz); w.appendChild(el('h1', '', a.t));
       var ak = el('div', 'lib-aktionen');
       if (a.sl) { var sb = el('a', 'lib-btn', 'Slides'); sb.href = '#/s/' + id; ak.appendChild(sb); }
+      if (DE && 'speechSynthesis' in window) ak.appendChild(vorleseKnopf(w));
       var bk = el('a', 'lib-btn', 'Back to ' + ref.name); bk.href = '#/d/' + ref.slug; ak.appendChild(bk); w.appendChild(ak);
       w.appendChild(markdown(a.md));
       if (a.rel && a.rel.length) { var rl = el('div', 'lib-rel'); rl.appendChild(el('span', 'gl-hint', 'Related:')); a.rel.forEach(function (r) { var x = el('a', '', r.t); x.href = '#/a/' + r.id; rl.appendChild(x); }); w.appendChild(rl); }
