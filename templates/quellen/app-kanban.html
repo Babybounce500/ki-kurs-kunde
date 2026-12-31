@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<!-- Framework: Tailwind v4 Browser-CDN + DaisyUI 5 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). Browser-Script nur zum Entwickeln. -->
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp — Team-Board mit Drag-and-drop, Filtern und Rückgängig</title>
+<meta name="description" content="Vorlage: Kanban-Board mit drei Spalten, 12 Beispielaufgaben, Tastatur-Steuerung, Filtern nach Etikett und Frist, Fortschrittsanzeige und Rückgängig-Funktion.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css" rel="stylesheet" type="text/css">
+<style>
+/* ===== Eigene Farbwelt „Papier & Zinnober": warmes Papier, Tintenbraun, Zinnoberrot ===== */
+[data-theme=light]{
+  color-scheme:light;
+  --color-base-100:#f7f2e9; --color-base-200:#efe7d8; --color-base-300:#e0d4bf;
+  --color-base-content:#2b241a;
+  --color-primary:#cf4a1d; --color-primary-content:#fff6ef;
+  --color-secondary:#3e6259; --color-secondary-content:#f2fbf8;
+  --color-accent:#b98a2f; --color-accent-content:#241a04;
+  --color-neutral:#2b241a; --color-neutral-content:#f7f2e9;
+  --color-error:#b3261e; --color-error-content:#fff2f0;
+  --radius-box:14px; --radius-field:10px;
+  --tinte:#2b241a; --leise:#6f6350; --linie:#d8ccB4; --karte:#fffdf8;
+  --fokus:#b98a2f;
+}
+[data-theme=dark]{
+  color-scheme:dark;
+  --color-base-100:#191611; --color-base-200:#211d16; --color-base-300:#2c271e;
+  --color-base-content:#f1e9da;
+  --color-primary:#f0764a; --color-primary-content:#2a1006;
+  --color-secondary:#7fb3a4; --color-secondary-content:#0d1f1a;
+  --color-accent:#d9ac52; --color-accent-content:#241a04;
+  --color-neutral:#efe7d8; --color-neutral-content:#191611;
+  --color-error:#f08878; --color-error-content:#2a0b08;
+  --radius-box:14px; --radius-field:10px;
+  --tinte:#f1e9da; --leise:#a99e8a; --linie:#3b3426; --karte:#262118;
+  --fokus:#d9ac52;
+}
+html{scrollbar-gutter:stable}
+body{font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;z-index:60;background:var(--color-primary);color:var(--color-primary-content);padding:.7rem 1.1rem;border-radius:0 0 10px 0;font-weight:700}
+.skip:focus{left:.5rem;top:.5rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Kopfbereich mit Bildstreifen ===== */
+.app-kopf{position:relative;color:#fff;background:
+  linear-gradient(100deg,#221a10f0 20%,#221a1099 60%,#221a1066),
+  url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/farbwolke.webp") center/cover,#221a10}
+.app-kopf-innen{max-width:80rem;margin:0 auto;padding:1.1rem 1rem;display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between}
+.app-kopf h1{margin:0;font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:800;letter-spacing:.01em}
+.app-kopf .info{margin:.15rem 0 0;font-size:.85rem;color:#f5e9d8}
+.thema-knopf{min-width:44px;min-height:44px;font-size:1.15rem;border:1px solid #ffffff40;border-radius:12px;background:#ffffff14;color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.thema-knopf:hover{background:#ffffff28;transform:rotate(-14deg)}
+
+/* ===== Werkzeugleiste ===== */
+.werkzeuge{background:var(--karte);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:40;box-shadow:0 8px 24px -18px #0008}
+.werkzeuge-innen{max-width:80rem;margin:0 auto;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.werkzeuge label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
+.werkzeuge select,.werkzeuge input[type=search],.werkzeuge input[type=text],.werkzeuge input[type=date],.werkzeuge textarea{
+  font:inherit;min-height:44px;padding:.45rem .7rem;border:1px solid var(--linie);border-radius:10px;background:var(--color-base-100);color:var(--tinte)}
+.werkzeuge select:hover,.werkzeuge input:hover{border-color:var(--color-primary)}
+.knopf{font:inherit;font-weight:700;min-height:44px;padding:.5rem 1rem;border:1px solid var(--linie);background:var(--karte);color:var(--tinte);border-radius:10px;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
+.knopf:hover{border-color:var(--color-primary);color:var(--color-primary)}
+.knopf:active{transform:scale(.97)}
+.knopf[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.knopf.primaer{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-primary-content)}
+.knopf.primaer:hover{filter:brightness(1.07);color:var(--color-primary-content)}
+
+/* ===== Meldung ===== */
+.meldung{display:none;max-width:80rem;margin:.7rem auto 0;padding:.65rem 1rem;border-radius:10px;font-weight:700}
+.meldung.sichtbar{display:block}
+.meldung.ok{background:var(--color-secondary);color:var(--color-secondary-content)}
+.meldung.fehler{background:var(--color-error);color:var(--color-error-content)}
+
+/* ===== Board ===== */
+.board{display:grid;grid-template-columns:1fr;gap:1rem;padding:1rem;max-width:80rem;margin:0 auto}
+@media (min-width:820px){.board{grid-template-columns:repeat(3,1fr)}}
+.spalte{background:var(--color-base-200);border:1px solid var(--linie);border-radius:var(--radius-box);display:flex;flex-direction:column;min-height:13rem;transition:box-shadow .15s,border-color .15s}
+.spalte.tropf-ziel{box-shadow:0 0 0 3px var(--color-primary);border-color:var(--color-primary)}
+.spalte>header{padding:.85rem .95rem .4rem}
+.spalte h2{margin:0;font-size:1.02rem;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.spalte .zahl{font-size:.8rem;font-weight:600;color:var(--leise);font-variant-numeric:tabular-nums}
+.fortschritt{margin-top:.45rem}
+.fortschritt .balken{height:.55rem;background:var(--karte);border:1px solid var(--linie);border-radius:999px;overflow:hidden}
+.fortschritt .fuellung{height:100%;background:linear-gradient(90deg,var(--color-secondary),var(--color-primary));width:0;transition:width .3s}
+.fortschritt .text{font-size:.76rem;color:var(--leise);margin:.25rem 0 0}
+.spalte ul{list-style:none;margin:0;padding:.45rem .65rem .7rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+/* Leerzustand ohne Extra-Script: leere Listen sprechen selbst */
+.spalte ul:empty::after{content:"Nichts hier — Aufgaben erscheinen in dieser Spalte.";display:block;padding:.9rem .8rem;border:1px dashed var(--linie);border-radius:10px;color:var(--leise);font-size:.85rem;text-align:center}
+
+/* ===== Karten (vom Script erzeugt — eigene Stile nötig) ===== */
+.karte{background:var(--karte);border:1px solid var(--linie);border-left:5px solid var(--color-primary);border-radius:10px;padding:.65rem .75rem;cursor:grab;transition:box-shadow .15s,transform .15s}
+.karte:hover{box-shadow:0 10px 22px -14px #0006;transform:translateY(-2px)}
+.karte:active{cursor:grabbing}
+.karte.gewaehlt{box-shadow:0 0 0 3px var(--fokus)}
+.karte h3{margin:0 0 .15rem;font-size:.97rem;font-weight:800}
+.karte .beschreibung{margin:0 0 .45rem;font-size:.85rem;color:var(--leise)}
+.karte .meta{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.76rem;align-items:center;margin:0}
+.etikett{background:var(--color-primary);color:var(--color-primary-content);border-radius:999px;padding:.12rem .6rem;font-weight:700}
+.frist{border:1px solid var(--linie);border-radius:999px;padding:.12rem .6rem;color:var(--leise)}
+.frist.ueberfaellig{color:var(--color-error);border-color:var(--color-error);font-weight:700}
+.frist.bald{color:var(--color-accent);border-color:var(--color-accent);font-weight:700}
+.karten-knoepfe{display:flex;gap:.3rem;margin-top:.5rem;flex-wrap:wrap}
+.karten-knoepfe button{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .6rem;min-height:32px;border:1px solid var(--linie);border-radius:8px;background:var(--color-base-100);color:var(--tinte);cursor:pointer;transition:border-color .15s,color .15s}
+.karten-knoepfe button:hover{border-color:var(--color-primary);color:var(--color-primary)}
+@media (hover:none){.karten-knoepfe button{min-height:44px}}
+
+/* ===== Dialog ===== */
+dialog{border:1px solid var(--linie);border-radius:var(--radius-box);padding:1.25rem;max-width:30rem;width:92vw;background:var(--karte);color:var(--tinte)}
+dialog::backdrop{background:#1a130bb8;backdrop-filter:blur(3px)}
+dialog h2{margin:.1rem 0 .9rem;font-size:1.2rem;font-weight:800}
+.feld{margin-bottom:.85rem}
+.feld label{display:block;font-weight:700;margin-bottom:.3rem;font-size:.9rem}
+.feld input,.feld textarea,.feld select{width:100%;font:inherit;min-height:44px;padding:.5rem .7rem;border:1px solid var(--linie);border-radius:10px;background:var(--color-base-100);color:var(--tinte)}
+.feld textarea{min-height:4.5rem;resize:vertical}
+.fehler-text{color:var(--color-error);font-weight:700;font-size:.86rem;margin:.3rem 0 0;display:none}
+.feld.ungueltig input{border-color:var(--color-error);border-width:2px}
+.feld.ungueltig .fehler-text{display:block}
+#form-fehler{color:var(--color-error);font-weight:700;font-size:.88rem;margin:.25rem 0 0;display:none}
+#form-fehler[role=alert]:not(:empty){display:block}
+dialog .zeile{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.7rem}
+
+/* ===== Fuss ===== */
+.app-fuss{padding:1.2rem 1rem 2.4rem;text-align:center;color:var(--leise);font-size:.88rem}
+.app-fuss .beispieldaten{display:block;font-weight:800;color:var(--tinte);margin-bottom:.35rem}
+details.hilfe{max-width:46rem;margin:0 auto;text-align:left;border:1px solid var(--linie);border-radius:12px;padding:.75rem 1rem;background:var(--karte)}
+details.hilfe summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.hilfe li{margin:.35rem 0}
+details.hilfe kbd{border:1px solid var(--linie);border-bottom-width:2px;border-radius:5px;padding:0 .35rem;font-size:.8em;background:var(--color-base-100)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.zeigt{animation:auf both;animation-timeline:view();animation-range:entry 0% entry 40%}}}
+@keyframes auf{from{opacity:0;transform:translateY(1.6rem)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#board">Direkt zum Board</a>
+
+<header class="app-kopf">
+  <div class="app-kopf-innen">
+    <div>
+      <h1>MeineApp · Team-Board</h1>
+      <p class="info">Alle Aufgaben liegen nur in deinem Browser — nichts wird übertragen.</p>
+    </div>
+    <button type="button" id="thema" class="thema-knopf" aria-label="Hell oder dunkel umschalten">◐</button>
+  </div>
+</header>
+
+<div class="werkzeuge" role="group" aria-label="Werkzeuge für das Board">
+  <div class="werkzeuge-innen">
+    <label for="filter-etikett">Etikett</label>
+    <select id="filter-etikett">
+      <option value="">Alle</option>
+    </select>
+    <label for="filter-frist">Frist</label>
+    <select id="filter-frist">
+      <option value="alle">Alle</option>
+      <option value="ueberfaellig">Überfällig</option>
+      <option value="woche">Diese Woche</option>
+      <option value="ohne">Ohne Frist</option>
+    </select>
+    <button type="button" class="knopf primaer" id="neu-knopf">+ Neue Aufgabe</button>
+    <button type="button" class="knopf" id="undo-knopf" disabled>Rückgängig</button>
+    <button type="button" class="knopf" id="export-knopf">JSON exportieren</button>
+    <button type="button" class="knopf" id="import-knopf">JSON importieren</button>
+    <input type="file" id="import-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Aufgaben auswählen">
+  </div>
+</div>
+
+<p class="meldung" id="meldung" role="status"></p>
+
+<main class="board zeigt" id="board" aria-label="Aufgaben-Board mit drei Spalten">
+  <section class="spalte" data-spalte="offen" aria-labelledby="h-offen">
+    <header>
+      <h2 id="h-offen">Offen <span class="zahl" data-zaehler>0</span></h2>
+      <div class="fortschritt">
+        <div class="balken" role="progressbar" aria-label="Fortschritt Spalte Offen"><div class="fuellung" data-balken></div></div>
+        <p class="text" data-fortschritt-text></p>
+      </div>
+    </header>
+    <ul data-liste></ul>
+  </section>
+  <section class="spalte" data-spalte="arbeit" aria-labelledby="h-arbeit">
+    <header>
+      <h2 id="h-arbeit">In Arbeit <span class="zahl" data-zaehler>0</span></h2>
+      <div class="fortschritt">
+        <div class="balken" role="progressbar" aria-label="Fortschritt Spalte In Arbeit"><div class="fuellung" data-balken></div></div>
+        <p class="text" data-fortschritt-text></p>
+      </div>
+    </header>
+    <ul data-liste></ul>
+  </section>
+  <section class="spalte" data-spalte="fertig" aria-labelledby="h-fertig">
+    <header>
+      <h2 id="h-fertig">Erledigt <span class="zahl" data-zaehler>0</span></h2>
+      <div class="fortschritt">
+        <div class="balken" role="progressbar" aria-label="Fortschritt Spalte Erledigt"><div class="fuellung" data-balken></div></div>
+        <p class="text" data-fortschritt-text></p>
+      </div>
+    </header>
+    <ul data-liste></ul>
+  </section>
+</main>
+
+<dialog id="dialog-aufgabe" aria-labelledby="dlg-titel">
+  <h2 id="dlg-titel">Aufgabe</h2>
+  <form id="form-aufgabe" novalidate>
+    <div class="feld" id="feld-titel">
+      <label for="e-titel">Titel (Pflicht)</label>
+      <input type="text" id="e-titel" required aria-describedby="titel-fehler">
+      <p class="fehler-text" id="titel-fehler">Bitte gib einen Titel mit mindestens 2 Zeichen ein.</p>
+    </div>
+    <div class="feld">
+      <label for="e-beschreibung">Beschreibung</label>
+      <textarea id="e-beschreibung"></textarea>
+    </div>
+    <div class="feld">
+      <label for="e-frist">Frist (optional)</label>
+      <input type="date" id="e-frist">
+    </div>
+    <div class="feld">
+      <label for="e-etikett">Etikett</label>
+      <input type="text" id="e-etikett" list="etikett-vorschlaege" placeholder="z. B. Team">
+      <datalist id="etikett-vorschlaege">
+        <option value="Eilm"></option>
+        <option value="Team"></option>
+        <option value="Idee"></option>
+        <option value="Verwaltung"></option>
+      </datalist>
+    </div>
+    <p class="fehler-text" id="form-fehler" role="alert"></p>
+    <div class="zeile">
+      <button type="button" class="knopf" data-schliessen>Abbrechen</button>
+      <button type="submit" class="knopf primaer">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="app-fuss zeigt">
+  <span class="beispieldaten">Vorlage mit Beispieldaten</span>
+  <details class="hilfe">
+    <summary>Bedienung und Hinweise</summary>
+    <ul>
+      <li><strong>Maus:</strong> Karte anfassen und in eine andere Spalte ziehen.</li>
+      <li><strong>Tastatur:</strong> Karte antabben (sie wird gelb markiert), dann mit <kbd>Alt</kbd> + <kbd>←</kbd> / <kbd>→</kbd> verschieben — oder die Knöpfe „nach links/rechts“ auf der Karte nutzen.</li>
+      <li><strong>Rückgängig:</strong> Der Knopf oben stellt den Stand vor der letzten Aktion wieder her.</li>
+      <li><strong>Reihenfolge:</strong> bleibt nach dem Neuladen erhalten (localStorage). In privaten Browserfenstern kann das Speichern blockiert sein — dann warnt die App.</li>
+      <li>Alle Aufgaben sind erfundene Beispieldaten ohne Bezug zu echten Projekten.</li>
+    </ul>
+  </details>
+</footer>
+
+<script>
+"use strict";
+/* =========================================================
+   ABSCHNITT 1: 12 Beispielaufgaben (leicht austauschbar)
+   spalte: "offen" | "arbeit" | "fertig" — Reihenfolge = Array-Reihenfolge
+   ========================================================= */
+const AUFGABEN_START = [
+  { id: 1, titel: "Kickoff-Termin planen", beschreibung: "Mögliche Termine sammeln und Einladung verschicken.", frist: "", etikett: "Team", spalte: "fertig" },
+  { id: 2, titel: "Zielformulierung schreiben", beschreibung: "Ein Satz, was das Projekt am Ende erreichen soll.", frist: "2026-01-12", etikett: "Team", spalte: "fertig" },
+  { id: 3, titel: "Aufgabenliste entwerfen", beschreibung: "Erste 12 Punkte grob sammeln — fertig, siehe dieses Board.", frist: "2026-01-14", etikett: "Team", spalte: "fertig" },
+  { id: 4, titel: "Budget-Grobschätzung", beschreibung: "Drei Kostenblöcke mit Spannen notieren.", frist: "2026-01-20", etikett: "Verwaltung", spalte: "fertig" },
+  { id: 5, titel: "Risiken sammeln", beschreibung: "Brainstorming: was kann schiefgehen, wer kann helfen.", frist: "2026-01-22", etikett: "Idee", spalte: "arbeit" },
+  { id: 6, titel: "Werkzeuge auswählen", beschreibung: "Zwei Optionen testen und Vor- und Nachteile notieren.", frist: "2026-01-24", etikett: "Idee", spalte: "arbeit" },
+  { id: 7, titel: "Zeitplan verfeinern", beschreibung: "Grobe Planung in Wochen aufteilen.", frist: "2026-01-26", etikett: "Team", spalte: "arbeit" },
+  { id: 8, titel: "Ansprechpartner klären", beschreibung: "Wer entscheidet was? Kurzliste anlegen.", frist: "2026-01-28", etikett: "Verwaltung", spalte: "offen" },
+  { id: 9, titel: "Beispielinhalte sammeln", beschreibung: "Drei gute und drei schlechte Beispiele als Anschauung.", frist: "2026-02-02", etikett: "Idee", spalte: "offen" },
+  { id: 10, titel: "Prüfliste für Abschluss", beschreibung: "Was muss am Ende abgegeben oder geprüft werden?", frist: "2026-02-05", etikett: "Verwaltung", spalte: "offen" },
+  { id: 11, titel: "Testgruppe einladen", beschreibung: "Vier bis fünf Personen für Feedback fragen.", frist: "2026-02-09", etikett: "Team", spalte: "offen" },
+  { id: 12, titel: "Abschlussbericht gliedern", beschreibung: "Kapitelübersicht als Entwurf anlegen.", frist: "", etikett: "Eilm", spalte: "offen" }
+];
+const SPALTEN = ["offen", "arbeit", "fertig"];
+const SPALTEN_NAMEN = { offen: "Offen", arbeit: "In Arbeit", fertig: "Erledigt" };
+
+/* =========================================================
+   ABSCHNITT 2: Zustand, localStorage, Undo
+   ========================================================= */
+let aufgaben = null;
+let undoStapel = [];
+function ladeAufgaben(){
+  try {
+    const roh = localStorage.getItem("kanban-aufgaben");
+    if (roh) {
+      const daten = JSON.parse(roh);
+      if (Array.isArray(daten) && daten.length > 0) return daten;
+    }
+  } catch (e) { /* Speichern nicht möglich — Beispieldaten nutzen */ }
+  return JSON.parse(JSON.stringify(AUFGABEN_START));
+}
+function speichereAufgaben(){
+  try {
+    localStorage.setItem("kanban-aufgaben", JSON.stringify(aufgaben));
+    return true;
+  } catch (e) {
+    melde("Speichern im Browser nicht möglich — Änderungen gehen beim Neuladen verloren.", "fehler");
+    return false;
+  }
+}
+function merkeUndo(){
+  undoStapel.push(JSON.stringify(aufgaben));
+  if (undoStapel.length > 1) undoStapel.shift();
+  document.getElementById("undo-knopf").disabled = false;
+}
+function undo(){
+  if (undoStapel.length === 0) return;
+  aufgaben = JSON.parse(undoStapel.pop());
+  document.getElementById("undo-knopf").disabled = undoStapel.length === 0;
+  speichereAufgaben();
+  render();
+  melde("Letzte Aktion zurückgenommen.", "ok");
+}
+function naechsteId(){
+  let max = 0;
+  aufgaben.forEach(function(a){ if (a.id > max) max = a.id; });
+  return max + 1;
+}
+function melde(text, art){
+  const box = document.getElementById("meldung");
+  box.className = "meldung sichtbar " + art;
+  box.textContent = text;
+  clearTimeout(melde.timer);
+  melde.timer = setTimeout(function(){ box.className = "meldung"; }, 5000);
+}
+
+/* =========================================================
+   ABSCHNITT 3: Filter
+   ========================================================= */
+const filterEtikett = document.getElementById("filter-etikett");
+const filterFrist = document.getElementById("filter-frist");
+function sichtbar(a){
+  if (filterEtikett.value && a.etikett !== filterEtikett.value) return false;
+  if (filterFrist.value === "ohne" && a.frist) return false;
+  if (filterFrist.value === "ueberfaellig" && !istUeberfaellig(a)) return false;
+  if (filterFrist.value === "woche" && !istDieseWoche(a)) return false;
+  return true;
+}
+function fristDatum(a){
+  if (!a.frist) return null;
+  const d = new Date(a.frist + "T23:59:59");
+  return isNaN(d.getTime()) ? null : d;
+}
+function istUeberfaellig(a){
+  const d = fristDatum(a);
+  return d !== null && d < new Date() && a.spalte !== "fertig";
+}
+function istDieseWoche(a){
+  const d = fristDatum(a);
+  if (!d) return false;
+  const jetzt = new Date();
+  const in7 = new Date();
+  in7.setDate(jetzt.getDate() + 7);
+  return d >= jetzt && d <= in7;
+}
+function etikettenSammeln(){
+  const menge = new Set();
+  aufgaben.forEach(function(a){ if (a.etikett) menge.add(a.etikett); });
+  const aktuell = filterEtikett.value;
+  filterEtikett.replaceChildren(new Option("Alle", ""));
+  Array.from(menge).sort().forEach(function(e){ filterEtikett.append(new Option(e, e)); });
+  filterEtikett.value = Array.from(filterEtikett.options).some(function(o){ return o.value === aktuell; }) ? aktuell : "";
+}
+
+/* =========================================================
+   ABSCHNITT 4: Render
+   ========================================================= */
+function render(){
+  etikettenSammeln();
+  const gesamt = aufgaben.length;
+  SPALTEN.forEach(function(spalte){
+    const section = document.querySelector('.spalte[data-spalte="' + spalte + '"]');
+    const ul = section.querySelector("[data-liste]");
+    const liste = aufgaben.filter(function(a){ return a.spalte === spalte; });
+    ul.replaceChildren();
+    liste.forEach(function(a){
+      if (sichtbar(a)) ul.append(baueKarte(a));
+    });
+    section.querySelector("[data-zaehler]").textContent = liste.length + (gesamt ? " · " + Math.round(liste.length / gesamt * 100) + " %" : "");
+    const prozent = gesamt ? Math.round(liste.length / gesamt * 100) : 0;
+    const balken = section.querySelector("[data-balken]");
+    balken.style.width = prozent + "%";
+    const pb = balken.parentElement;
+    pb.setAttribute("aria-valuenow", String(prozent));
+    pb.setAttribute("aria-valuemin", "0");
+    pb.setAttribute("aria-valuemax", "100");
+    section.querySelector("[data-fortschritt-text]").textContent = liste.length + " von " + gesamt + " Aufgaben (" + prozent + " %)";
+  });
+}
+function baueKarte(a){
+  const li = document.createElement("li");
+  li.className = "karte";
+  li.tabIndex = 0;
+  li.dataset.id = a.id;
+  li.draggable = true;
+  li.setAttribute("aria-label", "Aufgabe: " + a.titel + ", Spalte " + SPALTEN_NAMEN[a.spalte]);
+  const h3 = document.createElement("h3");
+  h3.textContent = a.titel;
+  li.append(h3);
+  if (a.beschreibung) {
+    const p = document.createElement("p");
+    p.className = "beschreibung";
+    p.textContent = a.beschreibung;
+    li.append(p);
+  }
+  const meta = document.createElement("p");
+  meta.className = "meta";
+  if (a.etikett) {
+    const e = document.createElement("span");
+    e.className = "etikett";
+    e.textContent = a.etikett;
+    meta.append(e);
+  }
+  if (a.frist) {
+    const f = document.createElement("span");
+    f.className = "frist" + (istUeberfaellig(a) ? " ueberfaellig" : (istDieseWoche(a) ? " bald" : ""));
+    f.textContent = "Frist: " + a.frist;
+    meta.append(f);
+  }
+  li.append(meta);
+  const knoepfe = document.createElement("div");
+  knoepfe.className = "karten-knoepfe";
+  const idx = SPALTEN.indexOf(a.spalte);
+  if (idx > 0) knoepfe.append(knopf("← nach links", function(){ verschiebe(a.id, SPALTEN[idx - 1]); }));
+  if (idx < SPALTEN.length - 1) knoepfe.append(knopf("→ nach rechts", function(){ verschiebe(a.id, SPALTEN[idx + 1]); }));
+  knoepfe.append(knopf("Bearbeiten", function(){ oeffneDialog(a.id); }));
+  knoepfe.append(knopf("Löschen", function(){
+    merkeUndo();
+    aufgaben = aufgaben.filter(function(x){ return x.id !== a.id; });
+    speichereAufgaben();
+    render();
+    melde("Aufgabe gelöscht — mit Rückgängig wiederherstellbar.", "ok");
+  }));
+  li.append(knoepfe);
+  /* Tastatur: Auswahl + Pfeiltasten mit Alt zum Verschieben */
+  li.addEventListener("keydown", function(ev){
+    if (ev.altKey && ev.key === "ArrowLeft" && idx > 0) { ev.preventDefault(); verschiebe(a.id, SPALTEN[idx - 1]); }
+    if (ev.altKey && ev.key === "ArrowRight" && idx < SPALTEN.length - 1) { ev.preventDefault(); verschiebe(a.id, SPALTEN[idx + 1]); }
+    if (ev.key === "Enter") { ev.preventDefault(); oeffneDialog(a.id); }
+  });
+  li.addEventListener("focus", function(){ li.classList.add("gewaehlt"); });
+  li.addEventListener("blur", function(){ li.classList.remove("gewaehlt"); });
+  /* Drag-and-drop */
+  li.addEventListener("dragstart", function(ev){
+    ev.dataTransfer.setData("text/plain", String(a.id));
+    ev.dataTransfer.effectAllowed = "move";
+  });
+  return li;
+}
+function knopf(text, aktion){
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = text;
+  b.addEventListener("click", aktion);
+  return b;
+}
+/* Drop-Zonen: Spalten */
+document.querySelectorAll(".spalte").forEach(function(section){
+  section.addEventListener("dragover", function(ev){
+    ev.preventDefault();
+    section.classList.add("tropf-ziel");
+  });
+  section.addEventListener("dragleave", function(){ section.classList.remove("tropf-ziel"); });
+  section.addEventListener("drop", function(ev){
+    ev.preventDefault();
+    section.classList.remove("tropf-ziel");
+    const id = parseInt(ev.dataTransfer.getData("text/plain"), 10);
+    if (id) verschiebe(id, section.dataset.spalte);
+  });
+});
+function verschiebe(id, zielSpalte){
+  const a = aufgaben.find(function(x){ return x.id === id; });
+  if (!a || a.spalte === zielSpalte) return;
+  merkeUndo();
+  a.spalte = zielSpalte;
+  if (zielSpalte === "fertig" && !a.fertigAm) a.fertigAm = new Date().toISOString().slice(0, 10);
+  if (zielSpalte !== "fertig") delete a.fertigAm;
+  speichereAufgaben();
+  render();
+  melde('"' + a.titel + '" liegt jetzt in „' + SPALTEN_NAMEN[zielSpalte] + "“.", "ok");
+}
+
+/* =========================================================
+   ABSCHNITT 5: Anlegen / Bearbeiten (Dialog)
+   ========================================================= */
+let bearbeiteId = null;
+const dialog = document.getElementById("dialog-aufgabe");
+function oeffneDialog(id){
+  bearbeiteId = id || null;
+  document.getElementById("form-fehler").textContent = "";
+  document.getElementById("feld-titel").classList.remove("ungueltig");
+  if (id) {
+    const a = aufgaben.find(function(x){ return x.id === id; });
+    dialog.querySelector("h2").textContent = "Aufgabe bearbeiten";
+    document.getElementById("e-titel").value = a.titel;
+    document.getElementById("e-beschreibung").value = a.beschreibung || "";
+    document.getElementById("e-frist").value = a.frist || "";
+    document.getElementById("e-etikett").value = a.etikett || "";
+  } else {
+    dialog.querySelector("h2").textContent = "Neue Aufgabe";
+    document.getElementById("form-aufgabe").reset();
+  }
+  dialog.showModal();
+  document.getElementById("e-titel").focus();
+}
+document.getElementById("neu-knopf").addEventListener("click", function(){ oeffneDialog(null); });
+dialog.querySelector("[data-schliessen]").addEventListener("click", function(){ dialog.close(); });
+document.getElementById("form-aufgabe").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  const titel = document.getElementById("e-titel").value.trim();
+  if (titel.length < 2) {
+    document.getElementById("feld-titel").classList.add("ungueltig");
+    document.getElementById("form-fehler").textContent = "Der Titel braucht mindestens 2 Zeichen.";
+    return;
+  }
+  const frist = document.getElementById("e-frist").value;
+  if (frist && isNaN(new Date(frist + "T12:00:00").getTime())) {
+    document.getElementById("form-fehler").textContent = "Das Frist-Datum ist ungültig.";
+    return;
+  }
+  merkeUndo();
+  if (bearbeiteId) {
+    const a = aufgaben.find(function(x){ return x.id === bearbeiteId; });
+    a.titel = titel;
+    a.beschreibung = document.getElementById("e-beschreibung").value.trim();
+    a.frist = frist;
+    a.etikett = document.getElementById("e-etikett").value.trim();
+    melde("Aufgabe aktualisiert.", "ok");
+  } else {
+    aufgaben.push({
+      id: naechsteId(),
+      titel: titel,
+      beschreibung: document.getElementById("e-beschreibung").value.trim(),
+      frist: frist,
+      etikett: document.getElementById("e-etikett").value.trim(),
+      spalte: "offen"
+    });
+    melde("Neue Aufgabe in „Offen“ angelegt.", "ok");
+  }
+  speichereAufgaben();
+  dialog.close();
+  render();
+});
+
+/* =========================================================
+   ABSCHNITT 6: Export / Import / Undo-Knopf
+   ========================================================= */
+document.getElementById("undo-knopf").addEventListener("click", undo);
+document.getElementById("export-knopf").addEventListener("click", function(){
+  const blob = new Blob([JSON.stringify(aufgaben, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "team-board.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById("import-knopf").addEventListener("click", function(){
+  document.getElementById("import-datei").click();
+});
+document.getElementById("import-datei").addEventListener("change", function(){
+  const datei = this.files[0];
+  if (!datei) return;
+  const leser = new FileReader();
+  leser.onload = function(){
+    try {
+      const daten = JSON.parse(leser.result);
+      if (!Array.isArray(daten)) throw new Error("keine Liste");
+      merkeUndo();
+      aufgaben = daten.filter(function(a){
+        return a && typeof a.titel === "string" && SPALTEN.indexOf(a.spalte) >= 0;
+      });
+      if (aufgaben.length === 0) throw new Error("leer nach Filter");
+      speichereAufgaben();
+      render();
+      melde(aufgaben.length + " Aufgaben importiert.", "ok");
+    } catch (e) {
+      melde("Import fehlgeschlagen: Die Datei muss eine JSON-Liste von Aufgaben sein.", "fehler");
+    }
+  };
+  leser.readAsText(datei);
+  this.value = "";
+});
+filterEtikett.addEventListener("change", render);
+filterFrist.addEventListener("change", render);
+
+/* ===== Start ===== */
+aufgaben = ladeAufgaben();
+render();
+</script>
+<script>
+/* Ergaenzung (nicht Teil des Original-Scripts): Hell/Dunkel-Umschalter mit Speicherung */
+(function(){
+  var wurzel = document.documentElement;
+  var schluessel = "kanban-thema";
+  var gespeichert = null;
+  try { gespeichert = localStorage.getItem(schluessel); } catch (e) {}
+  if (gespeichert !== "dark" && gespeichert !== "light") {
+    gespeichert = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  wurzel.dataset.theme = gespeichert;
+  var knopf = document.getElementById("thema");
+  function setzeKnopf(){
+    knopf.textContent = wurzel.dataset.theme === "dark" ? "☀" : "☾";
+    knopf.setAttribute("aria-label", wurzel.dataset.theme === "dark" ? "Helles Design einschalten" : "Dunkles Design einschalten");
+  }
+  knopf.addEventListener("click", function(){
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(schluessel, wurzel.dataset.theme); } catch (e) {}
+    setzeKnopf();
+  });
+  setzeKnopf();
+})();
+</script>
+</body>
+</html>

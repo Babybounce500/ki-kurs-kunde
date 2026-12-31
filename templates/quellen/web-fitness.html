@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<!-- Framework: Tailwind v4 per Browser-CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). Das Browser-Script ist nur zum Entwickeln gedacht. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muster GmbH — Fitnessstudio in Düsseldorf</title>
+<meta name="description" content="Vorlage: Seite eines Fitnessstudios mit Kursplan und Wochentag-Filter, Angeboten und Probetraining-Anmeldung. Alle Inhalte sind Beispieldaten.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+/* ===== Design-Token: Anthrazit, Acid-Lime, Coral ===== */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(97% .012 110), oklch(16% .012 130));
+  --surface: light-dark(oklch(100% 0 0), oklch(21.5% .014 130));
+  --ink: light-dark(oklch(21% .02 130), oklch(94% .01 110));
+  --muted: light-dark(oklch(45% .025 120), oklch(72% .02 110));
+  --line: light-dark(oklch(21% .02 130 / .15), oklch(94% .01 110 / .16));
+  --brand: light-dark(oklch(55% .16 135), oklch(84% .2 132));
+  --on-brand: light-dark(oklch(22% .04 135), oklch(22% .04 135));
+  --akzent: light-dark(oklch(56% .19 30), oklch(72% .17 35));
+  --brand-weich: light-dark(oklch(55% .16 135 / .12), oklch(84% .2 132 / .12));
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-akzent: var(--akzent);
+  --color-brand-weich: var(--brand-weich);
+  --font-display: "Segoe UI Variable Display", "Avenir Next Condensed", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html, body { overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+  details summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-bold uppercase tracking-wide text-on-brand transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/30 active:translate-y-0; }
+  .btn-ghost { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/5 px-6 py-3 font-bold uppercase tracking-wide text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/15 active:translate-y-0; }
+  .link-knopf { @apply min-h-11 cursor-pointer rounded-lg px-1 py-2 font-semibold text-akzent underline decoration-line decoration-2 underline-offset-4 transition hover:decoration-akzent; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.3em] text-akzent; }
+  .h2 { @apply mt-3 font-display text-[clamp(2rem,4.8vw,3.6rem)] font-black uppercase leading-[.98] tracking-tight; }
+  .feld-label { @apply mb-1 block text-sm font-bold; }
+  .pflicht { @apply font-bold text-akzent; }
+}
+
+/* ===== Wochenplan-Tabelle (Zellen teils vom Script erzeugt, td.zeit) ===== */
+.plan-steuer button { cursor: pointer; border: 2px solid var(--line); background: var(--surface); color: var(--ink); border-radius: .8rem; padding: .55rem 1rem; min-height: 2.75rem; font-weight: 800; text-transform: uppercase; font-size: .78rem; letter-spacing: .05em; transition: border-color .2s, background .2s, color .2s, transform .2s; }
+.plan-steuer button:hover { border-color: var(--brand); transform: translateY(-1px); }
+.plan-steuer button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.tabelle-huell { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 1.2rem; }
+table.plan { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 540px; }
+table.plan th, table.plan td { padding: .7rem .8rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.plan thead th { background: var(--ink); color: var(--bg); text-transform: uppercase; font-size: .72rem; letter-spacing: .1em; border-bottom: 0; }
+table.plan tbody tr:nth-child(even) { background: var(--brand-weich); }
+table.plan tbody tr { transition: background .2s; }
+table.plan tbody tr:hover { background: var(--brand-weich); }
+table.plan td.zeit { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 800; color: var(--akzent); }
+
+/* ===== Trainer-Platzhalter ===== */
+.kopf-bild { width: 5rem; height: 5rem; border-radius: 50%; border: 4px solid var(--brand);
+  background: radial-gradient(circle at 35% 30%, var(--brand-weich) 0 30%, transparent 31%), linear-gradient(160deg, var(--brand), var(--akzent)); }
+
+/* ===== Probetraining-Formular (Klassen vom Script genutzt) ===== */
+.formular-grid label { display: block; }
+.formular-grid input, .formular-grid select, .formular-grid textarea { width: 100%; min-height: 2.9rem; font: inherit; padding: .6rem .75rem; border-radius: .8rem; border: 2px solid transparent; background: var(--bg); color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+.formular-grid select { cursor: pointer; }
+.formular-grid input:hover, .formular-grid select:hover, .formular-grid textarea:hover { border-color: color-mix(in oklch, var(--brand) 55%, transparent); }
+.formular-grid input:focus-visible, .formular-grid select:focus-visible, .formular-grid textarea:focus-visible { outline: 3px solid var(--brand); outline-offset: 1px; border-color: var(--brand); }
+.formular-grid textarea { resize: vertical; }
+.formular-grid input[type="checkbox"] { width: 1.3rem; min-height: 1.3rem; height: 1.3rem; accent-color: var(--brand); cursor: pointer; }
+.formular-grid .fehler { display: none; margin: .3rem 0 0; font-size: .82rem; font-weight: 600; color: light-dark(#dc2626, #fca5a5); }
+.formular-grid .feld.ungueltig input, .formular-grid .feld.ungueltig select { border-color: light-dark(#ef4444, #f87171); }
+.formular-grid .einwilligung { font-size: .88rem; font-weight: 400; }
+.bestätigung { display: none; margin-top: 1rem; border: 2px solid var(--brand); background: var(--brand-weich); border-radius: 1rem; padding: 1rem; font-size: .92rem; }
+.bestätigung.zeigen { display: block; }
+
+/* ===== Fragen und Antworten ===== */
+details.faq { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 1rem; padding: .9rem 1.1rem; transition: border-color .2s; }
+details.faq:hover { border-left-color: var(--akzent); }
+details.faq summary { cursor: pointer; font-weight: 800; min-height: 1.75rem; display: flex; align-items: center; gap: .6rem; list-style: none; }
+details.faq summary::after { content: "+"; margin-left: auto; font-weight: 900; color: var(--brand); transition: transform .2s; }
+details.faq[open] summary::after { transform: rotate(45deg); }
+
+/* ===== Dialoge ===== */
+dialog { border: 1px solid var(--line); border-radius: 1.4rem; padding: 1.6rem; max-width: 36rem; width: calc(100% - 2rem); background: var(--surface); color: var(--ink); box-shadow: 0 40px 80px oklch(10% .02 130 / .5); }
+dialog::backdrop { background: oklch(12% .015 130 / .68); backdrop-filter: blur(4px); }
+
+/* ===== Kopfbereich: Farbwolke + Streifenraster ===== */
+.held-flaeche { background:
+  repeating-linear-gradient(-45deg, transparent 0 34px, oklch(84% .2 132 / .07) 34px 38px),
+  linear-gradient(105deg, oklch(14% .015 130 / .93) 25%, oklch(16% .02 130 / .72) 60%, oklch(20% .05 30 / .35)),
+  url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/fitness-rack.webp") center/cover no-repeat,
+  oklch(14% .015 130); }
+.korn::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .15; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ===== Einblenden beim Scrollen und Auftakt ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .auftritt { animation: auftritt .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  @supports (animation-timeline: view()) {
+    .zeigt { animation: auftritt both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes auftritt { from { opacity: 0; transform: translateY(2.5rem); } }
+</style>
+</head>
+<body class="font-sans antialiased">
+<a href="#angebote" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-xl focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">Zum Inhalt</a>
+
+<header class="fixed inset-x-0 top-3 z-40 px-3">
+  <nav aria-label="Hauptnavigation" class="mx-auto flex max-w-6xl items-center gap-1.5 rounded-2xl border border-white/15 bg-[oklch(14%_.015_130)]/80 py-2 pl-5 pr-2 text-white shadow-2xl shadow-black/30 backdrop-blur-xl">
+    <a href="#angebote" class="mr-auto flex min-h-11 items-center font-display text-base font-black uppercase tracking-[.14em]">Muster <span class="text-brand">· Move</span></a>
+    <ul id="menue" class="hidden gap-1 text-sm font-semibold max-lg:absolute max-lg:inset-x-3 max-lg:top-full max-lg:mt-2 max-lg:flex-col max-lg:rounded-2xl max-lg:border max-lg:border-white/15 max-lg:bg-[oklch(16%_.015_130)] max-lg:p-3 max-lg:shadow-2xl lg:flex">
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/15 hover:text-brand" href="#angebote">Angebote</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/15 hover:text-brand" href="#plan">Wochenplan</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/15 hover:text-brand" href="#team">Trainer</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/15 hover:text-brand" href="#preise">Preise</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/15 hover:text-brand" href="#probetraining">Probetraining</a></li>
+    </ul>
+    <button id="thema" type="button" class="grid size-11 cursor-pointer place-items-center rounded-xl transition hover:bg-brand/15" aria-label="Helles oder dunkles Design umschalten">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button id="menue-knopf" type="button" class="grid size-11 cursor-pointer place-items-center rounded-xl transition hover:bg-brand/15 lg:hidden" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen oder schließen">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
+</header>
+
+<div class="korn held-flaeche relative flex min-h-svh items-end overflow-hidden text-white">
+  <div class="relative z-10 mx-auto w-full max-w-6xl px-5 pb-16 pt-36">
+    <p class="auftritt eyebrow !text-brand">Düsseldorf · Probetraining</p>
+    <h1 class="auftritt mt-5 max-w-4xl font-display text-[clamp(2.8rem,8vw,6.5rem)] font-black uppercase leading-[.92] tracking-tight [--d:.1s]">Komm vorbei und probier aus, <span class="text-brand">was zu dir passt.</span></h1>
+    <p class="auftritt mt-6 max-w-2xl text-lg text-white/85 [--d:.2s]">Kurse, Geräte und Betreuung in [PLATZHALTER: Stadtteil]. Such dir in den Beispielterminen unten einen freien Slot aus und sichere dir dein Probetraining — unverbindlich und kostenlos.</p>
+    <p class="auftritt mt-4 max-w-2xl text-sm text-white/65 [--d:.25s]">Auf dieser Seite stehen nur Beispieldaten. Es gibt keine Aussagen zu Körpermaßen, Gewichten oder Ergebnissen.</p>
+    <div class="auftritt mt-8 flex flex-wrap gap-3 [--d:.3s]">
+      <a href="#probetraining" class="btn">Probetraining sichern</a>
+      <a href="#plan" class="btn-ghost">Zum Wochenplan</a>
+    </div>
+  </div>
+</div>
+
+<main class="mx-auto max-w-6xl px-5">
+
+  <!-- Angebote und Kurse -->
+  <section id="angebote" aria-labelledby="angebote-titel" class="py-20 md:py-28">
+    <div class="zeigt">
+      <p class="eyebrow">Das Studio</p>
+      <h2 class="h2" id="angebote-titel">Angebote und Kurse</h2>
+      <p class="mt-4 text-muted">Beispielangebote eines Studios — Umfang und Zeiten frei anpassbar.</p>
+    </div>
+    <div class="zeigt mt-10 grid gap-4 md:grid-cols-3">
+      <article class="group relative overflow-hidden rounded-[1.4rem] border border-line border-t-4 border-t-brand bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-brand/20 md:col-span-2">
+        <span class="absolute -right-10 -top-10 size-36 rounded-full bg-brand-weich transition duration-500 group-hover:scale-150" aria-hidden="true"></span>
+        <h3 class="relative font-display text-2xl font-black uppercase tracking-tight">Kursraum</h3>
+        <p class="relative mt-2 max-w-lg text-muted">Gruppenkurse zu festen Zeiten: von entspannten Bewegungsstunden bis zu intensiven Intervallformaten. Der vollständige Plan steht weiter unten.</p>
+        <div class="relative mt-5 flex flex-wrap gap-2">
+          <span class="rounded-full bg-brand px-3 py-1 text-xs font-bold uppercase tracking-wide text-on-brand">Gruppenkurse</span>
+          <span class="rounded-full bg-brand-weich px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">Feste Zeiten</span>
+        </div>
+      </article>
+      <article class="group relative overflow-hidden rounded-[1.4rem] border border-line border-t-4 border-t-akzent bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-akzent/20">
+        <span class="absolute -right-10 -top-10 size-36 rounded-full bg-akzent/10 transition duration-500 group-hover:scale-150" aria-hidden="true"></span>
+        <h3 class="relative font-display text-2xl font-black uppercase tracking-tight">Gerätebereich</h3>
+        <p class="relative mt-2 text-muted">Kraft- und Ausdauergeräte mit Einführung beim ersten Besuch. Pläne für zuhause gibt es auf Wunsch dazu.</p>
+        <div class="relative mt-5 flex flex-wrap gap-2">
+          <span class="rounded-full bg-akzent px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">Einführung inklusive</span>
+          <span class="rounded-full bg-akzent/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ink">Betreuung vor Ort</span>
+        </div>
+      </article>
+      <article class="group relative overflow-hidden rounded-[1.4rem] border border-line bg-ink p-6 text-bg transition duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-black/25 md:col-span-3">
+        <h3 class="font-display text-2xl font-black uppercase tracking-tight">Personal-Training</h3>
+        <p class="mt-2 max-w-2xl opacity-85">Einzelsitzungen mit [PLATZHALTER] Trainer/in, nach Vereinbarung. Termine und Inhalte werden individuell abgesprochen.</p>
+        <div class="mt-5 flex flex-wrap gap-2">
+          <span class="rounded-full border border-current px-3 py-1 text-xs font-bold uppercase tracking-wide opacity-90">Einzeltermin</span>
+          <span class="rounded-full border border-current px-3 py-1 text-xs font-bold uppercase tracking-wide opacity-90">Nach Vereinbarung</span>
+        </div>
+      </article>
+    </div>
+    <div class="zeigt mt-4 grid gap-4 md:grid-cols-2">
+      <figure class="m-0 overflow-hidden rounded-[1.4rem] border border-line">
+        <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/fitness-studio.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Beispielbild: Blick in einen Trainingsraum mit Geräten" class="h-64 w-full object-cover transition duration-500 hover:scale-105">
+      </figure>
+      <figure class="m-0 overflow-hidden rounded-[1.4rem] border border-line">
+        <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/fitness-hanteln.webp" width="1280" height="851" loading="lazy" decoding="async" alt="Beispielbild: Hanteln im Gerätebereich" class="h-64 w-full object-cover transition duration-500 hover:scale-105">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Wochenplan -->
+  <section id="plan" aria-labelledby="plan-titel" class="pb-20 md:pb-28">
+    <div class="zeigt">
+      <p class="eyebrow">Beispieltermine</p>
+      <h2 class="h2" id="plan-titel">Wochenplan</h2>
+      <p class="mt-4 text-muted">Filtere die Tabelle nach Wochentag. Alle Kurse, Zeiten und Namen sind Beispieldaten.</p>
+    </div>
+    <div class="plan-steuer zeigt mt-8 flex flex-wrap gap-2" role="group" aria-label="Wochenplan nach Wochentag filtern">
+      <button type="button" data-tag="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-tag="Montag" aria-pressed="false">Mo</button>
+      <button type="button" data-tag="Dienstag" aria-pressed="false">Di</button>
+      <button type="button" data-tag="Mittwoch" aria-pressed="false">Mi</button>
+      <button type="button" data-tag="Donnerstag" aria-pressed="false">Do</button>
+      <button type="button" data-tag="Freitag" aria-pressed="false">Fr</button>
+      <button type="button" data-tag="Samstag" aria-pressed="false">Sa</button>
+      <button type="button" data-tag="Sonntag" aria-pressed="false">So</button>
+    </div>
+    <div class="tabelle-huell zeigt mt-4">
+      <table class="plan">
+        <caption class="sr-only">Wochenplan der Kurse, gefiltert nach Wochentag</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tag</th>
+            <th scope="col">Zeit</th>
+            <th scope="col">Kurs</th>
+            <th scope="col">Leitung</th>
+            <th scope="col">Ort</th>
+          </tr>
+        </thead>
+        <tbody id="plan-koerper"></tbody>
+      </table>
+      <p class="p-6 text-muted" id="plan-leer" hidden>Für diesen Wochentag ist kein Kurs eingetragen.</p>
+    </div>
+  </section>
+
+  <!-- Trainerteam -->
+  <section id="team" aria-labelledby="team-titel" class="pb-20 md:pb-28">
+    <div class="zeigt">
+      <p class="eyebrow">Menschen</p>
+      <h2 class="h2" id="team-titel">Trainerteam</h2>
+      <p class="mt-4 text-muted">Platzhalter — vor Veröffentlichung echte Namen, Lizenzen und Bilder einsetzen.</p>
+    </div>
+    <div class="zeigt mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand">
+        <div class="kopf-bild mx-auto mb-4" role="img" aria-label="Platzhalterbild: Trainer/in 1"></div>
+        <h3 class="font-display text-lg font-black uppercase tracking-tight">[PLATZHALTER] Name</h3>
+        <p class="mt-1 text-sm text-muted">[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+      <div class="rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand">
+        <div class="kopf-bild mx-auto mb-4" role="img" aria-label="Platzhalterbild: Trainer/in 2"></div>
+        <h3 class="font-display text-lg font-black uppercase tracking-tight">[PLATZHALTER] Name</h3>
+        <p class="mt-1 text-sm text-muted">[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+      <div class="rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand">
+        <div class="kopf-bild mx-auto mb-4" role="img" aria-label="Platzhalterbild: Trainer/in 3"></div>
+        <h3 class="font-display text-lg font-black uppercase tracking-tight">[PLATZHALTER] Name</h3>
+        <p class="mt-1 text-sm text-muted">[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+      <div class="rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand">
+        <div class="kopf-bild mx-auto mb-4" role="img" aria-label="Platzhalterbild: Trainer/in 4"></div>
+        <h3 class="font-display text-lg font-black uppercase tracking-tight">[PLATZHALTER] Name</h3>
+        <p class="mt-1 text-sm text-muted">[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preise -->
+  <section id="preise" aria-labelledby="preise-titel" class="pb-20 md:pb-28">
+    <div class="zeigt">
+      <p class="eyebrow">Konditionen</p>
+      <h2 class="h2" id="preise-titel">Preise</h2>
+      <p class="mt-4 text-muted">Alle Beträge sind Beispielwerte als Platzhalter — keine echten Konditionen.</p>
+    </div>
+    <div class="zeigt mt-8 overflow-x-auto rounded-[1.4rem] border border-line bg-surface">
+      <table class="w-full min-w-[30rem] border-collapse text-sm">
+        <caption class="sr-only">Preisliste mit Platzhalter-Beträgen</caption>
+        <thead>
+          <tr class="bg-brand-weich text-left">
+            <th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-[.08em] text-ink">Tarif</th>
+            <th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-[.08em] text-ink">Enthalten (Beispiel)</th>
+            <th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-[.08em] text-ink">Beispielwert</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-line">
+            <td class="px-4 py-3 font-bold">Tarif A — Kursraum</td>
+            <td class="px-4 py-3 text-muted">Gruppenkurse nach Plan</td>
+            <td class="px-4 py-3 font-bold tabular-nums">[PLATZHALTER] € / Monat</td>
+          </tr>
+          <tr class="border-t border-line">
+            <td class="px-4 py-3 font-bold">Tarif B — Kurs + Geräte</td>
+            <td class="px-4 py-3 text-muted">Gruppenkurse und Gerätebereich</td>
+            <td class="px-4 py-3 font-bold tabular-nums">[PLATZHALTER] € / Monat</td>
+          </tr>
+          <tr class="border-t border-line">
+            <td class="px-4 py-3 font-bold">Tarif C — Alles</td>
+            <td class="px-4 py-3 text-muted">Alle Bereiche, plus Personal-Training-Einheiten [PLATZHALTER]</td>
+            <td class="px-4 py-3 font-bold tabular-nums">[PLATZHALTER] € / Monat</td>
+          </tr>
+          <tr class="border-t border-line">
+            <td class="px-4 py-3 font-bold">Probetraining</td>
+            <td class="px-4 py-3 text-muted">Ein Termin nach Vereinbarung</td>
+            <td class="px-4 py-3 font-bold tabular-nums">kostenlos (Beispielwert)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="border-t border-line bg-bg p-4 text-sm text-muted">Hinweis: Vertragslaufzeiten, Kündigungsfristen und Ermäßigungen sind hier bewusst nicht angegeben. Vor Veröffentlichung echte Konditionen eintragen und rechtlich prüfen lassen.</p>
+    </div>
+  </section>
+
+  <!-- Fragen und Antworten -->
+  <section id="fragen" aria-labelledby="fragen-titel" class="pb-20 md:pb-28">
+    <div class="zeigt">
+      <p class="eyebrow">Gut zu wissen</p>
+      <h2 class="h2" id="fragen-titel">Fragen und Antworten</h2>
+    </div>
+    <div class="zeigt mt-8 grid gap-3 lg:grid-cols-2">
+      <details class="faq">
+        <summary>Wie läuft ein Probetraining ab?</summary>
+        <p class="mt-2 text-sm text-muted">Du meldest dich über das Formular unten, wir schlagen Termine vor. Beim Termin gibt es eine kurze Einführung und danach ein Probetraining im gewünschten Kurs oder Gerätebereich.</p>
+      </details>
+      <details class="faq">
+        <summary>Was soll ich mitbringen?</summary>
+        <p class="mt-2 text-sm text-muted">Sportkleidung, Handtuch und ein Getränk. Alles Weitere besprechen wir vor Ort.</p>
+      </details>
+      <details class="faq">
+        <summary>Brauche ich Vorerfahrung?</summary>
+        <p class="mt-2 text-sm text-muted">Nein. In jedem Beispielkurs gibt es Einstiegsformate; die Kursleitung bespricht im Termin, was passt.</p>
+      </details>
+      <details class="faq">
+        <summary>Sind die Kurse verbindlich gebucht?</summary>
+        <p class="mt-2 text-sm text-muted">In dieser Vorlage nicht — das Formular ist eine Demo und sendet nichts. Im echten Betrieb steht hier, wie Kursplätze gebucht und freigehalten werden.</p>
+      </details>
+      <details class="faq lg:col-span-2">
+        <summary>Gibt es Angaben zu Ergebnissen oder Gewichten?</summary>
+        <p class="mt-2 text-sm text-muted">Bewusst nein. Diese Seite macht keine Aussagen über Körpermaße, Gewichtsverläufe oder Trainingsergebnisse. Solche Versprechen gehören nicht auf eine seriöse Studioseite.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Probetraining -->
+  <section id="probetraining" aria-labelledby="probetraining-titel" class="pb-20 md:pb-28">
+    <div class="formular-bereich zeigt rounded-[2rem] bg-ink px-5 py-10 text-bg md:px-10 md:py-14">
+      <p class="eyebrow">Unverbindlich</p>
+      <h2 class="h2" id="probetraining-titel">Probetraining anfragen</h2>
+      <p class="mt-4 opacity-80">Demo-Formular: Es wird nur lokal geprüft und nichts gesendet oder gespeichert.</p>
+      <form id="probetraining-formular" class="formular-grid mt-6 grid gap-4 md:grid-cols-2" novalidate>
+        <div class="feld" id="feld-name">
+          <label class="feld-label" for="p-name">Vor- und Nachname</label>
+          <input type="text" id="p-name" name="name" autocomplete="name" required aria-describedby="fehler-p-name">
+          <p class="fehler" id="fehler-p-name">Bitte gib deinen Namen an.</p>
+        </div>
+        <div class="feld" id="feld-email">
+          <label class="feld-label" for="p-email">E-Mail-Adresse</label>
+          <input type="email" id="p-email" name="email" autocomplete="email" required aria-describedby="fehler-p-email">
+          <p class="fehler" id="fehler-p-email">Bitte gib eine gültige E-Mail-Adresse an (z. B. name@beispiel.de).</p>
+        </div>
+        <div class="feld" id="feld-tag">
+          <label class="feld-label" for="p-tag">Bevorzugter Wochentag</label>
+          <select id="p-tag" name="tag" required aria-describedby="fehler-p-tag">
+            <option value="">Bitte wählen …</option>
+            <option>Montag</option><option>Dienstag</option><option>Mittwoch</option>
+            <option>Donnerstag</option><option>Freitag</option><option>Samstag</option><option>Sonntag</option>
+          </select>
+          <p class="fehler" id="fehler-p-tag">Bitte wähle einen Wochentag.</p>
+        </div>
+        <div class="feld" id="feld-format">
+          <label class="feld-label" for="p-format">Interesse an</label>
+          <select id="p-format" name="format" required aria-describedby="fehler-p-format">
+            <option value="">Bitte wählen …</option>
+            <option>Gruppenkurs (Beispielkurs aus dem Plan)</option>
+            <option>Gerätebereich</option>
+            <option>Personal-Training</option>
+            <option>Noch offen</option>
+          </select>
+          <p class="fehler" id="fehler-p-format">Bitte wähle ein Format.</p>
+        </div>
+        <div class="feld ganz md:col-span-2" id="feld-nachricht">
+          <label class="feld-label" for="p-nachricht">Nachricht (optional)</label>
+          <textarea id="p-nachricht" name="nachricht" rows="3" maxlength="400" placeholder="Zeitfenster, Fragen, Hinweise …"></textarea>
+        </div>
+        <div class="feld ganz md:col-span-2" id="feld-zustimmung">
+          <label class="einwilligung flex items-start gap-3" for="p-zustimmung">
+            <input type="checkbox" id="p-zustimmung" required aria-describedby="fehler-p-zustimmung" class="mt-1 shrink-0">
+            <span>Ich habe die [PLATZHALTER: Datenschutzerklärung] gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung dieser Anfrage genutzt werden.</span>
+          </label>
+          <p class="fehler" id="fehler-p-zustimmung">Bitte bestätige die Einwilligung.</p>
+        </div>
+        <div class="ganz md:col-span-2">
+          <button type="submit" class="btn !bg-akzent !text-white hover:!shadow-akzent/40">Probetraining anfragen</button>
+        </div>
+        <div class="ganz bestätigung md:col-span-2" id="p-bestätigung" role="status">
+          <strong>Demo: nichts wurde gesendet.</strong><br>
+          Deine Angaben wurden nur lokal geprüft:
+          <span id="p-bestätigung-text"></span>
+          Später würde hier die Übergabe an einen Server erfolgen — im Quelltext ist die Stelle als Kommentar markiert.
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="border-t-4 border-brand px-5 py-10 text-center text-sm text-muted">
+  <p>Muster GmbH · [PLATZHALTER] Anschrift, Düsseldorf — Vorlage mit Beispieldaten</p>
+  <p class="mt-1">Telefon: [Telefonnummer] · E-Mail: [E-Mail-Adresse]</p>
+  <p class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+    <button type="button" data-dialog="dialog-impressum" class="link-knopf">Impressum</button>·
+    <button type="button" data-dialog="dialog-datenschutz" class="link-knopf">Datenschutz</button>·
+    <button type="button" data-dialog="dialog-cookies" class="link-knopf">Cookie-Hinweis</button>
+  </p>
+</footer>
+
+<dialog id="dialog-impressum" aria-labelledby="fit-impressum-titel">
+  <h2 id="fit-impressum-titel" class="font-display text-2xl font-black uppercase tracking-tight">Impressum (Platzhalter)</h2>
+  <p class="mt-3 text-muted">[PLATZHALTER] Firmenname, Rechtsform, Anschrift, Vertretung, Kontakt, Registereintrag, Aufsichtsbehörde (falls vorhanden), Umsatzsteuer-ID. Vor Veröffentlichung ausfüllen.</p>
+  <p class="mt-2 text-muted">Diese Seite ist eine Vorlage mit Beispieldaten; Studio, Kurse, Zeiten und Preise sind erfunden.</p>
+  <div class="mt-5 text-right"><button type="button" class="btn" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-datenschutz" aria-labelledby="fit-datenschutz-titel">
+  <h2 id="fit-datenschutz-titel" class="font-display text-2xl font-black uppercase tracking-tight">Datenschutz (Platzhalter)</h2>
+  <p class="mt-3 text-muted">[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen, Speicherdauer, Betroffenenrechte. Vor Veröffentlichung durch echten Text ersetzen.</p>
+  <p class="mt-2 text-muted">Diese Demo sendet nichts, speichert nichts, setzt keine Cookies und enthält keine Tracker.</p>
+  <div class="mt-5 text-right"><button type="button" class="btn" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-cookies" aria-labelledby="fit-cookie-titel">
+  <h2 id="fit-cookie-titel" class="font-display text-2xl font-black uppercase tracking-tight">Cookie-Hinweis (Platzhalter)</h2>
+  <p class="mt-3 text-muted">[PLATZHALTER] In einer echten Seite steht hier, welche Cookies oder lokalen Speicher gesetzt werden und warum. Diese Vorlage setzt keine Cookies und lädt keine externen Dienste.</p>
+  <div class="mt-5 text-right"><button type="button" class="btn" data-schliessen>Schließen</button></div>
+</dialog>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Wochenplan als JavaScript-Objekt — Beispieldaten,
+   leicht austauschbar. Nach Wochentag filterbar.
+   ============================================================ */
+var WOCHENPLAN = [
+  { tag: "Montag", zeit: "07:00–08:00", kurs: "Morgenkreis", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Montag", zeit: "18:00–19:00", kurs: "Kraftwerkstatt", leitung: "[PLATZHALTER]", ort: "Gerätebereich" },
+  { tag: "Montag", zeit: "19:15–20:15", kurs: "Rücken bewusst", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Dienstag", zeit: "17:30–18:30", kurs: "Step & Rhythmus", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Dienstag", zeit: "19:00–20:00", kurs: "Intervall Duo", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Mittwoch", zeit: "07:00–08:00", kurs: "Morgenkreis", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Mittwoch", zeit: "18:00–19:00", kurs: "Beweglich bleiben", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Mittwoch", zeit: "19:15–20:15", kurs: "Kraftwerkstatt", leitung: "[PLATZHALTER]", ort: "Gerätebereich" },
+  { tag: "Donnerstag", zeit: "17:30–18:30", kurs: "Zirkel 30", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Donnerstag", zeit: "19:00–20:00", kurs: "Ausdauer abends", leitung: "[PLATZHALTER]", ort: "Gerätebereich" },
+  { tag: "Freitag", zeit: "16:30–17:30", kurs: "Jugendstunde (12–16 J.)", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Freitag", zeit: "18:00–19:00", kurs: "Step & Rhythmus", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Samstag", zeit: "09:30–10:30", kurs: "Wochenendzirkel", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Samstag", zeit: "10:45–11:45", kurs: "Beweglich bleiben", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Sonntag", zeit: "10:00–11:00", kurs: "Ruhig starten", leitung: "[PLATZHALTER]", ort: "Kursraum 1" }
+];
+
+var aktuellerTag = "alle";
+
+function bauePlan() {
+  var koerper = document.getElementById("plan-koerper");
+  koerper.textContent = "";
+  var liste = WOCHENPLAN.filter(function (eintrag) {
+    return aktuellerTag === "alle" || eintrag.tag === aktuellerTag;
+  });
+  document.getElementById("plan-leer").hidden = liste.length > 0;
+
+  liste.forEach(function (eintrag) {
+    var zeile = document.createElement("tr");
+    [
+      eintrag.tag, eintrag.zeit, eintrag.kurs, eintrag.leitung, eintrag.ort
+    ].forEach(function (text, spalte) {
+      var zelle = document.createElement("td");
+      if (spalte === 1) { zelle.className = "zeit"; }
+      zelle.textContent = text;
+      zeile.appendChild(zelle);
+    });
+    koerper.appendChild(zeile);
+  });
+}
+
+/* Tagesfilter */
+document.querySelectorAll(".plan-steuer button").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    document.querySelectorAll(".plan-steuer button").forEach(function (anderer) {
+      anderer.setAttribute("aria-pressed", "false");
+    });
+    knopf.setAttribute("aria-pressed", "true");
+    aktuellerTag = knopf.dataset.tag;
+    bauePlan();
+  });
+});
+
+/* Probetraining-Kursliste mit Plan verknüpfen: Beispielkurse in das Formularfeld einfügen */
+function fuelleKursOptionen() {
+  var select = document.getElementById("p-format");
+  var gesehen = {};
+  WOCHENPLAN.forEach(function (eintrag) {
+    if (!gesehen[eintrag.kurs]) {
+      gesehen[eintrag.kurs] = true;
+      var option = document.createElement("option");
+      option.textContent = "Gruppenkurs: " + eintrag.kurs;
+      select.appendChild(option);
+    }
+  });
+}
+
+/* ---------- Formular (Demo, sendet nichts) ---------- */
+function feldPruefen(feldId, fehlerId, ok) {
+  document.getElementById(feldId).classList.toggle("ungueltig", !ok);
+  document.getElementById(fehlerId).style.display = ok ? "none" : "block";
+  return ok;
+}
+document.getElementById("probetraining-formular").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("p-name").value.trim();
+  var email = document.getElementById("p-email").value.trim();
+  var tag = document.getElementById("p-tag").value;
+  var format = document.getElementById("p-format").value;
+  var zustimmung = document.getElementById("p-zustimmung").checked;
+  var emailMuster = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var ok = true;
+  ok = feldPruefen("feld-name", "fehler-p-name", name.length >= 2) && ok;
+  ok = feldPruefen("feld-email", "fehler-p-email", emailMuster.test(email)) && ok;
+  ok = feldPruefen("feld-tag", "fehler-p-tag", tag !== "") && ok;
+  ok = feldPruefen("feld-format", "fehler-p-format", format !== "") && ok;
+  ok = feldPruefen("feld-zustimmung", "fehler-p-zustimmung", zustimmung) && ok;
+
+  var box = document.getElementById("p-bestätigung");
+  if (!ok) {
+    box.classList.remove("zeigen");
+    var erstesFehlerfeld = document.querySelector(".formular-grid .feld.ungueltig input," +
+      " .formular-grid .feld.ungueltig select");
+    if (erstesFehlerfeld) { erstesFehlerfeld.focus(); }
+    return;
+  }
+  var nachricht = document.getElementById("p-nachricht").value.trim();
+  document.getElementById("p-bestätigung-text").textContent =
+    " Name: " + name + " · E-Mail: " + email + " · Tag: " + tag + " · Format: " + format +
+    (nachricht ? " · Nachricht: „" + nachricht + "“" : "") + ".";
+  box.classList.add("zeigen");
+
+  /* HIER SPÄTER: Anfrage an Server übergeben (noch nicht angebunden). */
+});
+/* Fehleranzeige zurücknehmen, sobald nachgebessert wird */
+[["p-name", "feld-name", "fehler-p-name"],
+ ["p-email", "feld-email", "fehler-p-email"],
+ ["p-tag", "feld-tag", "fehler-p-tag"],
+ ["p-format", "feld-format", "fehler-p-format"]].forEach(function (dreiklang) {
+  document.getElementById(dreiklang[0]).addEventListener("input", function () {
+    feldPruefen(dreiklang[1], dreiklang[2], true);
+  });
+});
+document.getElementById("p-zustimmung").addEventListener("change", function () {
+  feldPruefen("feld-zustimmung", "fehler-p-zustimmung", true);
+});
+
+/* ---------- Dialoge ---------- */
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dlg = document.getElementById(knopf.dataset.dialog);
+    if (dlg && typeof dlg.showModal === "function") { dlg.showModal(); }
+  });
+});
+document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    knopf.closest("dialog").close();
+  });
+});
+
+/* ---------- Start ---------- */
+bauePlan();
+fuelleKursOptionen();
+</script>
+
+<script>
+"use strict";
+// Ergänzung unter dem Original-Script (das Original-Script selbst wurde nicht geändert):
+// Hell/Dunkel-Umschalter (#thema) und mobiles Menü (#menue-knopf) für das neue Design.
+document.getElementById("thema").addEventListener("click", function () {
+  var wurzel = document.documentElement;
+  var dunkel = wurzel.style.colorScheme ? wurzel.style.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  wurzel.style.colorScheme = dunkel ? "light" : "dark";
+});
+var menue = document.getElementById("menue"), menueKnopf = document.getElementById("menue-knopf");
+function menueSetzen(auf) {
+  menue.classList.toggle("hidden", !auf);
+  menueKnopf.setAttribute("aria-expanded", String(auf));
+}
+menueKnopf.addEventListener("click", function () { menueSetzen(menueKnopf.getAttribute("aria-expanded") !== "true"); });
+menue.addEventListener("click", function () { menueSetzen(false); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") menueSetzen(false); });
+</script>
+</body>
+</html>

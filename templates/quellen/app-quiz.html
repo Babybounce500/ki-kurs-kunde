@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<!-- Framework: Bulma 1 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp — Quiz „KI im Alltag“ mit Auswertung und Lernkarten</title>
+<meta name="description" content="Vorlage: Quiz mit 12 Beispielfragen zu KI im Alltag, Einfach- und Mehrfachauswahl, sofortiger Rückmeldung, Auswertung, Wiederholung falscher Fragen und Lernkarten-Modus nach dem Leitner-System.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css">
+<style>
+/* ── Eigene Farbwelt: Fuchsia auf hellem Flieder (hell) / auf Tinte (dunkel); Limette = Erfolg ── */
+:root{
+  --prim:oklch(48% .2 335); --prim-aktiv:oklch(55% .21 335); --prim-flaeche:oklch(93% .04 335); --prim-text:oklch(40% .17 335);
+  --text:oklch(24% .03 330); --text-2:oklch(45% .03 330);
+  --grund:oklch(96.5% .012 330); --flaeche:oklch(100% 0 0); --linie:oklch(87% .02 330);
+  --ok:oklch(45% .13 150); --ok-flaeche:oklch(94% .06 150);
+  --fehler:oklch(48% .19 25); --fehler-flaeche:oklch(95% .03 25);
+  --fokus:oklch(48% .2 335);
+  color-scheme:light;
+}
+html[data-theme=dark]{
+  --prim:oklch(75% .14 335); --prim-aktiv:oklch(82% .12 335); --prim-flaeche:oklch(30% .06 335); --prim-text:oklch(82% .1 335);
+  --text:oklch(93% .012 330); --text-2:oklch(70% .02 330);
+  --grund:oklch(17% .025 330); --flaeche:oklch(22% .03 330); --linie:oklch(33% .04 330);
+  --ok:oklch(80% .14 150); --ok-flaeche:oklch(28% .06 150);
+  --fehler:oklch(75% .12 25); --fehler-flaeche:oklch(30% .06 25);
+  --fokus:oklch(80% .12 335);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--grund);color:var(--text);line-height:1.55;font-size:.95rem;min-height:100svh;display:flex;flex-direction:column}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--prim);color:#fff;padding:.7rem 1rem;z-index:30;border-radius:0 0 .6rem 0;min-height:44px}
+html[data-theme=dark] .skip{color:oklch(18% .04 335)}
+.skip:focus{left:.5rem;top:.5rem}
+
+/* ── Kopf: kompakte App-Leiste ── */
+.kopf{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--flaeche) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.kopf-innen{max-width:36rem;margin:0 auto;padding:.7rem 1rem;display:flex;align-items:center;gap:.8rem}
+.kopf-titel{flex:1;min-width:0}
+.kopf h1{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kopf p{margin:.1rem 0 0;font-size:.8rem;color:var(--text-2)}
+.kopf .abzeichen{width:2.6rem;height:2.6rem;flex:none;border-radius:.8rem;background:linear-gradient(135deg,var(--prim),oklch(60% .18 300));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem}
+html[data-theme=dark] .kopf .abzeichen{color:oklch(18% .04 335)}
+.thema-knopf{font:inherit;font-size:1.05rem;line-height:1;width:2.75rem;height:2.75rem;flex:none;display:grid;place-items:center;border:1.5px solid var(--linie);border-radius:.8rem;background:var(--flaeche);color:var(--text);cursor:pointer;transition:transform .2s}
+.thema-knopf:hover{transform:rotate(-18deg);border-color:var(--prim)}
+
+/* ── Moduswahl: Segment-Kontrolle ── */
+.moduswahl{max-width:36rem;margin:1rem auto 0;padding:0 1rem;display:grid;grid-template-columns:1fr 1fr;gap:.4rem;background:var(--flaeche);border:1.5px solid var(--linie);border-radius:1rem;padding:.35rem}
+.modus{background:transparent;border:0;border-radius:.75rem;padding:.6rem .7rem;min-height:48px;cursor:pointer;font:inherit;color:var(--text-2);text-align:center}
+.modus h2{margin:0 0 .1rem;font-size:.95rem;font-weight:800;color:inherit}
+.modus p{margin:0;font-size:.75rem;line-height:1.35}
+.modus:hover{color:var(--text)}
+.modus[aria-pressed="true"]{background:var(--prim-flaeche);color:var(--prim-text)}
+.modus[aria-pressed="true"] h2{color:var(--prim-text)}
+
+/* ── Bühne ── */
+.buehne{max-width:36rem;width:100%;margin:0 auto;padding:.9rem 1rem 1.5rem;flex:1}
+.meldung{text-align:center;font-weight:700;min-height:1.4rem;margin:.3rem 0 .6rem;font-size:.88rem;color:var(--prim-text)}
+
+/* Script erzeugt die gesamte UI in #inhalt — alle Klassen hier gestylt */
+.karte-quiz{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:1.1rem;padding:1.15rem;box-shadow:0 10px 30px -22px oklch(30% .1 330 / .6)}
+.karte-quiz h2{margin:.1rem 0 .8rem;font-size:1.2rem;font-weight:800}
+.fortschritt{display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem}
+.fortschritt .spur{flex:1;height:.6rem;background:var(--grund);border:1px solid var(--linie);border-radius:999px;overflow:hidden}
+.fortschritt .fuellung{height:100%;background:linear-gradient(90deg,var(--prim),oklch(60% .18 300));width:0;transition:width .25s}
+.fortschritt .stand{font-size:.78rem;color:var(--text-2);font-variant-numeric:tabular-nums;flex:none;font-weight:600}
+.frage-typ{display:inline-block;background:var(--prim-flaeche);color:var(--prim-text);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em;border-radius:999px;padding:.2rem .7rem;margin-bottom:.5rem}
+.frage{font-size:1.05rem;font-weight:700;margin:.2rem 0 .9rem;line-height:1.4}
+.antwort{display:flex;gap:.6rem;align-items:flex-start;padding:.7rem .85rem;min-height:44px;border:1.5px solid var(--linie);border-radius:.8rem;margin-bottom:.5rem;cursor:pointer;transition:border-color .15s,background .15s}
+.antwort:hover{border-color:var(--prim)}
+.antwort:has(input:focus-visible){outline:3px solid var(--fokus);outline-offset:2px}
+.antwort input{margin-top:.2rem;width:1.1rem;height:1.1rem;flex:none;accent-color:var(--prim)}
+.antwort.richtig-gewaehlt{border-color:var(--ok);background:var(--ok-flaeche)}
+.antwort.falsch-gewaehlt{border-color:var(--fehler);background:var(--fehler-flaeche)}
+.antwort.richtige-loesung{border-color:var(--ok);border-style:dashed}
+.knoepfe{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.knopf{font:inherit;font-weight:700;border:1.5px solid var(--linie);border-radius:999px;padding:.65rem 1.3rem;min-height:44px;background:var(--flaeche);color:var(--text);cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.knopf:hover{border-color:var(--prim)}
+.knopf.primaer{background:var(--prim);border-color:var(--prim);color:#fff}
+html[data-theme=dark] .knopf.primaer{color:oklch(18% .04 335)}
+.knopf.primaer:hover{background:var(--prim-aktiv);border-color:var(--prim-aktiv)}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+
+/* Rückmeldung */
+.rueckmeldung{border-radius:.8rem;padding:.75rem .9rem;margin-top:1rem;font-size:.9rem}
+.rueckmeldung.ok{border:2px solid var(--ok);background:var(--ok-flaeche)}
+.rueckmeldung.nein{border:2px solid var(--fehler);background:var(--fehler-flaeche)}
+.rueckmeldung .urteil{font-weight:800;display:block;margin-bottom:.2rem}
+.rueckmeldung.ok .urteil{color:var(--ok)}
+.rueckmeldung.nein .urteil{color:var(--fehler)}
+
+/* Auswertung */
+.auswertung-kreis{width:9rem;height:9rem;border-radius:50%;background:conic-gradient(var(--prim) calc(var(--anteil) * 1%),var(--linie) 0);display:grid;place-items:center;margin:0 auto 1rem}
+.auswertung-kreis .innen{width:7rem;height:7rem;border-radius:50%;background:var(--flaeche);display:grid;place-items:center;text-align:center}
+.auswertung-kreis .punktzahl{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.auswertung-kreis .klein{font-size:.72rem;color:var(--text-2)}
+.auswertung-liste{list-style:none;margin:1rem 0 0;padding:0}
+.auswertung-liste li{padding:.55rem .2rem;border-bottom:1px dashed var(--linie);display:flex;gap:.55rem;align-items:flex-start;font-size:.9rem}
+.auswertung-liste .zeichen{flex:none;font-weight:800}
+.auswertung-liste .zeichen.ok{color:var(--ok)}
+.auswertung-liste .zeichen.nein{color:var(--fehler)}
+
+/* Lernkarten */
+.lernkarte{background:linear-gradient(var(--flaeche),var(--flaeche)) padding-box,linear-gradient(135deg,var(--prim),oklch(60% .18 300)) border-box;border:2px solid transparent;border-radius:1.1rem;min-height:13rem;padding:1.3rem;display:grid;place-items:center;text-align:center;position:relative}
+.lernkarte .box-tag{position:absolute;top:.65rem;right:.85rem;font-size:.72rem;font-weight:800;color:var(--prim-text);background:var(--prim-flaeche);border-radius:999px;padding:.15rem .6rem}
+.lernkarte .inhalt{font-size:1rem;max-width:26rem}
+.lernkarte .inhalt .seite{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--text-2);display:block;margin-bottom:.5rem;font-weight:700}
+.selbst-bewertung{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:.2rem}
+.boxlegende{font-size:.78rem;color:var(--text-2);text-align:center;margin:.7rem 0 0}
+
+/* Fuß */
+.fuss{padding:1rem 1rem 2.2rem;text-align:center;color:var(--text-2);font-size:.82rem}
+.fuss .beispieldaten{display:block;font-weight:700;color:var(--text);margin-bottom:.2rem}
+details.info{max-width:36rem;margin:.9rem auto 0;text-align:left;background:var(--flaeche);border:1.5px solid var(--linie);border-radius:.9rem;padding:.8rem 1rem}
+details.info summary{font-weight:700;cursor:pointer;padding:.3rem 0;min-height:44px}
+details.info li{margin:.35rem 0;font-size:.86rem}
+
+@media(max-width:420px){
+  .moduswahl{grid-template-columns:1fr}
+  .auswertung-kreis{width:8rem;height:8rem}
+  .auswertung-kreis .innen{width:6.2rem;height:6.2rem}
+}
+
+/* Bewegung aus bei reduzierter Bewegung */
+@media(prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#buehne">Direkt zum Quiz</a>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <span class="abzeichen" aria-hidden="true">?</span>
+    <div class="kopf-titel">
+      <h1>Quiz: KI im Alltag</h1>
+      <p>12 Beispielfragen · Lernkarten mit Leitner-System · alles nur in deinem Browser</p>
+    </div>
+    <button id="thema" class="thema-knopf" type="button" aria-label="Hell oder dunkel umschalten">◐</button>
+  </div>
+</header>
+
+<div class="moduswahl" role="group" aria-label="Modus wählen">
+  <button type="button" class="modus" id="modus-quiz" aria-pressed="true">
+    <h2>Quiz-Modus</h2>
+    <p>12 Fragen, sofortige Rückmeldung, Auswertung am Ende</p>
+  </button>
+  <button type="button" class="modus" id="modus-karten" aria-pressed="false">
+    <h2>Lernkarten-Modus</h2>
+    <p>Umdrehen und selbst bewerten — Leitner-System mit 5 Boxen</p>
+  </button>
+</div>
+
+<main class="buehne" id="buehne">
+  <p class="meldung" id="meldung" role="status"></p>
+  <div id="inhalt" aria-live="polite"></div>
+</main>
+
+<footer class="fuss">
+  <span class="beispieldaten">Vorlage mit Beispieldaten</span>
+  Alle Fragen und Erklärungen sind erfundene Übungsdaten. Ergebnisse und Lernstand liegen nur lokal in deinem Browser.
+  <details class="info">
+    <summary>So funktioniert der Lernkarten-Modus (Leitner-System)</summary>
+    <ul>
+      <li>Jede Karte liegt in einer Box von 1 bis 5. Box 1 = unsicher, Box 5 = sicher.</li>
+      <li>Bewertest du eine Karte mit „Gewusst“, wandert sie eine Box nach oben; mit „Nicht gewusst“ zurück in Box 1.</li>
+      <li>Jede Runde nimmt zuerst die Karten aus der niedrigsten Box — so siehst du Schwieriges öfter.</li>
+      <li>Der Lernstand bleibt gespeichert (localStorage). In privaten Fenstern kann das Speichern blockiert sein.</li>
+    </ul>
+  </details>
+</footer>
+
+<script>
+"use strict";
+/* =========================================================
+   ABSCHNITT 1: 12 Beispielfragen zu KI im Alltag
+   (erfunden, leicht austauschbar)
+   mehrfach: true = Mehrfachauswahl, richtig = Index-Liste
+   ========================================================= */
+const FRAGEN = [
+  { id: "q1", mehrfach: false,
+    frage: "Was bedeutet „KI“ in diesem Quiz?",
+    antworten: ["Künstliche Intelligenz", "Kabelgebundene Internetanbindung", "Automatische Informatik"],
+    richtig: [0],
+    erklaerung: "KI steht für Künstliche Intelligenz: Programme, die Muster erkennen und daraus Vorschläge oder Entscheidungen ableiten." },
+  { id: "q2", mehrfach: false,
+    frage: "Ein Sprachassistent versteht deinen Wunsch „Licht an“. Was passiert typischerweise zuerst?",
+    antworten: ["Die Aufnahme wird in Text umgewandelt", "Das Licht blinkt zur Bestätigung", "Ein Update wird geladen"],
+    richtig: [0],
+    erklaerung: "Zuerst wird Sprache erkannt und in Text umgesetzt, danach wird der Befehl an das Gerät weitergegeben." },
+  { id: "q3", mehrfach: true,
+    frage: "Welche Angaben solltest du vorsichtig mit KI-Chatbots teilen? (Mehrere Antworten richtig)",
+    antworten: ["Adresse und Telefonnummer", "Passwörter", "Hobby und Lieblingsfilm", "Bankdaten"],
+    richtig: [0, 1, 3],
+    erklaerung: "Persönliche Daten wie Adresse, Passwörter und Bankdaten gehören nicht in Chatbots. Nach dem Gespräch weißt du nicht sicher, wo die Daten landen." },
+  { id: "q4", mehrfach: false,
+    frage: "Warum kann ein KI-Bildprogramm plausibel aussehende Fehler enthalten?",
+    antworten: ["Weil es Muster aus Trainingsbildern neu zusammensetzt statt Fakten zu prüfen", "Weil Bilder im Internet immer falsch sind", "Weil KI-Bilder absichtlich Fehler eingebaut bekommen"],
+    richtig: [0],
+    erklaerung: "Bild-KI erzeugt neue Bilder aus gelernten Mustern. Ob etwas realistisch korrekt ist, prüft sie nicht — deshalb sechs Finger oder seltsame Schriften." },
+  { id: "q5", mehrfach: false,
+    frage: "Du liest online: „Neue KI löst 99 % aller Prüfungen“. Was ist ein vernünftiger nächster Schritt?",
+    antworten: ["Nach der Quelle und dem Vergleich suchen", "Die Zahl weitererzählen", "Die App sofort kaufen"],
+    richtig: [0],
+    erklaerung: "Große Zahlen brauchen eine Quelle: Wer hat geprüft, welche Prüfungen, wer hat die Studie bezahlt? Erst dann einordnen." },
+  { id: "q6", mehrfach: true,
+    frage: "Wobei hilft KI im Alltag heute oft gut? (Mehrere Antworten richtig)",
+    antworten: ["Texte zusammenfassen", "Vorschläge beim Formulieren", "Rechtlich verbindliche Auskünfte garantieren", "Übersetzungen als ersten Entwurf"],
+    richtig: [0, 1, 3],
+    erklaerung: "Zusammenfassen, Formulieren und Übersetzen sind Stärken. Rechtlich verbindliche Auskünfte kann KI nicht garantieren — dafür sind Fachleute nötig." },
+  { id: "q7", mehrfach: false,
+    frage: "Was ist ein „Trainingsdatum“ in einfachen Worten?",
+    antworten: ["Ein Termin, an dem die KI fit gemacht wird", "Ein Beispiel, von dem die KI beim Lernen Muster ableitet", "Ein Backup des Internets"],
+    richtig: [1],
+    erklaerung: "Trainingsdaten sind Beispiele (Texte, Bilder, Töne), aus denen das Programm Muster ableitet. Die Qualität der Beispiele prägt das Ergebnis." },
+  { id: "q8", mehrfach: false,
+    frage: "Eine automatische Bewerbervorauswahl lehnt alle Bewerbungen mit Lücken im Lebenslauf ab. Wie nennt man dieses Problem?",
+    antworten: ["Verzerrung (Bias) durch die Trainingsdaten", "Datensparsamkeit", "Energiesparmodus"],
+    richtig: [0],
+    erklaerung: "Wenn die Beispiele Vorurteile enthalten, übernimmt das Programm sie. Das nennt man Verzerrung oder Bias." },
+  { id: "q9", mehrfach: false,
+    frage: "Dein KI-Textassistent erfindet eine Quelle mit erfundener Seitenzahl. Wie nennt man das?",
+    antworten: ["Halluzination", "Synchronisation", "Kalibrierung"],
+    richtig: [0],
+    erklaerung: "Wenn KI überzeugend klingende, aber falsche Inhalte erzeugt, spricht man von Halluzination. Deshalb immer prüfen, woher eine Angabe kommt." },
+  { id: "q10", mehrfach: true,
+    frage: "Welche Angaben gehören in eine gute Anfrage („Prompt“) an eine KI? (Mehrere Antworten richtig)",
+    antworten: ["Thema und Ziel", "Zielgruppe und Länge", "Eine Garantie für Richtigkeit", "Gewünschte Form (z. B. Liste)"],
+    richtig: [0, 1, 3],
+    erklaerung: "Je klarer Thema, Ziel, Zielgruppe und Form beschrieben sind, desto brauchbarer das Ergebnis. Richtigkeit garantieren kann kein Prompt." },
+  { id: "q11", mehrfach: false,
+    frage: "Warum lohnt es sich, KI-Ergebnisse mit einer zweiten Quelle zu vergleichen?",
+    antworten: ["Weil KI-Ergebnisse überzeugend klingen können, auch wenn sie falsch sind", "Weil zwei Quellen immer doppelt so schnell sind", "Weil KI ohne Vergleich nichts anzeigt"],
+    richtig: [0],
+    erklaerung: "Flüssiger Stil ist kein Beweis für Richtigkeit. Ein Vergleich mit einer zweiten, unabhängigen Quelle entlarvt die meisten Fehler." },
+  { id: "q12", mehrfach: false,
+    frage: "Welche Einstellung ist im Umgang mit KI am gesündesten?",
+    antworten: ["Als hilfreiches Werkzeug nutzen und Ergebnisse prüfen", "Alles blind übernehmen, weil KI schneller ist", "KI komplett meiden, auch für einfache Aufgaben"],
+    richtig: [0],
+    erklaerung: "KI als Werkzeug mit eigener Endprüfung verbindet Tempo mit Sicherheit — weder blinder Glaube noch Verzicht sind nötig." }
+];
+
+/* =========================================================
+   ABSCHNITT 2: localStorage-Helfer
+   ========================================================= */
+function lade(key, ersatz){
+  try {
+    const roh = localStorage.getItem(key);
+    return roh ? JSON.parse(roh) : ersatz;
+  } catch (e) {
+    return ersatz;
+  }
+}
+function speichere(key, wert){
+  try {
+    localStorage.setItem(key, JSON.stringify(wert));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function melde(text){
+  document.getElementById("meldung").textContent = text;
+}
+function veraendert(){
+  if (!speichere("quiz-stand", stand)) melde("Achtung: Speichern im Browser nicht möglich — der Lernstand geht beim Schließen verloren.");
+}
+
+/* =========================================================
+   ABSCHNITT 3: Zustand
+   ========================================================= */
+let stand = lade("quiz-stand", { beste: null, leitner: {} });
+let runde = [];        /* Indizes der Fragen dieser Runde */
+let rundePos = 0;
+let rundeErgebnis = []; /* je Frage: true/false */
+let modus = "quiz";
+
+const inhalt = document.getElementById("inhalt");
+const modusQuiz = document.getElementById("modus-quiz");
+const modusKarten = document.getElementById("modus-karten");
+modusQuiz.addEventListener("click", function(){ wechsleModus("quiz"); });
+modusKarten.addEventListener("click", function(){ wechsleModus("karten"); });
+function wechsleModus(neu){
+  modus = neu;
+  modusQuiz.setAttribute("aria-pressed", neu === "quiz" ? "true" : "false");
+  modusKarten.setAttribute("aria-pressed", neu === "karten" ? "true" : "false");
+  if (neu === "quiz") starteQuiz(FRAGEN.map(function(f, i){ return i; }));
+  else starteKarten();
+}
+
+/* =========================================================
+   ABSCHNITT 4: Quiz-Modus
+   ========================================================= */
+function starteQuiz(indizes){
+  runde = indizes.slice();
+  rundePos = 0;
+  rundeErgebnis = [];
+  zeigeFrage();
+}
+function zeigeFrage(){
+  const f = FRAGEN[runde[rundePos]];
+  inhalt.replaceChildren();
+  /* Fortschritt */
+  const fort = document.createElement("div");
+  fort.className = "fortschritt";
+  const spur = document.createElement("div");
+  spur.className = "spur";
+  spur.setAttribute("role", "progressbar");
+  spur.setAttribute("aria-label", "Fragen-Fortschritt");
+  spur.setAttribute("aria-valuemin", "0");
+  spur.setAttribute("aria-valuemax", String(runde.length));
+  spur.setAttribute("aria-valuenow", String(rundePos));
+  const fuellung = document.createElement("div");
+  fuellung.className = "fuellung";
+  fuellung.style.width = (rundePos / runde.length * 100) + "%";
+  spur.append(fuellung);
+  const standTxt = document.createElement("span");
+  standTxt.className = "stand";
+  standTxt.textContent = "Frage " + (rundePos + 1) + " von " + runde.length;
+  fort.append(spur, standTxt);
+  /* Karte */
+  const karte = document.createElement("section");
+  karte.className = "karte-quiz";
+  const typ = document.createElement("span");
+  typ.className = "frage-typ";
+  typ.textContent = f.mehrfach ? "Mehrfachauswahl" : "Einfachauswahl";
+  const frage = document.createElement("p");
+  frage.className = "frage";
+  frage.textContent = f.frage;
+  karte.append(typ, frage);
+  const form = document.createElement("form");
+  form.noValidate = true;
+  f.antworten.forEach(function(text, i){
+    const label = document.createElement("label");
+    label.className = "antwort";
+    const input = document.createElement("input");
+    input.type = f.mehrfach ? "checkbox" : "radio";
+    input.name = "antwort";
+    input.value = String(i);
+    const span = document.createElement("span");
+    span.textContent = text;
+    label.append(input, span);
+    form.append(label);
+  });
+  const knoepfe = document.createElement("div");
+  knoepfe.className = "knoepfe";
+  const pruefen = document.createElement("button");
+  pruefen.type = "submit";
+  pruefen.className = "knopf primaer";
+  pruefen.textContent = f.mehrfach ? "Antworten prüfen" : "Antwort prüfen";
+  knoepfe.append(pruefen);
+  form.append(knoepfe);
+  const rueck = document.createElement("div");
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    const gewaehlt = Array.from(form.querySelectorAll("input:checked")).map(function(x){ return parseInt(x.value, 10); });
+    if (gewaehlt.length === 0) {
+      melde("Bitte wähle mindestens eine Antwort aus.");
+      return;
+    }
+    melde("");
+    const richtigIst = istRichtig(gewaehlt, f.richtig);
+    rundeErgebnis[rundePos] = richtigIst;
+    /* Visuelle Rückmeldung auf den Antwortfeldern */
+    form.querySelectorAll(".antwort").forEach(function(label, i){
+      const input = label.querySelector("input");
+      const istLoesung = f.richtig.indexOf(i) >= 0;
+      if (input.checked && istLoesung) label.classList.add("richtig-gewaehlt");
+      if (input.checked && !istLoesung) label.classList.add("falsch-gewaehlt");
+      if (!input.checked && istLoesung) label.classList.add("richtige-loesung");
+      input.disabled = true;
+    });
+    pruefen.disabled = true;
+    /* Rückmeldungstext */
+    rueck.className = "rueckmeldung " + (richtigIst ? "ok" : "nein");
+    const urteil = document.createElement("span");
+    urteil.className = "urteil";
+    urteil.textContent = richtigIst ? "Richtig!" : "Leider falsch.";
+    const erk = document.createElement("span");
+    erk.textContent = f.erklaerung;
+    rueck.append(urteil, erk);
+    const weiter = document.createElement("button");
+    weiter.type = "button";
+    weiter.className = "knopf primaer";
+    weiter.textContent = rundePos + 1 < runde.length ? "Weiter" : "Zur Auswertung";
+    weiter.addEventListener("click", function(){
+      rundePos++;
+      if (rundePos < runde.length) zeigeFrage();
+      else zeigeAuswertung();
+    });
+    knoepfe.replaceChildren(weiter);
+    weiter.focus();
+  });
+  karte.append(form, rueck);
+  inhalt.append(fort, karte);
+  const erste = form.querySelector("input");
+  if (erste) erste.focus();
+}
+function istRichtig(gewaehlt, loesung){
+  if (gewaehlt.length !== loesung.length) return false;
+  const sortA = gewaehlt.slice().sort(function(a, b){ return a - b; });
+  const sortB = loesung.slice().sort(function(a, b){ return a - b; });
+  return sortA.every(function(v, i){ return v === sortB[i]; });
+}
+function zeigeAuswertung(){
+  const richtigAnzahl = rundeErgebnis.filter(Boolean).length;
+  const gesamt = runde.length;
+  const anteil = Math.round(richtigAnzahl / gesamt * 100);
+  /* Bestwert speichern */
+  if (stand.beste === null || anteil > stand.beste) {
+    stand.beste = anteil;
+    veraendert();
+  }
+  inhalt.replaceChildren();
+  const karte = document.createElement("section");
+  karte.className = "karte-quiz";
+  const h2 = document.createElement("h2");
+  h2.textContent = "Auswertung";
+  h2.style.marginTop = "0";
+  const kreis = document.createElement("div");
+  kreis.className = "auswertung-kreis";
+  kreis.style.setProperty("--anteil", String(anteil));
+  kreis.setAttribute("role", "img");
+  kreis.setAttribute("aria-label", anteil + " Prozent richtig: " + richtigAnzahl + " von " + gesamt + " Fragen");
+  const innen = document.createElement("div");
+  innen.className = "innen";
+  const punkte = document.createElement("div");
+  punkte.className = "punktzahl";
+  punkte.textContent = richtigAnzahl + "/" + gesamt;
+  const klein = document.createElement("div");
+  klein.className = "klein";
+  klein.textContent = anteil + " % richtig" + (stand.beste !== null ? " · Bestwert: " + stand.beste + " %" : "");
+  innen.append(punkte, klein);
+  kreis.append(innen);
+  /* Liste je Frage */
+  const ul = document.createElement("ul");
+  ul.className = "auswertung-liste";
+  runde.forEach(function(idx, i){
+    const f = FRAGEN[idx];
+    const li = document.createElement("li");
+    const zeichen = document.createElement("span");
+    zeichen.className = "zeichen " + (rundeErgebnis[i] ? "ok" : "nein");
+    zeichen.textContent = rundeErgebnis[i] ? "✓" : "✗";
+    const text = document.createElement("span");
+    text.textContent = f.frage;
+    li.append(zeichen, text);
+    ul.append(li);
+  });
+  /* Knöpfe */
+  const knoepfe = document.createElement("div");
+  knoepfe.className = "knoepfe";
+  const falsche = [];
+  runde.forEach(function(idx, i){ if (!rundeErgebnis[i]) falsche.push(idx); });
+  if (falsche.length > 0) {
+    const wiederholen = document.createElement("button");
+    wiederholen.type = "button";
+    wiederholen.className = "knopf primaer";
+    wiederholen.textContent = "Falsch beantwortete wiederholen (" + falsche.length + ")";
+    wiederholen.addEventListener("click", function(){ starteQuiz(falsche); });
+    knoepfe.append(wiederholen);
+  }
+  const neu = document.createElement("button");
+  neu.type = "button";
+  neu.className = "knopf";
+  neu.textContent = "Ganz neu starten";
+  neu.addEventListener("click", function(){
+    starteQuiz(FRAGEN.map(function(f, i){ return i; }));
+  });
+  knoepfe.append(neu);
+  karte.append(h2, kreis, ul, knoepfe);
+  inhalt.append(karte);
+}
+
+/* =========================================================
+   ABSCHNITT 5: Lernkarten-Modus mit Leitner-System
+   Boxen 1-5; "Gewusst" = Box +1, "Nicht gewusst" = Box 1.
+   Runde: bis zu 10 Karten, niedrigste Box zuerst.
+   ========================================================= */
+function kartenStapel(){
+  /* Karte = Frage; Rückseite = richtige Antwort(en) + Erklärung */
+  return FRAGEN.map(function(f, i){
+    const loesungen = f.richtig.map(function(r){ return f.antworten[r]; }).join(" · ");
+    return {
+      idx: i,
+      vorderseite: f.frage,
+      rueckseite: loesungen,
+      erklaerung: f.erklaerung,
+      box: stand.leitner[f.id] ? stand.leitner[f.id] : 1
+    };
+  });
+}
+let kartenRunde = [];
+let kartenPos = 0;
+let karteOffen = false;
+function starteKarten(){
+  const stapel = kartenStapel();
+  /* Sortiere nach Box aufsteigend; nimm bis zu 10 Karten */
+  const sortiert = stapel.slice().sort(function(a, b){ return a.box - b.box; });
+  kartenRunde = sortiert.slice(0, 10);
+  kartenPos = 0;
+  karteOffen = false;
+  if (kartenRunde.length === 0) {
+    inhalt.replaceChildren();
+    const p = document.createElement("p");
+    p.textContent = "Keine Karten vorhanden.";
+    inhalt.append(p);
+    return;
+  }
+  zeigeKarte();
+}
+function zeigeKarte(){
+  const k = kartenRunde[kartenPos];
+  inhalt.replaceChildren();
+  const fort = document.createElement("div");
+  fort.className = "fortschritt";
+  const spur = document.createElement("div");
+  spur.className = "spur";
+  spur.setAttribute("role", "progressbar");
+  spur.setAttribute("aria-label", "Karten-Fortschritt dieser Runde");
+  spur.setAttribute("aria-valuemin", "0");
+  spur.setAttribute("aria-valuemax", String(kartenRunde.length));
+  spur.setAttribute("aria-valuenow", String(kartenPos));
+  const fuellung = document.createElement("div");
+  fuellung.className = "fuellung";
+  fuellung.style.width = (kartenPos / kartenRunde.length * 100) + "%";
+  spur.append(fuellung);
+  const standTxt = document.createElement("span");
+  standTxt.className = "stand";
+  standTxt.textContent = "Karte " + (kartenPos + 1) + " von " + kartenRunde.length;
+  fort.append(spur, standTxt);
+  const karte = document.createElement("div");
+  karte.className = "lernkarte";
+  const tag = document.createElement("span");
+  tag.className = "box-tag";
+  tag.textContent = "Box " + k.box + "/5";
+  const innhalt = document.createElement("div");
+  innhalt.className = "inhalt";
+  const seite = document.createElement("span");
+  seite.className = "seite";
+  seite.textContent = karteOffen ? "Rückseite" : "Vorderseite";
+  const haupt = document.createElement("p");
+  haupt.style.fontWeight = "700";
+  haupt.textContent = karteOffen ? k.rueckseite : k.vorderseite;
+  innhalt.append(seite, haupt);
+  if (karteOffen) {
+    const erk = document.createElement("p");
+    erk.style.fontSize = ".85rem";
+    erk.textContent = k.erklaerung;
+    innhalt.append(erk);
+  }
+  karte.append(tag, innhalt);
+  const knoepfe = document.createElement("div");
+  knoepfe.className = "knöpfe knoepfe";
+  if (!karteOffen) {
+    const umdrehen = document.createElement("button");
+    umdrehen.type = "button";
+    umdrehen.className = "knopf primaer";
+    umdrehen.textContent = "Karte umdrehen";
+    umdrehen.addEventListener("click", function(){
+      karteOffen = true;
+      zeigeKarte();
+    });
+    knoepfe.append(umdrehen);
+  } else {
+    const bewertung = document.createElement("div");
+    bewertung.className = "selbst-bewertung";
+    const nicht = document.createElement("button");
+    nicht.type = "button";
+    nicht.className = "knopf";
+    nicht.textContent = "Nicht gewusst";
+    nicht.addEventListener("click", function(){ bewerteKarte(k, false); });
+    const gewusst = document.createElement("button");
+    gewusst.type = "button";
+    gewusst.className = "knopf primaer";
+    gewusst.textContent = "Gewusst";
+    gewusst.addEventListener("click", function(){ bewerteKarte(k, true); });
+    bewertung.append(nicht, gewusst);
+    knoepfe.append(bewertung);
+  }
+  const legende = document.createElement("p");
+  legende.className = "boxlegende";
+  legende.textContent = "„Gewusst“ hebt die Karte eine Box, „Nicht gewusst“ legt sie zurück in Box 1.";
+  inhalt.append(fort, karte, knoepfe, legende);
+}
+function bewerteKarte(k, gewusst){
+  const f = FRAGEN[k.idx];
+  stand.leitner[f.id] = gewusst ? Math.min(5, k.box + 1) : 1;
+  veraendert();
+  kartenPos++;
+  karteOffen = false;
+  if (kartenPos < kartenRunde.length) zeigeKarte();
+  else {
+    /* Abschluss dieser Kartenrunde */
+    const verteilung = [0, 0, 0, 0, 0];
+    kartenStapel().forEach(function(x){ verteilung[x.box - 1]++; });
+    inhalt.replaceChildren();
+    const karte2 = document.createElement("section");
+    karte2.className = "karte-quiz";
+    const h2 = document.createElement("h2");
+    h2.textContent = "Runde geschafft!";
+    h2.style.marginTop = "0";
+    const p = document.createElement("p");
+    p.textContent = "Aktuelle Verteilung aller Karten auf die Boxen (Box 1 = unsicher, Box 5 = sicher):";
+    const ul = document.createElement("ul");
+    verteilung.forEach(function(n, i){
+      const li = document.createElement("li");
+      li.textContent = "Box " + (i + 1) + ": " + n + " Karte" + (n === 1 ? "" : "n");
+      ul.append(li);
+    });
+    const knoepfe2 = document.createElement("div");
+    knoepfe2.className = "knoepfe";
+    const weiter = document.createElement("button");
+    weiter.type = "button";
+    weiter.className = "knopf primaer";
+    weiter.textContent = "Nächste Kartenrunde";
+    weiter.addEventListener("click", starteKarten);
+    knoepfe2.append(weiter);
+    karte2.append(h2, p, ul, knoepfe2);
+    inhalt.append(karte2);
+  }
+}
+
+/* ===== Start ===== */
+wechsleModus("quiz");
+// Ergänzung: Hell/Dunkel-Umschalter (Bulma bringt kein JS mit)
+(() => {
+  const wurzel = document.documentElement;
+  wurzel.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.getElementById("thema").addEventListener("click", () => {
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+  });
+})();
+</script>
+</body>
+</html>
